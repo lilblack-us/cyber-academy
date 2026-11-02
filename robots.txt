@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://site-270dd9f81b2b4b2e8f65a41239dc1642.freebuff.page/sitemap.xml

